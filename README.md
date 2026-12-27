@@ -4,6 +4,8 @@ A web app that helps Erasmus students plan trips, meet people and look after the
 
 Software Engineering course project, by a team of 6 Erasmus students.
 
+**[Open the app](https://manuelgoncalves7.github.io/erasmate/)**
+
 ![Dashboard with the forecast, a trip idea, the next days, the budget and real events](docs/images/dashboard.jpg)
 
 ## What it does
