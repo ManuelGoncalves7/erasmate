@@ -1,14 +1,15 @@
 # Testing
 
-Run the tests with `npm test`. There are 71 tests in 10 files and they take a few seconds.
+Run the tests with `npm test`. There are 77 tests in 11 files and they take a few seconds.
 
 | File | What it checks |
 | --- | --- |
 | `dates.test.js` | Weeks, months, clock changes and labels such as "Tomorrow" |
 | `transport.test.js` | Road data, and time and price from each city |
 | `travel.test.js` | Every combination of destination, duration, budget and style, plus special cases |
-| `recommendations.test.js` | Points, order, personas and monthly budget |
+| `recommendations.test.js` | Points, order and monthly budget |
 | `data.test.js` | Every city, place, destination, photo, price source and event is complete |
+| `backgrounds.test.js` | Every city and answer of the questionnaire has its own photo, in the sizes it needs |
 | `weather.test.js` | One request for each city, and nothing breaks without a connection |
 | `trip-link.test.js` | Shared links, including changed or invalid ones |
 | `state.test.js` | Saving, damaged data, the calendar, .ics export and escaping of user text |
@@ -26,7 +27,7 @@ Every pull request runs the linter, the format check, the tests and the build.
 Before this version we also opened the app in Microsoft Edge:
 
 - all pages at 390 and 820 pixels wide, with no content wider than the screen;
-- more than 250 buttons and links clicked automatically, with no errors;
+- more than 390 buttons and links clicked automatically, with no errors;
 - all 22 host cities, one by one, to confirm that each has places and events;
 - an accessibility check with axe, with no problems left (see [Design](design.md));
 - a shared link opened by a new student, who lands on the right trip after the questionnaire;

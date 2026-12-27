@@ -13,7 +13,7 @@ Software Engineering course project, by a team of 6 Erasmus students.
 | **Personalised planner** | 22 host cities, onboarding questionnaire, recommendations with a match percentage, day-by-day itineraries for 22 destinations |
 | **Social community** | Activities to join or create, groups, feed, student profiles and chat |
 | **Well-being** | Private mood check-ins, weekly goals, gentle suggestions and where to find support |
-| **My Erasmus** | Weekly calendar, saved plans and export to a calendar app |
+| **My Erasmus** | Calendar of the next seven days, saved plans and export to a calendar app |
 
 | Travel planner | Well-being |
 | --- | --- |

@@ -29,7 +29,7 @@ We did it in two rounds. First we removed too much, and the page felt empty. The
 | Seven day columns, many of them empty | A short list of the next 7 days |
 | Budget shown as a total, three boxes and a sum | How much is left, and what it was used for |
 | No real events or places | The next real events, and places with their price |
-| Purple box asking to "tune" recommendations | One plain button: "Edit preferences" |
+| Purple box asking to "tune" recommendations | One plain button: "Change my answers" |
 | People to meet and "Picked for you" | Removed. They are in Community and Discover |
 
 On phones, the bottom menu has five entries instead of six, so the text is readable. My Erasmus opens from the dashboard.
@@ -99,6 +99,49 @@ The page talked about feelings but looked like a panel of figures. Now it reads 
 | Progress ring for goals | A simple list: "There is no score" |
 
 We also corrected a promise we could not prove. The page said that the student's own university offers free counselling. Now it says that many do, and who to ask.
+
+## Community and My Erasmus
+
+| Before | Now |
+|---|---|
+| Every post in a box, with labels, a divider and four buttons | A list: who, what, when and where in one line, and one main button |
+| Posts wrote their own date and price | They read them from the activity, so both always agree |
+| Three boxes beside the feed | Your groups, and groups you may like |
+| Groups and people in equal cards | Rows that say what you have in common |
+| Four number boxes above the calendar | Removed. The numbers are in the tabs |
+| A calendar from Monday to Sunday, small and half in the past | Seven days from today, as the first thing on the page |
+| Sideways scrolling on phones | The days go from top to bottom |
+
+The example activities repeat every week, so the calendar has plans on whatever day the app is opened.
+
+## The questionnaire
+
+The photo behind the questions follows the answers. Choose Rome and the Colosseum appears. Choose hiking, a budget or a group size and the photo changes again.
+
+| Before | Now |
+| --- | --- |
+| Plain background, with small photos only in the city step | A photo for each city and each answer, in every step |
+| Questions across the whole page | Questions in a panel. The photo is never covered by a dark layer, and the text is on a solid color |
+| Colored icons on interest cards | The same photo that will appear behind |
+| Each click drew the step again, went back to the top and cleared the search | The list and the search stay where they were |
+| "Your Erasmus persona: The Social Explorer" | What the answers already found: a first plan, a first trip and how many students like the same things |
+
+Three details make it feel smooth: the next photo starts to download when the pointer is over an answer, it fades in over the old one, and with quick clicks only the last one appears. Phones get smaller files, and the photo stays at the top while the questions move below it. If the system asks for less motion, the photo changes without the fade.
+
+## Final review
+
+We compared all the pages side by side, on a computer and a phone, in light and dark mode, and measured titles, spaces, buttons and corners.
+
+| What was different | Now |
+| --- | --- |
+| Page titles of 26, 28 and 34 pixels | 28 on a computer and 24 on a phone |
+| Section titles of 17, 18, 20 and 22 pixels | 18, and 24 to 28 only for the main thing on the page |
+| Pages that started at different heights | The same height |
+| Ten sizes of rounded corners, and three only for buttons | Four sizes, defined once in `tokens.css` |
+| The profile still had number boxes, cards, colored labels and icons in the titles | Plain rows, like the other pages |
+| "Edit preferences", "Edit answers" and "Change" for the same thing | "Change my answers" |
+| The bell was out of place on phones, and the search text was cut | Fixed |
+| Phrases such as "hidden corners", "gentle reminders" and "balanced plans" | Short sentences that say what happens |
 
 ## How we measured it
 

@@ -211,5 +211,18 @@ We cropped and resized these photos and converted them to WebP. The app shows th
 | Salzburg | Alexander Umbricht | CC BY 3.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Salzburg_nacht_panorama.jpg) |
 | Split | Niels Elgaard Larsen - (WT-en) Elgaard at English Wikivoyage | CC BY-SA 3.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:SplitRiva.jpg) |
 | Porto | Peter K Burian | CC BY 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Lu%C3%ADs_I_Bridge,_Porto,_Portugal.jpg) |
+| Amsterdam (questionnaire) | Massimo Catarinella | CC BY-SA 3.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:KeizersgrachtReguliersgrachtAmsterdam.jpg) |
+| Berlin (questionnaire) | Thomas Wolf | CC BY-SA 3.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Brandenburger_Tor_nachts_2012-07.jpg) |
+| Bratislava (questionnaire) | Ingo Mehling | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bratislava_Castle_with_Danube.jpeg) |
+| Budapest (questionnaire) | Godot13 | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:HUN-2015-Budapest-Hungarian_Parliament_(Budapest)_2015-02.jpg) |
+| Krakow (questionnaire) | Ingo Mehling | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Krakow_-_Rynek,_St.Mary_Basilica.jpg) |
+| Lisbon (questionnaire) | Dale Cruse | CC BY 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/w/index.php?curid=176043191) |
+| Ljubljana (questionnaire) | Jakub Hałun | CC BY 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Franciscan_Church_of_the_Annunciation_and_Ljubljanica_River_in_Ljubljana,_20240502_1809_7777.jpg) |
+| Milan (questionnaire) | Daniel Case | CC BY-SA 3.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Milan_Duomo_with_tourists_in_Piazza.jpg) |
+| Rome (questionnaire) | Diliff | CC BY-SA 2.5 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Colosseum_in_Rome-April_2007-1-_copie_2B.jpg) |
+| Salzburg (questionnaire) | Uoaei1 | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Salzburg_Altstadt_Panorama_20170409_02.jpg) |
+| Split (questionnaire) | Bernard Gagnon | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/w/index.php?curid=89239807) |
+| Trieste (questionnaire) | MrPanyGoff | CC BY-SA 3.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Trieste-CityHall.jpg) |
+| Zagreb (questionnaire) | Bernard Gagnon | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Croatian_National_Theater,_Zagreb_01.jpg) |
 
-The other photos come from [Unsplash](https://unsplash.com) and are used under the [Unsplash License](https://unsplash.com/license). Their authors were not recorded.
+The other photos come from [Unsplash](https://unsplash.com) and are used under the [Unsplash License](https://unsplash.com/license). That includes the questionnaire photos without a name in the table. Their authors were not recorded.

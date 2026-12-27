@@ -13,7 +13,7 @@ About 6 minutes. Practise it once before the presentation.
 | Time | Show | Say |
 | --- | --- | --- |
 | 0:00 | Welcome screen | Erasmus students use many separate tools to travel, meet people and get help. ERASMATE joins them. |
-| 0:30 | Questionnaire: search for **Prague**, then choose interests and a budget | These answers drive everything that comes next. |
+| 0:30 | Questionnaire: search for **Prague**, then choose interests and a budget | The photo follows each answer. These answers drive everything that comes next. |
 | 1:15 | Dashboard | One trip idea, the next days, a check-in, the budget and real events. The weather is live. Press *Another idea*. |
 | 2:00 | Travel Planner: **Vienna**, weekend, €100 to €200 | The plan starts after arrival. *Price source* opens the official page. |
 | 3:00 | Change the city to **Lisbon** and choose Vienna again | Now it is a flight, and time and cost change. |
