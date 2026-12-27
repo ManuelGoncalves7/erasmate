@@ -79,12 +79,12 @@ flowchart LR
 
 1. The student chooses one of five moods.
 2. The system saves it and shows a supportive message.
-3. The system updates the chart of the last seven days.
+3. The system adds the mood to the last seven days.
 
 **Alternative flows**
 
 - **1a. Second check-in on the same day:** the new mood replaces the previous one.
-- **2a. Okay, low or stressed:** the system also links to gentle suggestions.
+- **2a. Okay, low or stressed:** the system also suggests an easy plan or, for low and stressed, someone to talk to.
 
 ## User stories
 

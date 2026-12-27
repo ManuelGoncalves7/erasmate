@@ -85,6 +85,21 @@ Each place has its own photo. We checked them one by one, because the first sear
 
 With the plan easier to read, we also saw an old mistake: long trips had "Lunch" at 20:00. It is fixed, and a test checks it.
 
+## What changed on Well-being
+
+The page talked about feelings but looked like a panel of figures. Now it reads like a conversation.
+
+| Before | Now |
+| --- | --- |
+| Purple and green gradient with two labels | The question "How are you today?", with the student's name |
+| Bar chart of moods | The seven faces of the week. Feelings are not a score |
+| Four equal cards with colored icons | Short answers to common situations, in plain sentences |
+| The same advice for every mood | An answer that depends on the mood. After "Low" or "Stressed" it points to someone to talk to |
+| Support at the bottom of the page | Support always in sight on a computer, and one tap away on a phone. *Call 112* starts the call |
+| Progress ring for goals | A simple list: "There is no score" |
+
+We also corrected a promise we could not prove. The page said that the student's own university offers free counselling. Now it says that many do, and who to ask.
+
 ## How we measured it
 
 We measured the result with [axe](https://github.com/dequelabs/axe-core), an accessibility checker, on every page at phone size, in light and dark mode. It found **163 problems before and none after**. Automatic checks do not find everything, so this does not replace a test with real users.

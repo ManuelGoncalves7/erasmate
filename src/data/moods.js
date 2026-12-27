@@ -11,24 +11,15 @@ export const MOODS = [
 export const MOOD = Object.fromEntries(MOODS.map(m => [m.k, m]));
 
 export const MOOD_MSG = {
-  great: [
-    'Love that energy!',
-    'Enjoy it. If you feel like sharing it, there are a few social plans coming up this week.',
-  ],
-  good: [
-    'Glad to hear it.',
-    "Keep doing what's working. A small plan with friends can make a good day even better.",
-  ],
-  okay: [
-    'Okay days are completely normal.',
-    'A short walk, some daylight or a coffee with someone might lift things a little, no pressure.',
-  ],
+  great: ['Good to hear.', 'Enjoy the day.'],
+  good: ['Glad to hear it.', 'Keep doing what works for you.'],
+  okay: ['Some days are just okay.', 'A short walk or a coffee with someone can help, if you feel like it.'],
   low: [
-    'Thanks for checking in honestly.',
-    'Low days happen to almost everyone abroad. Be gentle with yourself today. A low-pressure group walk or a call home can help. If it lasts, talking to someone really helps.',
+    'Thank you for being honest.',
+    'Many students have days like this abroad. Go slowly today. If it lasts, talking to someone helps.',
   ],
   stressed: [
-    'That sounds like a lot right now.',
-    'Try breaking things into smaller steps and taking a real break. If stress keeps building, your university counselling service is there for exactly this.',
+    'That sounds like a lot.',
+    'Choose one small thing and leave the rest for later. If it does not get better, counselling exists for exactly this.',
   ],
 };

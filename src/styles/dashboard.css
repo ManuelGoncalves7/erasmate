@@ -152,19 +152,6 @@
   width: 34px;
   height: 34px;
 }
-.mood-msg {
-  margin-top: 14px;
-  padding: 14px;
-  border-radius: 14px;
-  background: var(--lav-soft);
-  color: var(--text);
-  font-size: 13.5px;
-  animation: fadeUp 0.25s ease-out;
-}
-.mood-msg b {
-  display: block;
-  margin-bottom: 3px;
-}
 
 .progress {
   height: 8px;

@@ -113,6 +113,16 @@ describe('using the app', () => {
     choose('dest', 'Vienna');
   });
 
+  it('answers the check-in and always shows how to get help', async () => {
+    await openPage('wellbeing');
+    click('[data-a="mood"][data-v="low"]');
+    expect($('.wb-answer').textContent).toContain('someone to talk to');
+    expect($('#support a[href="tel:112"]')).not.toBeNull();
+    expect($('#support').textContent).toContain('does not replace professional help');
+    click('[data-a="mood"][data-v="great"]');
+    expect($('.wb-answer').textContent).not.toContain('someone to talk to');
+  });
+
   it('keeps the keyboard focus after a click redraws the page', async () => {
     await openPage('discover');
     const tab = '[data-a="disc-tab"][data-v="places"]';

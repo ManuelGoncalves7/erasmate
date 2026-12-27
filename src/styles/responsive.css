@@ -158,12 +158,6 @@
   .hello h1 {
     font-size: 23px;
   }
-  .wb-hero {
-    padding: 22px;
-  }
-  .wb-hero h1 {
-    font-size: 24px;
-  }
   .layout > aside {
     grid-template-columns: minmax(0, 1fr);
   }

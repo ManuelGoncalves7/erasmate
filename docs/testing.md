@@ -1,6 +1,6 @@
 # Testing
 
-Run the tests with `npm test`. There are 70 tests in 10 files and they take a few seconds.
+Run the tests with `npm test`. There are 71 tests in 10 files and they take a few seconds.
 
 | File | What it checks |
 | --- | --- |

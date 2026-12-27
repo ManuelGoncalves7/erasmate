@@ -168,7 +168,7 @@ export function myerasmusPage() {
         .slice(0, 5)
         .map(
           g =>
-            `<div class="goal ${g.done ? 'done' : ''}" style="padding:7px 4px"><button class="check" data-a="goal" data-id="${g.id}" aria-label="Toggle goal">${ic('check', 14, '', 3)}</button><span class="gt small">${esc(g.text)}</span></div>`,
+            `<div class="goal ${g.done ? 'done' : ''}" style="padding:7px 4px"><button class="check" data-a="goal" data-id="${g.id}" aria-label="${esc(g.text)}">${ic('check', 14, '', 3)}</button><span class="gt small">${esc(g.text)}</span></div>`,
         )
         .join('')}
       <button class="link-btn mt-8" data-a="nav" data-to="wellbeing">Open well-being ${ic('chevR', 13)}</button></div>

@@ -3,7 +3,6 @@ import { refresh, go } from '../app/router.js';
 import { toast } from '../components/toast.js';
 import { S, save } from '../state/store.js';
 import { ui } from '../state/ui.js';
-import { pick } from '../utils/helpers.js';
 
 export const wellbeingActions = {
   goal: el => {
@@ -11,10 +10,7 @@ export const wellbeingActions = {
     g.done = !g.done;
     save();
     refresh();
-    if (g.done)
-      toast(
-        pick(['Nice one. Small steps matter.', 'Goal complete, well done!', 'Ticked off. Be proud of that.']),
-      );
+    if (g.done) toast('Done.');
   },
   'del-goal': el => {
     S.goals = S.goals.filter(x => x.id !== el.dataset.id);
@@ -32,6 +28,11 @@ export const wellbeingActions = {
     } else if (k === 'com') {
       ui.com.tab = v;
       go('community');
-    } else document.getElementById(v)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      const section = document.getElementById(v);
+      section?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (section) section.tabIndex = -1;
+      section?.focus({ preventScroll: true });
+    }
   },
 };

@@ -1,95 +1,200 @@
-/* Well-being */
-.wb-hero {
-  border-radius: var(--r-xl);
-  padding: 30px;
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(130deg, var(--lav-soft) 0%, var(--blue-soft) 55%, var(--green-soft) 100%);
-  border: 1px solid var(--border);
-  margin: 14px 0 22px;
-}
-.wb-hero h1 {
-  font-size: 30px;
-}
-.wb-hero p {
-  color: var(--text-2);
-  font-size: 15px;
-  margin-top: 8px;
-  max-width: 560px;
-}
-.wb-hero .blob {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(2px);
-  opacity: 0.55;
-}
-.chart {
+/* Well-being: a page to read, not a panel of figures */
+.wb {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 10px;
-  align-items: end;
-  height: 170px;
-  padding-top: 10px;
+  grid-template-columns: minmax(0, 640px) 320px;
+  gap: 56px 88px;
+  align-items: start;
+  margin-top: 14px;
+  line-height: 1.6;
 }
-.bar-col {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+.wb-today {
+  grid-column: 1;
+}
+.wb-today h1 {
+  font-size: 34px;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.wb-today > p {
+  margin-top: 10px;
+}
+.wb .moods {
+  margin: 28px 0 0;
   gap: 8px;
-  height: 100%;
-  justify-content: flex-end;
 }
-.bar {
-  width: 100%;
-  max-width: 34px;
-  border-radius: 10px 10px 6px 6px;
-  transition: height 0.5s cubic-bezier(0.2, 0.9, 0.3, 1);
-  position: relative;
+/* On this page the faces need no boxes */
+.wb .mood {
+  border-color: transparent;
+  background: none;
+  padding: 10px 4px;
 }
-.bar-col.today .bar {
-  box-shadow:
-    0 0 0 2px var(--surface),
-    0 0 0 4px var(--blue);
+.wb .mood svg {
+  width: 52px;
+  height: 52px;
 }
-.bar-col small {
-  font-size: 12px;
-  color: var(--text-3);
-  font-weight: 600;
+.wb .mood span {
+  font-size: 14px;
 }
-.bar-col.today small {
-  color: var(--blue-ink);
+.wb .mood:hover {
+  background: var(--surface-2);
 }
-.bar-col svg {
-  width: 22px;
-  height: 22px;
-}
-.bar-empty {
-  width: 100%;
-  max-width: 34px;
-  height: 26px;
-  border-radius: 10px;
-  border: 1.5px dashed var(--border-strong);
-}
-.insight {
-  padding: 18px;
-  border-radius: 18px;
-  border: 1px solid var(--border);
+.wb .mood.active {
   background: var(--surface);
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  border-color: var(--border-strong);
 }
-.insight .oi {
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
+.wb-answer {
+  margin-top: 24px;
+}
+.wb-answer h2 {
+  font-size: 22px;
+}
+.wb-answer p {
+  margin-top: 6px;
+  max-width: 56ch;
+}
+.wb-main {
+  grid-column: 1;
   display: grid;
-  place-items: center;
+  gap: 52px;
 }
-.insight p {
+.wb-main h2,
+.wb-support h2 {
+  font-size: 20px;
+}
+.wb-main h2 + p {
+  margin-top: 4px;
+}
+.text-link,
+.wb-support a {
+  color: var(--blue-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.wb-week {
+  list-style: none;
+  margin: 16px 0 12px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.wb-week li {
+  display: grid;
+  gap: 6px;
+  justify-items: start;
   font-size: 13px;
   color: var(--text-2);
 }
+.wb-week svg,
+.wb-week i {
+  width: 32px;
+  height: 32px;
+}
+.wb-week i {
+  border-radius: 50%;
+  border: 1.5px dashed var(--border-strong);
+}
+.wb-ideas {
+  margin: 14px 0 0;
+  display: grid;
+  gap: 18px;
+}
+.wb-ideas dt {
+  font-weight: 650;
+}
+.wb-ideas dd {
+  text-wrap: pretty;
+  margin: 2px 0 0;
+  max-width: 60ch;
+}
+.wb-goals {
+  list-style: none;
+  margin: 10px 0 0 -12px;
+  padding: 0;
+}
+.wb-goals .goal {
+  padding-block: 4px;
+}
+.wb-add {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+.wb-plan {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+}
+.wb-plan .grow > * {
+  display: block;
+  text-align: left;
+}
+.wb-support {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  position: sticky;
+  top: 92px;
+  scroll-margin-top: 92px;
+}
+.wb-support h3 {
+  margin-top: 20px;
+}
+.wb-support p {
+  margin-top: 4px;
+  color: var(--text-2);
+}
+.wb-support .wb-emergency {
+  margin-top: 12px;
+  font-size: 16px;
+  color: var(--text);
+}
+.wb-emergency a {
+  font-weight: 700;
+}
+.wb-support .wb-notice {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-strong);
+}
+.wb-notice b {
+  color: var(--text);
+}
+#goals,
+#easy {
+  scroll-margin-top: 92px;
+}
+@media (max-width: 1180px) {
+  .wb {
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: 48px;
+  }
+}
+@media (max-width: 980px) {
+  .wb {
+    grid-template-columns: minmax(0, 640px);
+  }
+  .wb-support {
+    grid-column: 1;
+    grid-row: auto;
+    position: static;
+  }
+}
+@media (max-width: 760px) {
+  .wb {
+    gap: 44px;
+  }
+  .wb-today h1 {
+    font-size: 28px;
+  }
+  .wb .mood svg {
+    width: 44px;
+    height: 44px;
+  }
+  .wb .mood span {
+    font-size: 12px;
+  }
+}
+/* Also used on other pages */
 .goal {
   display: flex;
   align-items: center;
@@ -121,13 +226,6 @@
   text-decoration: line-through;
   color: var(--text-3);
 }
-.goal .del {
-  opacity: 0;
-  transition: opacity 0.15s;
-}
-.goal:hover .del {
-  opacity: 1;
-}
 .ring {
   --p: 0;
   width: 64px;
@@ -148,31 +246,6 @@
   place-items: center;
   font-weight: 700;
   font-size: 13px;
-}
-.resource {
-  display: flex;
-  gap: 14px;
-  padding: 16px;
-  border-radius: 16px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-}
-.resource .oi {
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-  display: grid;
-  place-items: center;
-  flex: none;
-}
-.disclaimer {
-  display: flex;
-  gap: 14px;
-  padding: 18px 20px;
-  border-radius: 18px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-left: 4px solid var(--lav);
 }
 .low-act {
   display: flex;
