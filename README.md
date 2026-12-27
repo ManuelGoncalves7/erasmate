@@ -1,37 +1,82 @@
 # ERASMATE
 
-An all-in-one platform that helps Erasmus students make the most of their exchange experience — from planning trips and activities to meeting people and looking after their well-being.
+A web app that helps Erasmus students plan trips, meet people and look after their well-being, all in one place.
 
-Software Engineering course project — team of 6 Erasmus students.
+Software Engineering course project, by a team of 6 Erasmus students.
 
-## Main components
+![Dashboard with a suggested trip, the week and people to meet](docs/images/dashboard.jpg)
 
-- **Personalised Erasmus Planner** — an onboarding questionnaire about interests, budget, travel preferences and expectations, used to recommend trips, local activities, events and places to visit, with estimated costs.
-- **Social Community** — discover, create and join activities (sports, dinners, parties, weekend trips) and connect with students who share similar interests.
-- **Mental Health & Well-being** — mood check-ins, well-being resources and recommendations to help with loneliness, homesickness and stress.
+## What it does
 
-## Current status
+| Area | Features |
+| --- | --- |
+| **Personalised planner** | Onboarding questionnaire, recommendations with a match percentage, day-by-day trip itineraries with estimated costs |
+| **Social community** | Activities to join or create, groups, feed, student profiles and chat |
+| **Well-being** | Private mood check-ins, weekly goals, gentle suggestions and where to find support |
+| **My Erasmus** | Weekly calendar, saved plans and export to a calendar app |
 
-`index.html` is a clickable prototype / demo of the platform. It is the starting point for designing and building the final product.
+| Travel planner | Well-being |
+| --- | --- |
+| ![Trip to a city with costs and itinerary](docs/images/planner.jpg) | ![Mood check-in and the last seven days](docs/images/wellbeing.jpg) |
 
-To view it, open `index.html` in any web browser.
+## Run it
+
+You need [Node.js](https://nodejs.org) 22.12 or newer.
+
+```bash
+npm install
+npm run dev
+```
+
+Open the address shown in the terminal. Opening `index.html` directly does not work, because the app is made of modules that need a server.
+
+| Command | What it does |
+| --- | --- |
+| `npm test` | Runs the automated tests |
+| `npm run lint` | Looks for mistakes in the code |
+| `npm run format` | Formats the code |
+| `npm run build` | Creates the final version in `dist/` |
+| `npm run preview` | Opens the final version locally |
+
+## How the code is organised
+
+```
+src/
+  data/        cities, students, activities, destinations
+  state/       what the student has done, saved in the browser
+  services/    recommendations, trips, budget, calendar, search
+  components/  cards, avatars, dialogs, notifications
+  modals/      content of each dialog
+  pages/       one file per page
+  actions/     what happens on each click or form
+  app/         routes, events and theme
+  styles/      one file per part of the interface
+  utils/       dates, HTML and small helpers
+public/images/ photos
+tests/         automated tests
+docs/          project documentation
+```
+
+## Documentation
+
+- [Requirements](docs/requirements.md): what the system must do, and which code and tests cover it
+- [Use cases and user stories](docs/use-cases.md)
+- [Architecture](docs/architecture.md): layers, data model and main flows, with diagrams
+- [Technical decisions](docs/decisions.md): what we chose and why
+- [Testing](docs/testing.md)
+- [Demo script](docs/demo-script.md)
+
+## This is a prototype
+
+There is no server and no login. Students, activities, prices and weather are example data, and chat replies are automatic. Everything you do is saved only in your browser. [Future work](docs/decisions.md#future-work) explains what a real product would need.
 
 ## How to contribute
 
-1. Clone the repository:
-   ```bash
-   git clone <repository-url>
-   ```
-2. Create a branch for your work:
-   ```bash
-   git checkout -b feature/short-description
-   ```
-3. Commit your changes and push the branch:
-   ```bash
-   git add .
-   git commit -m "Describe what you changed"
-   git push -u origin feature/short-description
-   ```
-4. Open a Pull Request on GitHub so the team can review it before merging into `main`.
+1. Update `main` with `git pull`, then create a branch: `git checkout -b feature/short-description`.
+2. Make your changes. Run `npm run format`, `npm run lint` and `npm test`.
+3. Commit, push the branch and open a pull request. The same checks run on GitHub.
+4. Merge into `main` after a teammate reviews it.
 
-Always run `git pull` on `main` before starting new work.
+## Photos
+
+The photos in `public/images` come from [Unsplash](https://unsplash.com) and are used under the [Unsplash License](https://unsplash.com/license).
