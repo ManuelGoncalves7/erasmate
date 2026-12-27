@@ -4,7 +4,7 @@ import { go, render } from '../app/router.js';
 import { renderTopbar } from '../components/shell.js';
 import { toast } from '../components/toast.js';
 import { CITIES } from '../data/cities.js';
-import { obValid, ob, renderOnb, closeOnboarding } from '../pages/onboarding.js';
+import { obValid, ob, renderOnb, closeOnboarding, updatePhoto } from '../pages/onboarding.js';
 import { knownCity } from '../services/city.js';
 import { invalidateItems } from '../services/items.js';
 import { S, save } from '../state/store.js';
@@ -26,15 +26,14 @@ export const onboardingActions = {
       const h = $('#obHint');
       h.textContent =
         ob.step === 2
-          ? 'Pick at least one interest to continue.'
+          ? 'Pick at least one.'
           : ob.step === 4
-            ? 'Choose at least one option.'
+            ? 'Pick at least one.'
             : ob.step === 1
-              ? 'Choose a destination (and add the country for other cities).'
+              ? 'Choose a city, or type your city and country.'
               : ob.step === 0
                 ? 'Type your first name to continue.'
-                : 'Please complete this step.';
-      h.style.color = 'var(--rose-ink)';
+                : 'Answer the three questions.';
       $('#obName')?.focus();
       return;
     }
@@ -62,21 +61,20 @@ export const onboardingActions = {
       ob.d.country = CITIES[v].country;
     }
     keepFocus(renderOnb);
+    updatePhoto('city');
     if (v === '__other') setTimeout(() => $('[data-ob="city"]')?.focus(), 30);
   },
   'ob-toggle': el => {
     const { f, v } = el.dataset,
       a = ob.d[f];
     ob.d[f] = a.includes(v) ? a.filter(x => x !== v) : a.concat(v);
-    const y = $('#onb').scrollTop;
     keepFocus(renderOnb);
-    $('#onb').scrollTop = y;
+    updatePhoto(el.dataset.f);
   },
   'ob-set': el => {
     ob.d[el.dataset.f] = el.dataset.v;
-    const y = $('#onb').scrollTop;
     keepFocus(renderOnb);
-    $('#onb').scrollTop = y;
+    updatePhoto(el.dataset.f);
   },
   'ob-finish': () => {
     const first = !S.onboarded,
@@ -100,8 +98,8 @@ export const onboardingActions = {
     }
     toast(
       first
-        ? `Welcome to ERASMATE, ${esc(S.profile.name)}! Your recommendations are ready.`
-        : 'Preferences saved, recommendations updated.',
+        ? `Welcome to ERASMATE, ${esc(S.profile.name)}! This is your dashboard.`
+        : 'Saved. Your suggestions are updated.',
       'ok',
     );
   },

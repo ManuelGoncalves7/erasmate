@@ -1,15 +1,17 @@
 /* Onboarding questionnaire. */
-import { cityPicker } from '../components/city-picker.js';
-import { optCard } from '../components/cards.js';
+import { photoUrl } from '../components/art.js';
+import { showBackdrop } from '../components/backdrop.js';
+import { cityPicker, filterCities } from '../components/city-picker.js';
 import { ic, logoMark } from '../components/icons.js';
+import { ANSWER_PHOTOS, cityPhoto, OTHER_CITY_PHOTO } from '../data/backgrounds.js';
 import { CITIES } from '../data/cities.js';
-import { INTERESTS, INT } from '../data/interests.js';
+import { INTERESTS } from '../data/interests.js';
 import { BUDGETS, FREQS, GROUP_SIZES, SOCIALS, WELL } from '../data/options.js';
-import { cityInfo } from '../services/city.js';
 import { invalidateItems } from '../services/items.js';
-import { persona, recommended, peopleRanked } from '../services/recommendations.js';
-import { bestTrips } from '../services/travel.js';
+import { recommended, peopleRanked } from '../services/recommendations.js';
+import { bestTrips, tripTitle } from '../services/travel.js';
 import { S } from '../state/store.js';
+import { answerList } from './profile.js';
 import { welcomeHtml } from './welcome.js';
 import { relDay } from '../utils/dates.js';
 import { $, esc } from '../utils/dom.js';
@@ -17,6 +19,9 @@ import { updateLayers } from '../utils/focus.js';
 import { clone } from '../utils/helpers.js';
 
 export let ob = null;
+
+/* The step on the screen now */
+let drawn = null;
 
 export const OB_STEPS = 5;
 
@@ -29,6 +34,9 @@ export function openOnboarding(step = 0) {
     el.className = 'onb';
     el.setAttribute('role', 'dialog');
     el.setAttribute('aria-label', 'Set up your profile');
+    el.innerHTML = `<div class="backdrop" id="backdrop"></div>
+      <div class="onb-panel" id="onbPanel"></div>
+      <p class="backdrop-caption photo-credit" id="backdropCaption"></p>`;
     document.body.appendChild(el);
   }
   document.body.style.overflow = 'hidden';
@@ -38,7 +46,7 @@ export function openOnboarding(step = 0) {
 
 export function closeOnboarding() {
   $('#onb')?.remove();
-  ob = null;
+  ob = drawn = null;
   document.body.style.overflow = '';
   updateLayers();
 }
@@ -53,91 +61,132 @@ export function obValid() {
   return true;
 }
 
-/* The welcome screen has its own button next to the field, so it has no footer. */
-function footer(s, done) {
-  return `<div class="onb-foot"><div class="onb-foot-inner">
-      <button class="btn btn-ghost" data-a="ob-back">${ic('chevL', 16)} Back</button>
-      <span class="small subtle" id="obHint" style="flex:1;text-align:center"></span>
-      ${
-        done
-          ? `<button class="btn btn-blue btn-lg" data-a="ob-finish">Explore My Erasmus ${ic('arrowR', 17)}</button>`
-          : `<button class="btn btn-primary btn-lg" data-a="ob-next" ${obValid() ? '' : 'aria-disabled="true" style="opacity:.5"'}>${s === 5 ? 'See my profile' : 'Continue'} ${ic('arrowR', 17)}</button>`
-      }
-    </div></div>`;
+/* The answer that chooses the photo of each step. In a list, the last one picked. */
+const STEP_FIELD = { 2: 'interests', 3: 'budget', 4: 'social', 5: 'wellbeing' };
+
+export function photoFor(field, value) {
+  if (field === 'city') return CITIES[value] ? cityPhoto(value) : OTHER_CITY_PHOTO;
+  return ANSWER_PHOTOS[field]?.[value];
+}
+
+/* Changes the photo to match an answer, or to match the step when there is no answer yet. */
+export function updatePhoto(field = STEP_FIELD[ob.step] || 'city') {
+  const answer = ob.d[field];
+  const value = Array.isArray(answer) ? answer.at(-1) : answer;
+  const photo = photoFor(field, value) || Object.values(ANSWER_PHOTOS[field])[0];
+  showBackdrop(photo, field === 'city' && CITIES[value] ? esc(value) : '');
+}
+
+/* An answer with a photo, like the cities of the first step. */
+function photoOption(field, value, selected, title, text = '') {
+  return `<button class="opt photo-opt ${selected ? 'active' : ''}" data-a="ob-toggle" data-f="${field}" data-v="${value}" aria-pressed="${selected}">
+    <span class="cover"><img class="photo" src="${photoUrl('bg-' + photoFor(field, value), true)}" alt="" loading="lazy" decoding="async"></span>
+    <span class="tick">${ic('check', 13, '', 3)}</span><span class="ob"><b>${title}</b>${text ? `<small>${text}</small>` : ''}</span></button>`;
+}
+
+/* A question with one answer, as a row of buttons. */
+function choice(field, question, options) {
+  return `<fieldset class="choice"><legend>${question}</legend><div class="opt-pills">${options
+    .map(
+      ([v, text, more]) =>
+        `<button class="pill ${ob.d[field] === v ? 'active' : ''}" data-a="ob-set" data-f="${field}" data-v="${v}" aria-pressed="${ob.d[field] === v}">${text}${typeof more === 'string' && v !== 'any' ? ` <small>${more}</small>` : ''}</button>`,
+    )
+    .join('')}</div></fieldset>`;
+}
+
+const heading = (title, text) => `<h1>${title}</h1><p class="lead">${text}</p>`;
+
+function cityStep(d) {
+  const other = !CITIES[d.city];
+  return `${heading('Where are you going for your Erasmus?', 'Places, events and trips depend on your city. You can change it later.')}
+    ${cityPicker(d.city, 'ob-city', `<button class="opt other ${other ? 'active' : ''}" data-a="ob-city" data-v="__other" aria-pressed="${other}"><span class="tick">${ic('check', 13, '', 3)}</span><span class="ob"><b>Another city</b><small>Anywhere in Europe</small></span></button>`)}
+    ${other ? `<div class="form-grid mt-16"><div class="field"><label for="obCity">City</label><input class="input" id="obCity" data-ob="city" value="${esc(d.city)}" placeholder="Lyon"></div><div class="field"><label for="obCountry">Country</label><input class="input" id="obCountry" data-ob="country" value="${esc(d.country)}" placeholder="France"></div></div>` : ''}`;
+}
+
+const interestStep =
+  d => `${heading('What do you like?', 'Pick as many as you want. We use them to choose activities, people and trips.')}
+  <div class="opt-grid">${INTERESTS.map(i => photoOption('interests', i.k, d.interests.includes(i.k), i.label, i.d)).join('')}</div>`;
+
+const budgetStep =
+  () => `${heading('How do you like to travel?', 'We keep trips and activities inside your budget.')}
+  ${choice('budget', 'How much can you spend each month?', BUDGETS)}
+  ${choice('freq', 'How often do you want to travel?', FREQS)}
+  ${choice('group', 'How many people do you like to go with?', GROUP_SIZES)}`;
+
+const socialStep =
+  d => `${heading('How do you want to meet people?', 'Pick everything that sounds like you.')}
+  <div class="opt-grid">${SOCIALS.map(([v, text]) => photoOption('social', v, d.social.includes(v), text)).join('')}</div>`;
+
+const wellbeingStep = d => `${heading('What matters to you this semester?', 'You can skip this one.')}
+  <div class="opt-grid">${WELL.map(([v, text]) => photoOption('wellbeing', v, d.wellbeing.includes(v), text)).join('')}</div>
+  <div class="setting checkins"><div class="grow"><b>Ask me how I am each day</b><p class="small muted">Your answers stay on this device. ERASMATE does not replace professional help.</p></div>
+    <label class="switch"><input type="checkbox" aria-label="Ask me how I am each day" data-ob-check="checkins" ${d.checkins ? 'checked' : ''}><span></span></label></div>`;
+
+/* The last step shows what the answers already found. */
+function summaryStep(d) {
+  invalidateItems();
+  const prev = S.profile;
+  S.profile = d; // preview the suggestions with the new profile
+  const first = recommended('activity', 1)[0],
+    trip = bestTrips()[0],
+    alike = peopleRanked().filter(p => p.interests.some(i => d.interests.includes(i))).length;
+  S.profile = prev;
+  invalidateItems();
+  const found = [
+    first && ['First plan', `${esc(first.title)}, ${relDay(first.date)}`],
+    trip && ['First trip', `${tripTitle(trip)}, about €${trip.costs.total}`],
+    alike && ['People', `${alike} students like the same things`],
+  ].filter(Boolean);
+  return `${heading(`${esc(d.city)} is waiting, ${esc(d.name)}`, 'This is what we found with your answers.')}
+    <dl class="answers found">${found.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+    <div class="section-title"><h2>Your answers</h2><button class="link-btn" data-a="ob-goto" data-v="1">Change</button></div>
+    ${answerList(d)}`;
+}
+
+const STEPS = [welcomeHtml, cityStep, interestStep, budgetStep, socialStep, wellbeingStep, summaryStep];
+
+function progress(step) {
+  if (step > OB_STEPS) return '';
+  const bars = Array.from({ length: OB_STEPS }, (_, i) => `<i class="${i < step ? 'done' : ''}"></i>`);
+  return `<div class="onb-progress"><span class="small muted">Step ${step} of ${OB_STEPS}</span><div class="onb-steps">${bars.join('')}</div></div>`;
+}
+
+function footer(step) {
+  const next =
+    step > OB_STEPS
+      ? '<button class="btn btn-primary btn-lg" data-a="ob-finish">Open my dashboard</button>'
+      : `<button class="btn btn-primary btn-lg" data-a="ob-next" ${obValid() ? '' : 'aria-disabled="true"'}>${step === OB_STEPS ? 'Finish' : 'Continue'}</button>`;
+  return `<div class="onb-foot"><button class="btn btn-ghost btn-lg" data-a="ob-back">Back</button><p class="small" id="obHint" role="alert"></p>${next}</div>`;
 }
 
 export function renderOnb() {
-  const d = ob.d,
-    s = ob.step,
-    el = $('#onb');
-  const lbl = (arr, k) => (arr.find(x => x[0] === k) || [])[1] || 'None';
-  let body;
-  if (s === 0) {
-    body = welcomeHtml(d);
-  } else if (s === 1) {
-    body = `<h1>Where are you going for your Erasmus?</h1><p class="lead">Places, events and trip ideas depend on your city. You can change it later.</p>
-      ${cityPicker(d.city, 'ob-city', `<button class="opt ${!CITIES[d.city] ? 'active' : ''}" data-a="ob-city" data-v="__other"><span class="tick">${ic('check', 13, '', 3)}</span><span class="oi tag-lav">${ic('globe', 20)}</span><span><b>Other destination</b><br><small>Anywhere else in Europe</small></span></button>`)}
-      ${!CITIES[d.city] ? `<div class="form-grid mt-16" style="max-width:520px"><div class="field"><label>City</label><input class="input" data-ob="city" value="${esc(d.city)}" placeholder="e.g. Lyon"></div><div class="field"><label>Country</label><input class="input" data-ob="country" value="${esc(d.country)}" placeholder="e.g. France"></div></div>` : ''}`;
-  } else if (s === 2) {
-    body = `<h1>What do you like?</h1><p class="lead">Pick as many as you want. We use them to recommend activities, people and trips. <b class="nowrap">${d.interests.length} selected</b></p>
-      <div class="opt-grid">${INTERESTS.map(i => optCard(d.interests.includes(i.k), `data-a="ob-toggle" data-f="interests" data-v="${i.k}"`, i.icon, i.c, i.label, i.d)).join('')}</div>`;
-  } else if (s === 3) {
-    body = `<h1>How much do you want to spend?</h1><p class="lead">For trips and activities, each month.</p>
-      <div class="opt-grid" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">${BUDGETS.map(b => optCard(d.budget === b[0], `data-a="ob-set" data-f="budget" data-v="${b[0]}"`, null, '', b[1], b[0] === 'flex' ? 'Show me everything' : 'Monthly')).join('')}</div>
-      <div class="q-block"><h3>How often would you like to travel?</h3><div class="opt-pills">${FREQS.map(f => `<button class="pill ${d.freq === f[0] ? 'active' : ''}" data-a="ob-set" data-f="freq" data-v="${f[0]}">${f[1]}</button>`).join('')}</div></div>
-      <div class="q-block"><h3>Preferred group size</h3><div class="opt-grid" style="grid-template-columns:repeat(auto-fill,minmax(170px,1fr));margin-top:0">${GROUP_SIZES.map(g => optCard(d.group === g[0], `data-a="ob-set" data-f="group" data-v="${g[0]}"`, null, '', g[1], g[2])).join('')}</div></div>`;
-  } else if (s === 4) {
-    body = `<h1>How would you like to meet people?</h1><p class="lead">Choose all that feel right and we'll suggest people and groups that fit.</p>
-      <div class="opt-grid">${SOCIALS.map(o => optCard(d.social.includes(o[0]), `data-a="ob-toggle" data-f="social" data-v="${o[0]}"`, o[2], 'green', o[1], '')).join('')}</div>`;
-  } else if (s === 5) {
-    body = `<h1>What matters most to you?</h1><p class="lead">Optional. This helps us suggest balanced plans and gentle reminders.</p>
-      <div class="opt-grid">${WELL.map(o => optCard(d.wellbeing.includes(o[0]), `data-a="ob-toggle" data-f="wellbeing" data-v="${o[0]}"`, o[2], 'lav', o[1], '')).join('')}</div>
-      <div class="privacy-note">${ic('lock', 18)}<div><b>Check-ins are optional and private by default.</b><br><span class="muted">Your mood data stays on this device and is never shared with other students. ERASMATE is not a substitute for professional support.</span></div>
-        <label class="switch" style="margin-left:auto" title="Daily check-ins"><input type="checkbox" data-ob-check="checkins" ${d.checkins ? 'checked' : ''}><span></span></label></div>`;
-  } else {
-    const [pn, pd] = persona(d);
-    invalidateItems();
-    const prev = S.profile;
-    S.profile = d; // preview recommendations with the new profile
-    const recs = recommended('activity', 3),
-      trip = bestTrips()[0];
-    S.profile = prev;
-    invalidateItems();
-    body = `<h1>Your profile is ready</h1><p class="lead">Here's what we learned, ${esc(d.name)}. Everything below shapes what you'll see across ERASMATE.</p>
-      <div class="summary">
-        <div class="card pad">
-          <div class="sum-row"><span class="k">Destination</span><b>${esc(d.city)}, ${esc(d.country || cityInfo(d.city).country)}</b></div>
-          <div class="sum-row"><span class="k">Interests</span><div class="row-wrap">${d.interests.map(i => `<span class="tag tag-${INT[i].c}">${INT[i].label}</span>`).join('')}</div></div>
-          <div class="sum-row"><span class="k">Monthly budget</span><b>${lbl(BUDGETS, d.budget).replace('/month', '')}</b></div>
-          <div class="sum-row"><span class="k">Travel frequency</span><b>${lbl(FREQS, d.freq)}</b></div>
-          <div class="sum-row"><span class="k">Group size</span><b>${lbl(GROUP_SIZES, d.group)}</b></div>
-          <div class="sum-row"><span class="k">Meeting people</span><span>${d.social.map(x => lbl(SOCIALS, x)).join(', ') || 'None'}</span></div>
-          <div class="sum-row"><span class="k">Well-being focus</span><span>${d.wellbeing.map(x => lbl(WELL, x)).join(', ') || 'None'}</span></div>
-          <button class="link-btn mt-8" data-a="ob-goto" data-v="1">${ic('edit', 14)} Edit answers</button>
-        </div>
-        <div class="persona"><span class="xs" style="opacity:.75;font-weight:650;letter-spacing:.06em;text-transform:uppercase">Your Erasmus persona</span><h2>${pn}</h2><p>${pd}</p>
-          <ul>${trip ? `<li>${ic('check', 15)}<span>Next adventure idea: <b>${trip.dest}</b>, ${trip.durLabel.toLowerCase()} for about €${trip.costs.total}</span></li>` : ''}
-          ${recs.map(r => `<li>${ic('check', 15)}<span>${esc(r.title)} · ${relDay(r.date)}</span></li>`).join('')}
-          <li>${ic('check', 15)}<span>${peopleRanked().filter(p => p.interests.some(i => d.interests.includes(i))).length} students share your interests</span></li></ul></div>
-      </div>`;
+  const { d, step } = ob,
+    el = $('#onb'),
+    panel = $('#onbPanel');
+  // The same step again after a click: keep the scroll position and the search
+  const same = drawn === step && $('#onbMain');
+  const top = same ? $('#onbMain').scrollTop : 0,
+    query = (same && $('#onb [data-in="city-q"]')?.value) || '';
+  const brand = `<div class="row"><div class="brand-mark">${logoMark()}</div><b class="brand-name">ERASMATE</b></div>`;
+  const close = ob.editing
+    ? `<button class="icon-btn" data-a="ob-close" aria-label="Close">${ic('x', 18)}</button>`
+    : '';
+  el.classList.toggle('onb-welcome', step === 0);
+  panel.innerHTML = `<div class="onb-top">${brand}${step ? progress(step) : ''}${close}</div>
+    <div class="onb-main" id="onbMain"><div class="onb-card ${same ? '' : 'enter'}">${STEPS[step](d)}</div></div>
+    ${step ? footer(step) : ''}`;
+  drawn = step;
+  if (query) {
+    $('#onb [data-in="city-q"]').value = query;
+    filterCities(query);
   }
-  el.classList.toggle('onb-welcome', s === 0);
-  const done = s === 6;
-  el.innerHTML = `<div class="onb-top">
-      <div class="row"><div class="brand-mark">${logoMark()}</div><b class="brand-name">ERASMATE</b></div>
-      ${s > 0 && !done ? `<div class="onb-progress"><div class="onb-steps">${Array.from({ length: OB_STEPS }, (_, i) => `<i class="${i + 1 < s ? 'done' : i + 1 === s ? 'cur' : ''}"></i>`).join('')}</div><span class="xs subtle bold">Step ${s} of ${OB_STEPS}</span></div>` : '<div></div>'}
-      ${ob.editing ? `<button class="close-fab" data-a="ob-close" aria-label="Close">${ic('x', 18)}</button>` : '<div style="width:36px"></div>'}
-    </div>
-    <div class="onb-main"><div class="onb-card" key="${s}">${body}</div></div>
-    ${s === 0 ? '' : footer(s, done)}`;
-  el.scrollTop = 0;
+  $('#onbMain').scrollTop = top;
+  if (step && !same) updatePhoto();
 }
 
 export function obUpdateNext() {
   const b = $('[data-a="ob-next"]');
-  if (b && ob.step > 0) {
-    const v = obValid();
-    b.style.opacity = v ? '' : '.5';
-    v ? b.removeAttribute('aria-disabled') : b.setAttribute('aria-disabled', 'true');
-  }
+  if (!b || !ob.step) return;
+  if (obValid()) b.removeAttribute('aria-disabled');
+  else b.setAttribute('aria-disabled', 'true');
 }

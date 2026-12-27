@@ -90,7 +90,7 @@ export const generalActions = {
         t.itinerary[0].items[0].time,
         t.days * 24 - 14,
         t.dest,
-        'ERASMATE trip · est. €' + t.costs.total,
+        'ERASMATE trip, about €' + t.costs.total,
       ),
       'text/calendar',
     );

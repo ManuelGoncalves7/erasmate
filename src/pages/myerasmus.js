@@ -1,186 +1,182 @@
-/* My Erasmus page: calendar and saved plans. */
-import { cover, art } from '../components/art.js';
-import { evChip, listRow, emptyState, joinBtn } from '../components/cards.js';
+/* My Erasmus page: the calendar first, then everything the student saved. */
+import { cover } from '../components/art.js';
+import { emptyState, evChip, joinBtn, listRow, placePrice, priceLabel } from '../components/cards.js';
 import { ic } from '../components/icons.js';
 import { weekItems } from '../services/calendar.js';
-import { tripTitle } from '../services/travel.js';
-import { placesFor, city } from '../services/city.js';
-import { item, isPast, whenStr, allItems, isJoined } from '../services/items.js';
+import { city, placesFor } from '../services/city.js';
+import { allItems, isJoined, isPast, item, whenStr } from '../services/items.js';
 import { upcoming } from '../services/recommendations.js';
+import { tripTitle } from '../services/travel.js';
 import { S } from '../state/store.js';
 import { ui } from '../state/ui.js';
-import { addDays, WEEK0, parseISO, TODAY, MON, iso, DOW, relDay, fmtDate } from '../utils/dates.js';
+import { addDays, DOW, dowIdx, fmtDate, iso, MON, parseISO, relDay, TODAY } from '../utils/dates.js';
 import { esc } from '../utils/dom.js';
-import { euro } from '../utils/helpers.js';
+
+const MAX_EVENTS = 3;
+
+/* ---------- Calendar ---------- */
+
+const dayMonth = d => `${d.getDate()} ${MON[d.getMonth()]}`;
+
+function calendarDay(d) {
+  const date = parseISO(d.date),
+    today = d.date === iso(TODAY),
+    canAdd = date >= TODAY;
+  return `<li class="cal-day ${today ? 'today' : ''} ${canAdd ? '' : 'past'}">
+    <h3><span>${today ? 'Today' : DOW[dowIdx(date)]}</span> <b>${date.getDate()}</b></h3>
+    ${d.items.map(evChip).join('')}
+    ${canAdd ? `<button class="cal-add" data-a="add-personal" data-v="${d.date}" aria-label="Add a plan on ${fmtDate(date, true)}">${ic('plus', 16)}</button>` : ''}</li>`;
+}
+
+/* Seven days from today, so the calendar always shows what comes next. */
+function calendar() {
+  const start = addDays(TODAY, ui.my.weekOffset * 7),
+    days = weekItems(start);
+  const free = days.every(d => !d.items.length);
+  return `<section class="calendar" aria-label="Calendar">
+    <div class="cal-bar"><h2>${dayMonth(start)} to ${dayMonth(addDays(start, 6))}</h2>
+      <div class="row">${ui.my.weekOffset ? '<button class="btn btn-ghost btn-sm" data-a="week" data-v="0">Today</button>' : ''}
+        <button class="btn btn-ghost btn-sm btn-icon" data-a="week" data-v="-1" aria-label="Previous 7 days">${ic('chevL', 16)}</button><button class="btn btn-ghost btn-sm btn-icon" data-a="week" data-v="1" aria-label="Next 7 days">${ic('chevR', 16)}</button></div></div>
+    <ol class="cal">${days.map(calendarDay).join('')}</ol>
+    ${free ? `<p class="muted">These days are free. <button class="text-link" data-a="nav" data-to="discover">Find something to do</button> or <button class="text-link" data-a="nav" data-to="planner">plan a trip</button>.</p>` : ''}
+  </section>`;
+}
+
+/* ---------- Rows ---------- */
+
+const row = (picture, name, details, actions) =>
+  `<div class="list-item">${picture}<div class="grow">${name}<span class="small muted">${details}</span></div>${actions}</div>`;
+const nameButton = (action, id, name) =>
+  `<button class="bold" data-a="${action}" data-id="${id}">${esc(name)}</button>`;
+const removeButton = (action, id, name, icon = 'x') =>
+  `<button class="btn btn-sm btn-text btn-icon" data-a="${action}" data-id="${id}" aria-label="Remove ${esc(name)}">${ic(icon, 15)}</button>`;
+
+const tripRow = t =>
+  row(
+    cover(t.art),
+    nameButton('trip', t.id, tripTitle(t)),
+    `${fmtDate(t.date)}, €${t.costs.total}${t.group ? `, ${esc(t.group)}` : ''}`,
+    removeButton('del-trip', t.id, t.dest, 'trash'),
+  );
+const personalRow = p =>
+  row(
+    `<span class="list-blank">${ic('user', 18)}</span>`,
+    nameButton('personal', p.id, p.title),
+    `${relDay(p.date)}, ${p.time}`,
+    removeButton('del-personal', p.id, p.title, 'trash'),
+  );
+const savedRow = i =>
+  row(
+    cover(i.art),
+    nameButton('open', i.id, i.title),
+    `${whenStr(i)}, ${priceLabel(i).toLowerCase()}`,
+    (isPast(i) ? '' : joinBtn(i)) + removeButton('save', i.id, i.title),
+  );
+const placeRow = p =>
+  row(
+    p.art ? cover(p.art) : '',
+    nameButton('place', p.id, p.name),
+    `${p.cat}, ${p.dur}, ${placePrice(p).toLowerCase()}`,
+    removeButton('save-place', p.id, p.name),
+  );
+const completedRow = i =>
+  row(cover(i.art), nameButton('open', i.id, i.title), `${fmtDate(i.date)}, ${esc(i.loc)}`, '');
+
+/* ---------- List view ---------- */
+
+function agenda(activities) {
+  const all = [
+    ...activities.map(i => ({ date: i.date, time: i.time, html: listRow(i) })),
+    ...S.personal
+      .filter(p => parseISO(p.date) >= TODAY)
+      .map(p => ({ date: p.date, time: p.time, html: personalRow(p) })),
+    ...S.trips
+      .filter(t => parseISO(t.date) >= TODAY)
+      .map(t => ({ date: t.date, time: '00:00', html: tripRow(t) })),
+  ].sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+  if (!all.length)
+    return emptyState(
+      'calendar',
+      'Nothing planned yet',
+      'Join an activity or save a trip.',
+      `<button class="btn btn-primary btn-sm mt-8" data-a="nav" data-to="discover">See activities</button>`,
+    );
+  const dates = [...new Set(all.map(x => x.date))];
+  return dates
+    .map(
+      date =>
+        `<section class="list-day"><h2>${fmtDate(date, true)}</h2>${all
+          .filter(x => x.date === date)
+          .map(x => x.html)
+          .join('')}</section>`,
+    )
+    .join('');
+}
+
+/* ---------- Page ---------- */
 
 export function myerasmusPage() {
   const m = ui.my;
-  const ws = addDays(WEEK0, m.weekOffset * 7),
-    days = weekItems(ws);
-  const joinedItems = S.joined.map(item).filter(Boolean);
-  const upcomingJ = joinedItems
+  const joined = S.joined.map(item).filter(Boolean);
+  const next = joined
     .filter(i => !isPast(i) && !S.completed.includes(i.id))
     .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
-  const completed = joinedItems.filter(i => isPast(i) || S.completed.includes(i.id));
-  const savedItems = S.saved.map(item).filter(Boolean);
-  const places = placesFor(city()).filter(p => S.savedPlaces.includes(p.id));
-  const futureTrips = S.trips.filter(t => parseISO(t.date) >= TODAY);
-  let main;
-  if (m.view === 'week') {
-    main = `<div class="between" style="margin-bottom:12px"><div class="row"><button class="btn btn-ghost btn-sm btn-icon" data-a="week" data-v="-1" aria-label="Previous week">${ic('chevL', 16)}</button><button class="btn btn-ghost btn-sm" data-a="week" data-v="0">This week</button><button class="btn btn-ghost btn-sm btn-icon" data-a="week" data-v="1" aria-label="Next week">${ic('chevR', 16)}</button></div>
-      <b>${parseISO(days[0].date).getDate()} ${MON[parseISO(days[0].date).getMonth()]} – ${parseISO(days[6].date).getDate()} ${MON[parseISO(days[6].date).getMonth()]}</b></div>
-      <div class="cal">${days
-        .map((d, i) => {
-          const dt = parseISO(d.date);
-          return `<div class="cal-col ${d.date === iso(TODAY) ? 'today' : ''} ${i > 4 ? 'weekend' : ''}"><div class="cal-head"><span class="dn">${DOW[i]}</span><span class="dd">${dt.getDate()}</span></div><div class="cal-body">${d.items.map(evChip).join('')}${dt >= TODAY ? `<button class="day-empty" style="margin-top:auto" data-a="add-personal" data-v="${d.date}">+ Add</button>` : ''}</div></div>`;
-        })
-        .join('')}</div>`;
-  } else {
-    const all = [];
-    upcomingJ.forEach(i => all.push({ date: i.date, time: i.time, html: listRow(i) }));
-    S.personal
-      .filter(p => parseISO(p.date) >= TODAY)
-      .forEach(p =>
-        all.push({
-          date: p.date,
-          time: p.time,
-          html: `<div class="list-item"><span class="time">${p.time}</span><span class="av av-sm" style="background:var(--surface-3);color:var(--text-2)">${ic('user', 15)}</span><div class="grow"><b>${esc(p.title)}</b><div class="xs subtle">Personal plan</div></div><button class="btn btn-sm btn-text btn-icon" data-a="del-personal" data-id="${p.id}" title="Remove">${ic('trash', 15)}</button></div>`,
-        }),
-      );
-    futureTrips.forEach(t =>
-      all.push({
-        date: t.date,
-        time: '00:00',
-        html: `<div class="list-item">${cover(t.art)}<div class="grow"><b>Trip: ${esc(t.dest)}</b><div class="xs subtle">${t.durLabel} · €${t.costs.total}${t.group ? ' · ' + esc(t.group) : ''}</div></div><button class="btn btn-sm btn-ghost" data-a="trip" data-id="${t.id}">View</button></div>`,
-      }),
-    );
-    all.sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
-    let last = '';
-    main = all.length
-      ? all
-          .map(x => {
-            const h =
-              x.date !== last
-                ? `${last ? '</div>' : ''}<div class="list-day"><h4>${relDay(x.date)} · ${fmtDate(x.date)}</h4>`
-                : '';
-            last = x.date;
-            return h + x.html;
-          })
-          .join('') + '</div>'
-      : emptyState(
-          'calendar',
-          'Nothing planned yet',
-          'Join an activity or save a trip to fill your planner.',
-          `<button class="btn btn-primary btn-sm mt-8" data-a="nav" data-to="discover">Discover activities</button>`,
-        );
-  }
-  let tabBody;
-  if (m.tab === 'upcoming')
-    tabBody = upcomingJ.length
-      ? upcomingJ.map(listRow).join('')
-      : emptyState('calendar', 'No upcoming activities', "Find something you'll enjoy in Discover.");
-  else if (m.tab === 'saved')
-    tabBody = savedItems.length
-      ? savedItems
-          .map(
-            i =>
-              `<div class="list-item">${cover(i.art)}<div class="grow" style="min-width:0"><button class="bold ellipsis" style="display:block;text-align:left" data-a="open" data-id="${i.id}">${esc(i.title)}</button><div class="xs subtle">${whenStr(i)} · ${euro(i.cost)}</div></div>${isPast(i) ? '' : joinBtn(i)}<button class="btn btn-sm btn-text btn-icon" data-a="save" data-id="${i.id}" title="Remove from saved">${ic('x', 15)}</button></div>`,
-          )
-          .join('')
-      : emptyState('bookmark', 'No saved activities', 'Tap the bookmark on any activity to save it here.');
-  else if (m.tab === 'trips')
-    tabBody = S.trips.length
-      ? S.trips
-          .map(
-            t =>
-              `<div class="list-item">${cover(t.art)}<div class="grow"><b>${esc(tripTitle(t))}</b><div class="xs subtle">${fmtDate(t.date, true)} · €${t.costs.total} · ${t.styleLabel}${t.group ? ' · ' + esc(t.group) : ''}</div></div><button class="btn btn-sm btn-ghost" data-a="trip" data-id="${t.id}">View</button><button class="btn btn-sm btn-text btn-icon" data-a="del-trip" data-id="${t.id}" title="Remove">${ic('trash', 15)}</button></div>`,
-          )
-          .join('')
-      : emptyState(
-          'plane',
-          'No trips planned',
-          'Build a personalised itinerary in the Travel Planner.',
-          `<button class="btn btn-primary btn-sm mt-8" data-a="nav" data-to="planner">Plan a trip</button>`,
-        );
-  else if (m.tab === 'places')
-    tabBody = places.length
-      ? places
-          .map(
-            p =>
-              `<div class="list-item">${cover(p.art)}<div class="grow"><button class="bold" data-a="place" data-id="${p.id}">${esc(p.name)}</button><div class="xs subtle">${p.cat} · ${p.dur} · ${p.cost ? '~€' + p.cost : 'Free'}</div></div><button class="btn btn-sm btn-text btn-icon" data-a="save-place" data-id="${p.id}" title="Remove">${ic('x', 15)}</button></div>`,
-          )
-          .join('')
-      : emptyState('pin', 'No saved places', 'Save places from Discover → Places.');
-  else
-    tabBody = completed.length
-      ? completed
-          .map(
-            i =>
-              `<div class="list-item">${cover(i.art)}<div class="grow"><b>${esc(i.title)}</b><div class="xs subtle">${fmtDate(i.date)} · ${esc(i.loc)}</div></div><span class="tag tag-green">${ic('check', 12)} Completed</span></div>`,
-          )
-          .join('')
-      : emptyState('check', 'Nothing completed yet', 'Your memories will collect here.');
-  const gDone = S.goals.filter(g => g.done).length;
+  const tabs = [
+    ['upcoming', 'Joined', next, listRow, ['calendar', 'Nothing here yet', 'Join an activity in Discover.']],
+    [
+      'saved',
+      'Saved',
+      S.saved.map(item).filter(Boolean),
+      savedRow,
+      ['bookmark', 'Nothing saved', 'Use the bookmark on any activity or event.'],
+    ],
+    ['trips', 'Trips', S.trips, tripRow, ['plane', 'No trips yet', 'Save one in the Travel Planner.']],
+    [
+      'places',
+      'Places',
+      placesFor(city()).filter(p => S.savedPlaces.includes(p.id)),
+      placeRow,
+      ['pin', 'No saved places', 'Save places in Discover.'],
+    ],
+    [
+      'completed',
+      'Done',
+      joined.filter(i => isPast(i) || S.completed.includes(i.id)),
+      completedRow,
+      ['check', 'Nothing done yet', 'Activities you finish appear here.'],
+    ],
+  ];
+  // The list view already shows what the student joined
+  if (m.view === 'list') tabs.shift();
+  const [current, , list, toRow, empty] = tabs.find(([v]) => v === m.tab) || tabs[0];
+  const events = upcoming(allItems().filter(i => i.kind === 'event'))
+    .sort((a, b) => a.date.localeCompare(b.date))
+    .slice(0, MAX_EVENTS);
   return `
-  <div class="page-head"><div><h1>My Erasmus</h1><p>Your activities, trips and personal plans.</p></div>
+  <div class="page-head my-head"><div><h1>My Erasmus</h1></div>
     <div class="row-wrap"><div class="seg">${[
-      ['week', 'Week', 'grid'],
-      ['list', 'List', 'list'],
+      ['week', 'Calendar'],
+      ['list', 'List'],
     ]
       .map(
-        v =>
-          `<button class="${m.view === v[0] ? 'active' : ''}" data-a="my-view" data-v="${v[0]}">${ic(v[2], 15)} ${v[1]}</button>`,
+        ([v, label]) =>
+          `<button class="${m.view === v ? 'active' : ''}" data-a="my-view" data-v="${v}" aria-pressed="${m.view === v}">${label}</button>`,
       )
-      .join(
-        '',
-      )}</div><button class="btn btn-primary" data-a="add-personal">${ic('plus', 16)} Add plan</button></div></div>
-  <div class="kpis" style="margin-bottom:22px">
-    ${[
-      ['Upcoming', upcomingJ.length, 'calendar', 'blue'],
-      ['Saved', savedItems.length + places.length, 'bookmark', 'lav'],
-      ['Trips planned', S.trips.length, 'plane', 'teal'],
-      ['Completed', completed.length, 'check', 'green'],
-    ]
-      .map(
-        ([l, v, icn, c]) =>
-          `<div class="card kpi"><div class="between"><span>${l}</span><span class="tag tag-${c}" style="width:30px;height:30px;padding:0;justify-content:center">${ic(icn, 15)}</span></div><b class="mt-8">${v}</b></div>`,
-      )
-      .join('')}
-  </div>
-  ${main}
-  <div class="layout mt-24"><div>
-    <div class="seg" style="margin-bottom:14px">${[
-      ['upcoming', 'Upcoming'],
-      ['saved', 'Saved'],
-      ['trips', 'Trips'],
-      ['places', 'Places'],
-      ['completed', 'Completed'],
-    ]
-      .map(
-        t =>
-          `<button class="${m.tab === t[0] ? 'active' : ''}" data-a="my-tab" data-v="${t[0]}">${t[1]}</button>`,
-      )
-      .join('')}</div>
-    ${tabBody}
-  </div><aside>
-    <div class="card pad"><div class="card-head"><h2>${ic('target', 16)} Well-being goals</h2><div class="ring" style="--p:${S.goals.length ? Math.round((gDone / S.goals.length) * 100) : 0};width:48px;height:48px" data-label="${gDone}/${S.goals.length}"></div></div>
+      .join('')}</div><button class="btn btn-primary" data-a="add-personal">Add a plan</button></div></div>
+  ${m.view === 'week' ? calendar() : agenda(next)}
+  <div class="my-more"><section>
+    <div class="seg" role="tablist" aria-label="Your lists">${tabs.map(([v, label, items]) => `<button role="tab" aria-selected="${current === v}" class="${current === v ? 'active' : ''}" data-a="my-tab" data-v="${v}">${label} <span class="subtle">${items.length}</span></button>`).join('')}</div>
+    <div class="my-list">${list.length ? list.map(toRow).join('') : emptyState(...empty)}</div>
+  </section><aside>
+    <section><h2>Small things for this week</h2>
       ${S.goals
         .slice(0, 5)
         .map(
           g =>
-            `<div class="goal ${g.done ? 'done' : ''}" style="padding:7px 4px"><button class="check" data-a="goal" data-id="${g.id}" aria-label="${esc(g.text)}">${ic('check', 14, '', 3)}</button><span class="gt small">${esc(g.text)}</span></div>`,
+            `<div class="goal ${g.done ? 'done' : ''}"><button class="check" data-a="goal" data-id="${g.id}" role="checkbox" aria-checked="${g.done}" aria-label="${esc(g.text)}">${ic('check', 14, '', 3)}</button><span class="gt">${esc(g.text)}</span></div>`,
         )
         .join('')}
-      <button class="link-btn mt-8" data-a="nav" data-to="wellbeing">Open well-being ${ic('chevR', 13)}</button></div>
-    <div class="card pad"><div class="card-head"><h2>${ic('ticket', 16)} Upcoming events</h2></div>
-      ${upcoming(allItems().filter(i => i.kind === 'event'))
-        .sort((a, b) => a.date.localeCompare(b.date))
-        .slice(0, 4)
-        .map(
-          e =>
-            `<div class="mini-person"><div class="cover" style="width:40px;height:40px;border-radius:10px;flex:none">${art(e.art)}</div><div class="grow" style="min-width:0"><button class="bold small ellipsis" style="display:block;text-align:left" data-a="open" data-id="${e.id}">${esc(e.title)}</button><span class="xs subtle">${relDay(e.date)}, ${e.time}</span></div>${isJoined(e.id) ? `<span class="tag tag-green">Going</span>` : ''}</div>`,
-        )
-        .join('')}
-    </div>
+      <button class="text-link" data-a="nav" data-to="wellbeing">Change this list</button></section>
+    ${events.length ? `<section><h2>Coming up in ${esc(city())}</h2><ul class="plain-list">${events.map(e => `<li>${nameButton('open', e.id, e.title)}<span class="small muted">${whenStr(e)}${isJoined(e.id) ? '. You plan to go' : ''}</span></li>`).join('')}</ul></section>` : ''}
   </aside></div>`;
 }

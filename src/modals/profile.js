@@ -48,7 +48,12 @@ export function creditsModal() {
       .flat()
       .map(p => [p.art, p.name]),
   );
-  const label = art => names[art] || art.replace('city-', '').replace(/^./, c => c.toUpperCase());
+  const label = art =>
+    names[art] ||
+    art
+      .replace(/^(city|bg)-/, '')
+      .replace(/-/g, ' ')
+      .replace(/^./, c => c.toUpperCase());
   return `${mHead('Photo credits', 'Photos without a name here come from Unsplash.')}
   <div class="modal-body"><ul class="credits">${Object.keys(PHOTO_CREDITS)
     .map(

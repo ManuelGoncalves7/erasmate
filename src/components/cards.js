@@ -3,15 +3,10 @@ import { cover } from './art.js';
 import { ic } from './icons.js';
 import { CAT_STYLE } from '../data/activities.js';
 
-import { isPast, isJoined, going } from '../services/items.js';
+import { isPast, isJoined, going, whenStr } from '../services/items.js';
 import { S } from '../state/store.js';
-import { relDay } from '../utils/dates.js';
 import { esc } from '../utils/dom.js';
 import { euro } from '../utils/helpers.js';
-
-export function optCard(sel, attrs, icon, color, title, sub) {
-  return `<button class="opt ${sel ? 'active' : ''}" ${attrs} aria-pressed="${sel}"><span class="tick">${ic('check', 13, '', 3)}</span>${icon ? `<span class="oi tag-${color}">${ic(icon, 20)}</span>` : ''}<span><b>${title}</b>${sub ? `<br><small>${sub}</small>` : ''}</span></button>`;
-}
 
 export function catTag(cat, solid) {
   const st = CAT_STYLE[cat] || ['', '', 'sparkles'];
@@ -44,15 +39,10 @@ export function placePrice(p) {
   return p.cost ? (p.url ? '' : 'About ') + euro(p.cost) : 'Free';
 }
 
+/* Something in the calendar: an activity, a trip or a personal plan. */
 export function evChip(x) {
-  const cls = (CAT_STYLE[x.cat] || CAT_STYLE.Social)[1];
-  const a =
-    x.type === 'item'
-      ? `data-a="open" data-id="${x.id}"`
-      : x.type === 'trip'
-        ? `data-a="trip" data-id="${x.id}"`
-        : `data-a="personal" data-id="${x.id}"`;
-  return `<button class="ev ${cls}" ${a}><b class="clamp2">${esc(x.title)}</b><small>${x.time}</small></button>`;
+  const action = { item: 'open', trip: 'trip', personal: 'personal' }[x.type];
+  return `<button class="ev ev-${x.type}" data-a="${action}" data-id="${x.id}"><small>${x.time}</small><b>${esc(x.title)}</b></button>`;
 }
 
 export function connectBtn(s, small) {
@@ -64,7 +54,8 @@ export function connectBtn(s, small) {
   return `<button class="btn btn-sm ${small ? 'btn-soft btn-icon' : 'btn-soft'}" data-a="connect" data-id="${s.id}" title="Connect">${ic('userPlus', 15)}${small ? '' : ' Connect'}</button>`;
 }
 
+/* A line in the lists of My Erasmus: picture or time, name, details and actions. */
 export function listRow(i) {
-  return `<div class="list-item"><span class="time">${i.time}</span>${cover(i.art)}<div class="grow" style="min-width:0"><button class="bold ellipsis" style="display:block;text-align:left" data-a="open" data-id="${i.id}">${esc(i.title)}</button><div class="xs subtle ellipsis">${relDay(i.date)} · ${esc(i.loc)} · ${euro(i.cost)}</div></div>
-    <button class="btn btn-sm btn-ghost" data-a="complete" data-id="${i.id}" title="Mark as completed">${ic('check', 14)}<span class="hide-sm"> Done</span></button><button class="btn btn-sm btn-text btn-icon" data-a="join" data-id="${i.id}" title="Remove from my plans">${ic('trash', 15)}</button></div>`;
+  return `<div class="list-item">${cover(i.art)}<div class="grow"><button class="bold" data-a="open" data-id="${i.id}">${esc(i.title)}</button><span class="small muted">${whenStr(i)}, ${esc(i.loc)}, ${priceLabel(i).toLowerCase()}</span></div>
+    <button class="btn btn-sm btn-ghost" data-a="complete" data-id="${i.id}">Done</button><button class="btn btn-sm btn-text btn-icon" data-a="join" data-id="${i.id}" aria-label="Leave ${esc(i.title)}">${ic('trash', 15)}</button></div>`;
 }

@@ -62,38 +62,6 @@ export function peopleRanked() {
   );
 }
 
-export function persona(p) {
-  const i = new Set(p.interests);
-  if (i.has('travel') && (i.has('people') || i.has('nightlife')))
-    return [
-      'The Social Explorer',
-      'You collect cities and friends at the same pace. Expect weekend trips with new people and lively evenings.',
-    ];
-  if (i.has('nature') && (i.has('sports') || i.has('travel')))
-    return [
-      'The Outdoor Adventurer',
-      "Lakes, peaks and fresh air. We'll prioritise hikes, day trips and active groups.",
-    ];
-  if (i.has('culture') || i.has('music'))
-    return [
-      'The Culture Seeker',
-      "Museums, concerts and hidden corners. We'll surface the city's cultural side.",
-    ];
-  if (i.has('sports') || i.has('football') || i.has('padel'))
-    return [
-      'The Active Teammate',
-      'You meet people through games and sport. Expect matches, courts and teams to join.',
-    ];
-  if (i.has('food'))
-    return ['The Food Explorer', 'Markets, dinners and local dishes, the tastiest way to make friends.'];
-  if (i.has('wellbeing'))
-    return [
-      'The Balanced Explorer',
-      "Calm, curious and intentional. We'll keep things low-pressure and well-paced.",
-    ];
-  return ['The Open-Minded Explorer', "A bit of everything. We'll mix it up and learn as you go."];
-}
-
 /* Interests that each kind of place suits. */
 const PLACE_INTERESTS = {
   Landmark: ['travel', 'culture'],

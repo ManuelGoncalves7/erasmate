@@ -30,7 +30,7 @@ export const PLACES = {
       cost: 14,
       dur: 'Full day',
       dist: '1 h by bus',
-      desc: 'The iconic lake with its island church and cliff-top castle. Rent a pletna boat or walk the 6 km loop around the lake.',
+      desc: 'A lake with its island church and cliff-top castle. Rent a pletna boat or walk the 6 km loop around the lake.',
     },
     {
       id: 'p3',
@@ -40,7 +40,7 @@ export const PLACES = {
       cost: 18,
       dur: 'Full day',
       dist: '1 h 45 min by bus',
-      desc: 'Quieter, wilder and bigger than Bled, inside Triglav National Park. Perfect for hiking to the Savica waterfall.',
+      desc: 'Quieter, wilder and bigger than Bled, inside Triglav National Park. Good for hiking to the Savica waterfall.',
     },
     {
       id: 'p4',

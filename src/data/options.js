@@ -32,10 +32,10 @@ export const STYLES = [
 ];
 
 export const BUDGETS = [
-  ['u100', 'Under €100/month', 100],
-  ['100-200', '€100–€200/month', 200],
-  ['200-350', '€200–€350/month', 350],
-  ['350-500', '€350–€500/month', 500],
+  ['u100', 'Under €100 a month', 100],
+  ['100-200', '€100 to €200 a month', 200],
+  ['200-350', '€200 to €350 a month', 350],
+  ['350-500', '€350 to €500 a month', 500],
   ['flex', 'Flexible budget', 400],
 ];
 
@@ -47,26 +47,26 @@ export const FREQS = [
 ];
 
 export const GROUP_SIZES = [
-  ['small', 'Small groups', '2–5 people'],
-  ['medium', 'Medium groups', '6–12 people'],
-  ['large', 'Large groups', '12+ people'],
-  ['any', 'No preference', 'Whatever feels right'],
+  ['small', 'Small groups', '2 to 5 people'],
+  ['medium', 'Medium groups', '6 to 12 people'],
+  ['large', 'Large groups', 'More than 12 people'],
+  ['any', 'No preference', 'I like both'],
 ];
 
 export const SOCIALS = [
-  ['communities', 'Join existing communities', 'users'],
-  ['sports', 'Through sports & activities', 'dumbbell'],
-  ['trips', 'Through trips', 'plane'],
-  ['parties', 'Parties & events', 'party'],
-  ['similar', 'People with similar interests', 'sparkles'],
-  ['mix', 'A mix of everything', 'compass'],
+  ['communities', 'In student groups'],
+  ['sports', 'Playing sports'],
+  ['trips', 'On trips'],
+  ['parties', 'At parties'],
+  ['similar', 'With a shared hobby'],
+  ['mix', 'A bit of everything'],
 ];
 
 export const WELL = [
-  ['routine', 'Maintaining a healthy routine', 'sun'],
-  ['people', 'Meeting new people', 'users'],
-  ['stress', 'Managing stress', 'leaf'],
-  ['lonely', 'Avoiding loneliness', 'heart'],
-  ['balance', 'Balancing studies & social life', 'sliders'],
-  ['discover', 'Discovering new experiences', 'compass'],
+  ['routine', 'A healthy routine'],
+  ['people', 'Meeting new people'],
+  ['stress', 'Less stress'],
+  ['lonely', 'Not feeling alone'],
+  ['balance', 'Time to study and to go out'],
+  ['discover', 'Trying new things'],
 ];

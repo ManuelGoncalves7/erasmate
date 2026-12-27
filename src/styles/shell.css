@@ -19,7 +19,7 @@
 .brand-mark {
   width: 36px;
   height: 36px;
-  border-radius: 11px;
+  border-radius: var(--r-sm);
   background: linear-gradient(140deg, #172b4d 0%, #2b4b8c 100%);
   display: grid;
   place-items: center;
@@ -151,7 +151,7 @@
 .search input {
   width: 100%;
   height: 40px;
-  border-radius: 12px;
+  border-radius: var(--r-sm);
   border: 1px solid var(--border);
   background: var(--surface);
   padding: 0 70px 0 40px;
@@ -216,7 +216,7 @@
   align-items: center;
   gap: 11px;
   padding: 8px 10px;
-  border-radius: 10px;
+  border-radius: var(--r-sm);
   width: 100%;
   text-align: left;
 }
@@ -227,7 +227,7 @@
 .sr-thumb {
   width: 34px;
   height: 34px;
-  border-radius: 9px;
+  border-radius: var(--r-sm);
   overflow: hidden;
   flex: none;
   display: grid;
@@ -244,7 +244,7 @@
 .icon-btn {
   width: 40px;
   height: 40px;
-  border-radius: 12px;
+  border-radius: var(--r-sm);
   display: grid;
   place-items: center;
   color: var(--text-2);
@@ -364,7 +364,7 @@
 .notif .ni {
   width: 34px;
   height: 34px;
-  border-radius: 10px;
+  border-radius: var(--r-sm);
   display: grid;
   place-items: center;
   flex: none;

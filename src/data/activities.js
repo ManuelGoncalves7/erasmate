@@ -133,7 +133,7 @@ export const BASE_ITEMS = [
     alt: 'Irish pub, {city} centre',
     org: 's7',
     art: 'night',
-    desc: 'Teams of 4–6, questions in English. Great way to meet people. We will put you in a team.',
+    desc: 'Teams of 4 to 6, questions in English. Come alone and we will put you in a team.',
   },
   {
     id: 'a7',
@@ -184,7 +184,7 @@ export const BASE_ITEMS = [
     alt: 'City park, {city}',
     org: 's5',
     art: 'yoga',
-    desc: 'Gentle 45-minute flow for beginners, followed by coffee. Bring a mat or a towel.',
+    desc: 'An easy 45-minute class for beginners, followed by coffee. Bring a mat or a towel.',
   },
   {
     id: 'a10',
@@ -201,7 +201,7 @@ export const BASE_ITEMS = [
     alt: 'Board game café, {city}',
     org: 's6',
     art: 'games',
-    desc: 'Low-key evening of Catan, Codenames and Dixit. Perfect if parties are not your thing.',
+    desc: 'Catan, Codenames and Dixit. A good plan if you do not like parties.',
   },
   {
     id: 'a11',

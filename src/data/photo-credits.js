@@ -478,4 +478,61 @@ export const PHOTO_CREDITS = {
     'CC BY 4.0',
     'https://commons.wikimedia.org/wiki/File:Lu%C3%ADs_I_Bridge,_Porto,_Portugal.jpg',
   ],
+  'bg-amsterdam': [
+    'Massimo Catarinella',
+    'CC BY-SA 3.0',
+    'https://commons.wikimedia.org/wiki/File:KeizersgrachtReguliersgrachtAmsterdam.jpg',
+  ],
+  'bg-berlin': [
+    'Thomas Wolf',
+    'CC BY-SA 3.0',
+    'https://commons.wikimedia.org/wiki/File:Brandenburger_Tor_nachts_2012-07.jpg',
+  ],
+  'bg-bratislava': [
+    'Ingo Mehling',
+    'CC BY-SA 4.0',
+    'https://commons.wikimedia.org/wiki/File:Bratislava_Castle_with_Danube.jpeg',
+  ],
+  'bg-budapest': [
+    'Godot13',
+    'CC BY-SA 4.0',
+    'https://commons.wikimedia.org/wiki/File:HUN-2015-Budapest-Hungarian_Parliament_(Budapest)_2015-02.jpg',
+  ],
+  'bg-krakow': [
+    'Ingo Mehling',
+    'CC BY-SA 4.0',
+    'https://commons.wikimedia.org/wiki/File:Krakow_-_Rynek,_St.Mary_Basilica.jpg',
+  ],
+  'bg-lisbon': ['Dale Cruse', 'CC BY 4.0', 'https://commons.wikimedia.org/w/index.php?curid=176043191'],
+  'bg-ljubljana': [
+    'Jakub Hałun',
+    'CC BY 4.0',
+    'https://commons.wikimedia.org/wiki/File:Franciscan_Church_of_the_Annunciation_and_Ljubljanica_River_in_Ljubljana,_20240502_1809_7777.jpg',
+  ],
+  'bg-milan': [
+    'Daniel Case',
+    'CC BY-SA 3.0',
+    'https://commons.wikimedia.org/wiki/File:Milan_Duomo_with_tourists_in_Piazza.jpg',
+  ],
+  'bg-rome': [
+    'Diliff',
+    'CC BY-SA 2.5',
+    'https://commons.wikimedia.org/wiki/File:Colosseum_in_Rome-April_2007-1-_copie_2B.jpg',
+  ],
+  'bg-salzburg': [
+    'Uoaei1',
+    'CC BY-SA 4.0',
+    'https://commons.wikimedia.org/wiki/File:Salzburg_Altstadt_Panorama_20170409_02.jpg',
+  ],
+  'bg-split': ['Bernard Gagnon', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/w/index.php?curid=89239807'],
+  'bg-trieste': [
+    'MrPanyGoff',
+    'CC BY-SA 3.0',
+    'https://commons.wikimedia.org/wiki/File:Trieste-CityHall.jpg',
+  ],
+  'bg-zagreb': [
+    'Bernard Gagnon',
+    'CC BY-SA 4.0',
+    'https://commons.wikimedia.org/wiki/File:Croatian_National_Theater,_Zagreb_01.jpg',
+  ],
 };

@@ -17,7 +17,7 @@ export const profileActions = {
   'edit-profile': () => openModal(editProfileModal, { live: false }),
   'share-profile': () =>
     copyText(
-      `${S.profile.name} · Erasmus in ${S.profile.city} · Likes ${S.profile.interests.map(i => INT[i].label.toLowerCase()).join(', ')}\nMeet me on ERASMATE: ${appUrl()}`,
+      `${S.profile.name}, on Erasmus in ${S.profile.city}. Likes ${S.profile.interests.map(i => INT[i].label.toLowerCase()).join(', ')}\nMeet me on ERASMATE: ${appUrl()}`,
     ),
   credits: () => openModal(creditsModal),
   export: () => {

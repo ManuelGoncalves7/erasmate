@@ -1,13 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { invalidateItems, isPast, item } from '../src/services/items.js';
-import {
-  matchPct,
-  peopleRanked,
-  persona,
-  recommended,
-  score,
-  sharedWith,
-} from '../src/services/recommendations.js';
+import { matchPct, peopleRanked, recommended, score, sharedWith } from '../src/services/recommendations.js';
 import { monthlyBudget, spending } from '../src/services/budget.js';
 import { resetState, S } from '../src/state/store.js';
 
@@ -40,11 +33,6 @@ describe('recommendations', () => {
   it('orders students by shared interests', () => {
     const shared = peopleRanked().map(s => sharedWith(s).length);
     expect(shared).toEqual([...shared].sort((a, b) => b - a));
-  });
-
-  it('describes the student with a persona', () => {
-    expect(persona({ interests: ['travel', 'people'] })[0]).toBe('The Social Explorer');
-    expect(persona({ interests: [] })[0]).toBe('The Open-Minded Explorer');
   });
 });
 

@@ -45,6 +45,28 @@ describe('using the app', () => {
     expect(visible()).toHaveLength(22);
   });
 
+  it('changes the photo with every answer and keeps the search', () => {
+    const photo = () => $('#backdrop').dataset.photo;
+    type('[data-in="city-q"]', 'ital');
+    click('[data-a="ob-city"][data-v="Rome"]');
+    expect(photo()).toBe('rome');
+    expect($('#backdropCaption').textContent).toContain('Rome');
+    expect($('[data-in="city-q"]').value).toBe('ital');
+    expect($('[data-v="Paris"]').hidden).toBe(true);
+    click('[data-a="ob-city"][data-v="Venice"]');
+    expect(photo()).toBe('venice');
+    click('[data-a="ob-next"]');
+    click('[data-f="interests"][data-v="nature"]');
+    expect(photo()).toBe('hiking');
+    click('[data-a="ob-next"]');
+    click('[data-f="group"][data-v="large"]');
+    expect(photo()).toBe('festival');
+    click('[data-a="ob-back"]');
+    click('[data-f="interests"][data-v="nature"]');
+    click('[data-a="ob-back"]');
+    expect(photo()).toBe('venice');
+  });
+
   it('finishes onboarding and shows the dashboard', () => {
     click('[data-a="ob-city"][data-v="Prague"]');
     for (let i = 0; i < 5; i++) click('[data-a="ob-next"]');
@@ -121,6 +143,28 @@ describe('using the app', () => {
     expect($('#support').textContent).toContain('does not replace professional help');
     click('[data-a="mood"][data-v="great"]');
     expect($('.wb-answer').textContent).not.toContain('someone to talk to');
+  });
+
+  it('joins a trip group from a post and lists it beside the feed', async () => {
+    await openPage('community');
+    click('#post-po2 [data-a="post-act"]');
+    if ($('.modal')) document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    await openPage('dashboard');
+    await openPage('community');
+    expect($('#post-po2 [data-a="post-act"]').textContent).toContain('You joined');
+    expect($('.feed aside').textContent).toContain('Vienna');
+  });
+
+  it('puts seven days first in My Erasmus and does not repeat the list', async () => {
+    await openPage('myerasmus');
+    expect(document.querySelectorAll('.cal-day')).toHaveLength(7);
+    expect($('.cal-day').classList).toContain('today');
+    expect($('#view .kpis')).toBeNull();
+    click('[data-a="my-view"][data-v="list"]');
+    expect($('.cal')).toBeNull();
+    expect($('[data-a="my-tab"][data-v="upcoming"]')).toBeNull();
+    click('[data-a="my-view"][data-v="week"]');
+    expect($('[data-a="my-tab"][data-v="upcoming"]')).not.toBeNull();
   });
 
   it('keeps the keyboard focus after a click redraws the page', async () => {

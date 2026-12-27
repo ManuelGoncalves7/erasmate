@@ -2,13 +2,26 @@
    It looks the same in light and dark mode. */
 .onb-welcome {
   --sky: #17375c;
+  display: block;
+  padding: 0;
   background: var(--sky);
   color: #fff;
+}
+.onb-welcome .backdrop,
+.onb-welcome .backdrop-caption {
+  display: none;
+}
+.onb-welcome .onb-panel {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  background: none;
 }
 .onb-welcome .onb-top {
   position: absolute;
   inset: 0 auto auto 0;
   z-index: 1;
+  padding: 20px 32px;
 }
 .onb-welcome .brand-mark {
   background: rgba(255, 255, 255, 0.16);

@@ -93,14 +93,14 @@
   display: inline-flex;
   padding: 4px;
   background: var(--surface-3);
-  border-radius: 12px;
+  border-radius: var(--r-sm);
   gap: 2px;
   flex-wrap: wrap;
 }
 .seg button {
   height: 34px;
   padding: 0 15px;
-  border-radius: 9px;
+  border-radius: var(--r-sm);
   font-weight: 600;
   font-size: 13px;
   color: var(--text-2);

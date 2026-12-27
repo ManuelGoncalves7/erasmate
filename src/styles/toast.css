@@ -17,7 +17,7 @@
   min-width: 280px;
   max-width: 380px;
   padding: 12px 14px;
-  border-radius: 14px;
+  border-radius: var(--r);
   background: #172b4d;
   color: #fff;
   box-shadow: var(--shadow-lg);

@@ -16,7 +16,7 @@ export function renderShell() {
   <aside class="sidebar" aria-label="Main navigation">
     <div class="brand"><div class="brand-mark">${logoMark()}</div><div class="brand-text"><div class="brand-name">ERASMATE</div><div class="brand-tag">For Erasmus students</div></div></div>
     <nav class="nav" id="nav"></nav>
-    <button class="btn btn-ghost side-prefs" data-a="onboard">${ic('sliders', 15)} <span class="nav-label">Edit preferences</span></button>
+    <button class="btn btn-ghost side-prefs" data-a="onboard">${ic('sliders', 15)} <span class="nav-label">Change my answers</span></button>
   </aside>
   <div class="main">
     <header class="topbar" id="topbar"></header>
@@ -58,7 +58,7 @@ export function renderTopbar() {
     <button class="city-chip" data-a="city" title="Change destination">${ic('pin', 15)}<span class="cn">${esc(S.profile.city)}, ${esc(S.profile.country || c.country)}</span><span class="cc">${esc(c.cc)}</span></button>
     <div class="search" id="search">
       ${ic('search', 17)}
-      <input id="searchInput" type="search" placeholder="Search activities, places, people, groups…" autocomplete="off" aria-label="Search">
+      <input id="searchInput" type="search" placeholder="Search" autocomplete="off" aria-label="Search">
       <kbd>/</kbd>
       <div class="search-results" id="searchResults" role="listbox"></div>
     </div>

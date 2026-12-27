@@ -1,19 +1,72 @@
 /* Profile */
-.profile-hero {
-  overflow: hidden;
+.profile-top .cover {
+  height: 200px;
+  border-radius: var(--r-lg);
 }
-.profile-hero .cover {
-  height: 150px;
-}
-.profile-hero-body {
-  padding: 14px 24px 22px;
+.profile-who {
+  position: relative;
   display: flex;
   align-items: flex-start;
   gap: 18px;
-  position: relative;
-  flex-wrap: wrap;
+  padding: 16px 24px 0;
 }
-/* Only the avatar overlaps the cover, so the name stays readable */
-.profile-hero-body > .av {
+/* Only the avatar overlaps the photo, so the name stays readable */
+.profile-who > .av {
   margin-top: -58px;
+}
+.profile-who p {
+  margin-top: 4px;
+}
+.profile-bio {
+  max-width: 640px;
+  padding: 16px 24px 0;
+}
+.profile-panels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 72px;
+  margin-top: 24px;
+}
+.profile-panels .select {
+  width: auto;
+}
+.answers {
+  margin: 0;
+}
+.answers > div {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr);
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+.answers dt {
+  color: var(--text-2);
+}
+.answers dd {
+  margin: 0;
+  font-weight: 600;
+}
+.answers .text-link {
+  margin-left: 8px;
+}
+@media (max-width: 980px) {
+  .profile-panels {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  .profile-top .cover {
+    height: 140px;
+  }
+  .profile-who {
+    flex-direction: column;
+    padding: 12px 0 0;
+  }
+  .profile-bio {
+    padding-inline: 0;
+  }
+  .answers > div {
+    grid-template-columns: 104px minmax(0, 1fr);
+  }
 }

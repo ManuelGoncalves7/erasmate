@@ -11,7 +11,6 @@
   grid-column: 1;
 }
 .wb-today h1 {
-  font-size: 34px;
   line-height: 1.15;
   text-wrap: balance;
 }
@@ -46,7 +45,7 @@
   margin-top: 24px;
 }
 .wb-answer h2 {
-  font-size: 22px;
+  font-size: 24px;
 }
 .wb-answer p {
   margin-top: 6px;
@@ -59,7 +58,7 @@
 }
 .wb-main h2,
 .wb-support h2 {
-  font-size: 20px;
+  font-size: 18px;
 }
 .wb-main h2 + p {
   margin-top: 4px;
@@ -183,9 +182,6 @@
   .wb {
     gap: 44px;
   }
-  .wb-today h1 {
-    font-size: 28px;
-  }
   .wb .mood svg {
     width: 44px;
     height: 44px;
@@ -200,7 +196,7 @@
   align-items: center;
   gap: 12px;
   padding: 11px 12px;
-  border-radius: 12px;
+  border-radius: var(--r-sm);
   transition: background 0.15s;
 }
 .goal:hover {
@@ -209,7 +205,7 @@
 .check {
   width: 22px;
   height: 22px;
-  border-radius: 7px;
+  border-radius: var(--r-xs);
   border: 1.5px solid var(--border-strong);
   display: grid;
   place-items: center;
@@ -226,39 +222,18 @@
   text-decoration: line-through;
   color: var(--text-3);
 }
-.ring {
-  --p: 0;
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  background: conic-gradient(var(--green) calc(var(--p) * 1%), var(--surface-3) 0);
-  display: grid;
-  place-items: center;
-  flex: none;
-}
-.ring::before {
-  content: attr(data-label);
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  background: var(--surface);
-  display: grid;
-  place-items: center;
-  font-weight: 700;
-  font-size: 13px;
-}
 .low-act {
   display: flex;
   align-items: center;
   gap: 12px;
   padding: 12px;
-  border-radius: 14px;
+  border-radius: var(--r);
   border: 1px solid var(--border);
   background: var(--surface);
 }
 .low-act .cover {
   width: 52px;
   height: 52px;
-  border-radius: 12px;
+  border-radius: var(--r-sm);
   flex: none;
 }

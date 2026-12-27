@@ -9,6 +9,13 @@ import { iso, addDays, WEEK0, parseISO, TODAY, relDay, fmtDate } from '../utils/
 export let _itemsCache = null,
   _itemsKey = '';
 
+/* Example activities repeat every week, so the app has plans on any day it is opened.
+   d counts days from Monday of this week; a negative one stays in the past. */
+function nextTime(d) {
+  const day = addDays(WEEK0, d);
+  return d >= 0 && day < TODAY ? addDays(day, 7) : day;
+}
+
 export function allItems() {
   const key = S.profile.city + '|' + S.custom.length;
   if (_itemsCache && _itemsKey === key) return _itemsCache;
@@ -23,7 +30,7 @@ export function allItems() {
       loc: fill(loc),
       org: fill(b.org),
       art: { '@dayart': c.day.art, '@cityart': c.art }[b.art] ?? b.art,
-      date: iso(addDays(WEEK0, b.d)),
+      date: iso(nextTime(b.d)),
     };
   });
   _itemsCache = base

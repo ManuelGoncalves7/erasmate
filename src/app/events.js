@@ -5,11 +5,12 @@ import { FORMS } from '../actions/forms.js';
 import { A } from '../actions/index.js';
 import { render } from './router.js';
 import { applyTheme } from './theme.js';
+import { preloadBackdrop } from '../components/backdrop.js';
 import { closeModal } from '../components/modal.js';
 import { renderSearch } from '../components/search-box.js';
 import { toast } from '../components/toast.js';
 import { discGrid } from '../pages/discover.js';
-import { ob, closeOnboarding, obUpdateNext } from '../pages/onboarding.js';
+import { ob, closeOnboarding, obUpdateNext, photoFor } from '../pages/onboarding.js';
 import { nextSaturday } from '../services/travel.js';
 import { S, save } from '../state/store.js';
 import { ui } from '../state/ui.js';
@@ -69,6 +70,11 @@ export function initEvents() {
       e.preventDefault();
       A['ob-next']();
     }
+  });
+  /* The photo of an answer starts to download when the pointer is over it */
+  document.addEventListener('pointerover', e => {
+    const option = ob && e.target.closest('[data-a="ob-city"], [data-a="ob-toggle"], [data-a="ob-set"]');
+    if (option) preloadBackdrop(photoFor(option.dataset.f || 'city', option.dataset.v));
   });
   document.addEventListener('input', e => {
     const t = e.target;

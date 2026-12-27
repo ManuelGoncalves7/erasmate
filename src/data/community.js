@@ -73,17 +73,13 @@ export const GROUPS = [
   },
 ];
 
+/* A post with a link takes its date, price and place from that activity. */
 export const POSTS = [
   {
     id: 'po1',
     by: 's1',
-    title: 'Anyone up for padel this Saturday?',
-    text: 'Booked a court for 15:00, we need one more player. Beginners totally fine, I can lend you a racket!',
-    meta: [
-      ['pin', '@L:Ljubljana'],
-      ['euro', '€5/person'],
-      ['calendar', 'Saturday, 15:00'],
-    ],
+    title: 'Anyone up for padel on Saturday?',
+    text: 'I booked a court and we need one more player. Beginners are fine, I can lend you a racket!',
     interested: 3,
     action: 'interest',
     label: "I'm interested",
@@ -94,16 +90,12 @@ export const POSTS = [
   {
     id: 'po2',
     by: 's2',
-    title: 'Planning a weekend trip to Vienna!',
-    text: "Thinking train on Saturday morning, hostel near Naschmarkt, back Sunday night. Who's in? Will make a group chat.",
-    meta: [
-      ['wallet', 'Budget: €90'],
-      ['calendar', 'Next weekend'],
-      ['users', 'Small group'],
-    ],
+    title: 'Weekend trip to Vienna',
+    text: "Train on Saturday morning, hostel near Naschmarkt, back on Sunday night. Who's in? I'll make a group chat.",
+    facts: ['Next weekend', 'about €90', 'small group'],
     interested: 5,
     action: 'group',
-    label: 'Join group',
+    label: 'Join the group',
     dest: 'Vienna',
     art: 'city-vienna',
     ago: 130,
@@ -111,28 +103,19 @@ export const POSTS = [
   {
     id: 'po3',
     by: 's3',
-    title: 'International dinner tonight!',
-    text: 'Bring a dish from your country (or just bring yourself, there is always too much food). Vegetarian options guaranteed.',
-    meta: [
-      ['pin', '@L:{city} city centre'],
-      ['euro', '€12/person'],
-      ['clock', 'Friday, 20:00'],
-    ],
+    title: 'International dinner this Friday',
+    text: 'Bring a dish from your country, or just bring yourself. There is always too much food, and some of it is vegetarian.',
     interested: 8,
     action: 'event',
-    label: 'Join event',
+    label: 'Join',
     link: 'a2',
     ago: 260,
   },
   {
     id: 'po4',
     by: 's4',
-    title: 'Looking for people to play football with every Wednesday.',
-    text: 'We play 7-a-side, mixed levels, very chill. Need a couple more regulars so we can play full teams.',
-    meta: [
-      ['euro', '€3/person'],
-      ['calendar', 'Every Wednesday, 18:00'],
-    ],
+    title: 'Football every Wednesday',
+    text: 'We play 7-a-side, mixed levels, very relaxed. A few more regulars and we can have full teams.',
     interested: 10,
     action: 'connect',
     label: 'Connect',
