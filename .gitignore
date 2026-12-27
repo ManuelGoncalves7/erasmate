@@ -22,4 +22,3 @@ venv/
 .env.*
 
 # Local tooling
-.claude/
