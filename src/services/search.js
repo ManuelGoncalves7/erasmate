@@ -1,4 +1,5 @@
 /* Global search across activities, places, people, groups and trips. */
+import { transportBetween } from './transport.js';
 import { GROUPS } from '../data/community.js';
 import { DESTS } from '../data/destinations.js';
 import { INT } from '../data/interests.js';
@@ -60,7 +61,7 @@ export function searchAll(q) {
       res.push({
         g: 'Trip ideas',
         t: d,
-        s: 'Plan a trip · ' + DESTS[d].time,
+        s: 'Plan a trip · ' + transportBetween(city(), d).time,
         art: DESTS[d].art,
         a: 'plan-dest',
         id: d,

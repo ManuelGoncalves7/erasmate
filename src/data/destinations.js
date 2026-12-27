@@ -1,4 +1,6 @@
-/* Trip destinations used by the travel planner. */
+/* Trip destinations used by the travel planner.
+   transport (return price in euros), time and hours (one way) are measured from Ljubljana;
+   services/transport.js estimates them for the other host cities. */
 
 /* Travel planner engine data (illustrative estimates from your Erasmus city) */
 export const DESTS = {
@@ -8,6 +10,7 @@ export const DESTS = {
     transport: 30,
     ci: 1,
     time: '5 h by bus',
+    hours: 5,
     items: [
       { t: 'Explore the city centre', tags: ['culture', 'architecture', 'social'], c: 0, s: 'day' },
       { t: "Visit Fisherman's Bastion", tags: ['architecture', 'culture'], c: 0, s: 'day' },
@@ -41,6 +44,7 @@ export const DESTS = {
     transport: 38,
     ci: 1.35,
     time: '4 h by train',
+    hours: 4,
     items: [
       { t: 'Walk the Ringstrasse', tags: ['architecture', 'culture'], c: 0, s: 'day' },
       { t: 'Schönbrunn Palace gardens', tags: ['architecture', 'nature', 'culture'], c: 0, s: 'day' },
@@ -68,6 +72,7 @@ export const DESTS = {
     transport: 42,
     ci: 0.95,
     time: '7 h by bus',
+    hours: 7,
     items: [
       { t: 'Old Town Square & astronomical clock', tags: ['architecture', 'culture'], c: 0, s: 'day' },
       { t: 'Cross Charles Bridge', tags: ['architecture', 'social'], c: 0, s: 'day' },
@@ -89,6 +94,7 @@ export const DESTS = {
     transport: 28,
     ci: 1.5,
     time: '3 h 30 by bus',
+    hours: 3.5,
     items: [
       { t: 'Get lost in Cannaregio', tags: ['architecture', 'culture'], c: 0, s: 'day' },
       { t: "St. Mark's Square & Basilica", tags: ['architecture', 'culture'], c: 3, s: 'day' },
@@ -128,6 +134,7 @@ export const DESTS = {
     transport: 18,
     ci: 0.9,
     time: '2 h 30 by bus',
+    hours: 2.5,
     items: [
       { t: "Upper Town & St. Mark's Church", tags: ['architecture', 'culture'], c: 0, s: 'day' },
       {
@@ -155,6 +162,7 @@ export const DESTS = {
     transport: 14,
     ci: 1.1,
     time: '1 h by bus',
+    hours: 1,
     items: [
       { t: 'Walk the 6 km lake loop', tags: ['nature', 'social'], c: 0, s: 'day' },
       {
@@ -188,6 +196,7 @@ export const DESTS = {
     transport: 16,
     ci: 1.2,
     time: '1 h 30 by bus',
+    hours: 1.5,
     items: [
       { t: "Piazza Unità d'Italia", tags: ['architecture', 'culture'], c: 0, s: 'day' },
       {

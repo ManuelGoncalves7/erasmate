@@ -20,6 +20,6 @@ export const MOBILE_NAV = [
 ];
 
 export function route() {
-  const r = (location.hash || '').replace('#/', '').replace('#', '');
+  const r = (location.hash || '').replace(/^#\/?/, '').split('?')[0];
   return NAV.some(n => n[0] === r) ? r : 'dashboard';
 }

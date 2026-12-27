@@ -1,6 +1,7 @@
 /* Matching between the student profile, activities and other students. */
 import { BUDGETS } from '../data/options.js';
 import { STUDENTS } from '../data/students.js';
+import { ci } from './city.js';
 import { going, isPast, allItems } from './items.js';
 import { S } from '../state/store.js';
 import { clamp } from '../utils/helpers.js';
@@ -54,9 +55,10 @@ export function sharedWith(s) {
   return s.interests.filter(i => S.profile.interests.includes(i));
 }
 
+/* Most shared interests first; on a tie, students from abroad before locals. */
 export function peopleRanked() {
   return STUDENTS.slice().sort(
-    (a, b) => sharedWith(b).length - sharedWith(a).length || (a.cc === 'SI') - (b.cc === 'SI'),
+    (a, b) => sharedWith(b).length - sharedWith(a).length || (a.cc === ci().cc) - (b.cc === ci().cc),
   );
 }
 

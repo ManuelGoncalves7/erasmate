@@ -175,7 +175,7 @@ export const CONVOS = [
     msgs: [
       [
         'them',
-        'Welcome to Ljubljana! Let me know if you need anything — SIM cards, bus card, anything.',
+        'Welcome to the city! Let me know if you need anything — SIM cards, bus card, anything.',
         -4000,
       ],
     ],

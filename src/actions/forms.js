@@ -9,7 +9,7 @@ import { renderTopbar } from '../components/shell.js';
 import { toast } from '../components/toast.js';
 import { STU } from '../data/students.js';
 import { invalidateItems } from '../services/items.js';
-import { tripSig } from '../services/travel.js';
+import { moveTrip, tripSig } from '../services/travel.js';
 import { S, save } from '../state/store.js';
 import { ui } from '../state/ui.js';
 import { fmtDate } from '../utils/dates.js';
@@ -158,7 +158,7 @@ export const FORMS = {
     S.convos.push(conv);
     const g = { id: uid('tg'), name: conv.group, dest: t.dest, date: e.date.value, members, convo: conv.id };
     S.travelGroups.push(g);
-    const trip = { ...t, date: e.date.value, sig: '', group: g.name };
+    const trip = { ...moveTrip(t, e.date.value), group: g.name };
     trip.sig = tripSig(trip);
     S.trips = S.trips.filter(x => x.sig !== trip.sig).concat(trip);
     save();

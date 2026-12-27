@@ -4,6 +4,7 @@ import { DURATIONS, TRIP_BUDGETS, PLAN_INTERESTS, STYLES } from '../data/options
 import { STUDENTS } from '../data/students.js';
 import { monthlyBudget } from './budget.js';
 import { city } from './city.js';
+import { closerDestinations, distanceKm, transportBetween } from './transport.js';
 import { S } from '../state/store.js';
 import { addDays, TODAY, dowIdx, iso, parseISO, DOW_LONG } from '../utils/dates.js';
 import { clamp, uid } from '../utils/helpers.js';
@@ -43,9 +44,7 @@ export function genericDest() {
   return {
     country: '',
     art: 'city',
-    transport: 45,
     ci: 1.1,
-    time: 'Varies',
     items: [
       { t: 'Explore the old town', tags: ['architecture', 'culture'], c: 0, s: 'day' },
       { t: 'Main museum', tags: ['culture'], c: 10, s: 'day', alt: 'Free walking tour' },
@@ -61,15 +60,34 @@ export function genericDest() {
   };
 }
 
+/* Day trips are suggested up to this distance, and a longer journey than this gets a warning. */
+const DAY_TRIP_KM = 100;
+const MAX_DAY_TRIP_HOURS = 3;
+
 export const RATES = {
   budget: { bed: 18, food: 12, tr: 1 },
   balanced: { bed: 34, food: 20, tr: 1.2 },
   comfortable: { bed: 62, food: 32, tr: 1.55 },
 };
 
+/* A destination typed by hand can be one we already know (for example "vienna"). */
+function resolveDest(p) {
+  if (p.dest !== 'Other') return { key: p.dest, name: p.dest };
+  const typed = p.other.trim();
+  const known = Object.keys(DESTS).find(d => d.toLowerCase() === typed.toLowerCase());
+  return known ? { key: known, name: known } : { key: 'Other', name: typed || 'Your destination' };
+}
+
+/* Departure time that reaches the destination by midday, but never before 06:00. */
+function firstDay(hours) {
+  const depart = Math.min(9, Math.max(6, Math.floor(12 - (hours ?? 3))));
+  return { depart: String(depart).padStart(2, '0') + ':00', arrival: depart + (hours ?? 3) };
+}
+
 export function buildTrip(p) {
-  const destName = p.dest === 'Other' ? p.other.trim() || 'Your destination' : p.dest;
-  const D = DESTS[p.dest] || genericDest();
+  const { key, name: destName } = resolveDest(p);
+  const D = DESTS[key] || genericDest();
+  const travel = transportBetween(city(), destName);
   const dur = DURATIONS.find(d => d[0] === p.dur),
     days = dur[2],
     nights = days - 1;
@@ -113,15 +131,17 @@ export function buildTrip(p) {
     const push = (time, o, kind) => items.push({ time, kind: kind || 'act', ...o });
     if (single) {
       push('07:30', { t: 'Travel to ' + destName, c: 0, tags: [] }, 'travel');
-      push('10:30', dayItem());
-      push('12:30', foodItem());
-      push('14:00', dayItem());
+      const arrival = 7.5 + (travel.hours ?? 3);
+      if (arrival <= 10.5) push('10:30', dayItem());
+      if (arrival <= 12.5) push('12:30', foodItem());
+      if (arrival <= 14) push('14:00', dayItem());
       push('16:30', dayItem());
       push('19:00', { t: 'Return journey', c: 0, tags: [] }, 'travel');
     } else if (first) {
-      push('09:00', { t: 'Travel to ' + destName, c: 0, tags: [] }, 'travel');
-      push('12:00', dayItem());
-      push('14:00', dayItem());
+      const { depart, arrival } = firstDay(travel.hours);
+      push(depart, { t: 'Travel to ' + destName, c: 0, tags: [] }, 'travel');
+      if (arrival <= 12) push('12:00', dayItem());
+      if (arrival <= 14) push('14:00', dayItem());
       const cafe = take('day', x => x.tags.includes('food'));
       push('17:00', cafe ? { t: cafe.t, c: cafe.c, alt: cafe.alt, tags: cafe.tags } : dayItem());
       push('20:00', dinnerItem());
@@ -175,7 +195,7 @@ export function buildTrip(p) {
       0,
     );
     return {
-      transport: Math.round(D.transport * r.tr),
+      transport: Math.round(travel.price * r.tr),
       stay: Math.round(nights * r.bed * D.ci),
       food: Math.round(days * r.food * D.ci),
       activities: acts,
@@ -212,15 +232,21 @@ export function buildTrip(p) {
       ]);
   }
   costs.total = tot(costs);
-  if (costs.total > bMax)
+  if (costs.total > bMax) {
+    const closer = closerDestinations(city(), destName).slice(0, 2);
     notes.push([
       'warn',
-      `Even optimised, this trip is about €${costs.total}. Consider a shorter trip or a closer destination like Zagreb or Trieste.`,
+      `Even optimised, this trip is about €${costs.total}. Consider a shorter trip or ${closer.length ? 'a closer destination like ' + closer.join(' or ') : 'a higher budget'}.`,
     ]);
-  else if (bMax !== Infinity)
+  } else if (bMax !== Infinity)
     notes.push(['ok', `€${bMax - costs.total} under your budget — room for a souvenir or an extra coffee.`]);
+  if (days === 1 && travel.hours > MAX_DAY_TRIP_HOURS)
+    notes.push([
+      'warn',
+      `${destName} is ${travel.time} each way, which is a lot for one day. A weekend would work better.`,
+    ]);
   const matched = ints.filter(t => D.items.some(x => x.tags.includes(t)));
-  const wanting = STUDENTS.filter(s => s.wants.includes(p.dest));
+  const wanting = STUDENTS.filter(s => s.wants.includes(key));
   const reasons = [
     `Matches your interests: ${matched.map(t => PLAN_INTERESTS.find(x => x[0] === t)[1]).join(', ') || 'a bit of everything'}`,
     costs.total <= bMax
@@ -229,7 +255,7 @@ export function buildTrip(p) {
     wanting.length
       ? `${wanting.length} Erasmus students in ${city()} want to go too`
       : `Great for meeting other travellers`,
-    `${D.time} from ${city()}`,
+    travel.hours === null ? `Check travel times from ${city()}` : `${travel.time} from ${city()}`,
   ];
   const match = clamp(
     Math.round(58 + (matched.length / Math.max(1, ints.length)) * 30 + (costs.total <= bMax ? 8 : -6)),
@@ -239,7 +265,7 @@ export function buildTrip(p) {
   return {
     id: uid('trip'),
     dest: destName,
-    key: p.dest,
+    key,
     country: D.country,
     art: D.art,
     days,
@@ -253,7 +279,7 @@ export function buildTrip(p) {
     notes,
     reasons,
     match,
-    time: D.time,
+    time: travel.time,
     date: p.date || nextSaturday(),
     wanting: wanting.map(s => s.id),
   };
@@ -270,7 +296,7 @@ export function bestTrips() {
       const t = buildTrip({
         dest: d,
         other: '',
-        dur: d === 'Lake Bled' || d === 'Trieste' ? 'day' : 'weekend',
+        dur: (distanceKm(city(), d) ?? Infinity) <= DAY_TRIP_KM ? 'day' : 'weekend',
         budget,
         interests: ints,
         style,
@@ -284,6 +310,15 @@ export function bestTrips() {
       return t;
     })
     .sort((a, b) => b.rank - a.rank);
+}
+
+/* The same trip on another date: itinerary days move with it. */
+export function moveTrip(trip, date) {
+  const itinerary = trip.itinerary.map((day, i) => {
+    const d = addDays(parseISO(date), i);
+    return { ...day, label: DOW_LONG[dowIdx(d)], date: iso(d) };
+  });
+  return { ...trip, date, itinerary };
 }
 
 export const tripSig = t => t.dest + '|' + t.date + '|' + t.days;

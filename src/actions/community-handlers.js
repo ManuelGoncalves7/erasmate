@@ -11,6 +11,7 @@ import { STU } from '../data/students.js';
 import { allPosts } from '../pages/community.js';
 import { fill } from '../services/city.js';
 import { isSaved } from '../services/items.js';
+import { appUrl } from '../services/trip-link.js';
 import { S, save } from '../state/store.js';
 import { ui } from '../state/ui.js';
 import { esc, $ } from '../utils/dom.js';
@@ -105,7 +106,10 @@ export const communityActions = {
       },
     });
   },
-  share: el => copyText(`https://erasmate.app/p/${el.dataset.id}`),
+  share: el => {
+    const p = allPosts().find(x => x.id === el.dataset.id);
+    copyText(`“${fill(p.title)}” on ERASMATE: ${appUrl()}#/community`);
+  },
   connect: el => connect(el.dataset.id),
   message: el => {
     const c = ensureConvo(el.dataset.id);

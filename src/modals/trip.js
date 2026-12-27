@@ -6,6 +6,7 @@ import { mHead } from '../components/modal.js';
 import { GROUP_SIZES } from '../data/options.js';
 import { STU, STUDENTS } from '../data/students.js';
 import { peopleRanked } from '../services/recommendations.js';
+import { tripLink } from '../services/trip-link.js';
 import { S } from '../state/store.js';
 import { ui, invited } from '../state/ui.js';
 import { iso, TODAY, fmtDate } from '../utils/dates.js';
@@ -32,9 +33,9 @@ export function travelGroupModal() {
 
 export function inviteModal() {
   const t = ui.trip,
-    link = `https://erasmate.app/t/${(t.dest || 'trip').toLowerCase().replace(/\s+/g, '-')}-${t.date.replace(/-/g, '')}`;
+    link = esc(tripLink(t));
   return `${mHead('Invite friends', `Share your ${esc(t.dest)} trip with friends.`)}
-  <div class="modal-body"><span class="label">Demo invite link</span><div class="row mt-8"><input class="input" readonly value="${link}" id="inviteLink"><button class="btn btn-ghost" data-a="copy" data-v="${link}">${ic('copy', 15)} Copy</button></div>
+  <div class="modal-body"><span class="label">Link to this trip</span><div class="row mt-8"><input class="input" readonly value="${link}" id="inviteLink"><button class="btn btn-ghost" data-a="copy" data-v="${link}">${ic('copy', 15)} Copy</button></div>
     <div class="divider"></div><span class="label">Your connections & matches</span>
     <div class="stack-sm mt-8" style="gap:0">${peopleRanked()
       .slice(0, 6)

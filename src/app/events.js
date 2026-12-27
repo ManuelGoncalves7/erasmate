@@ -1,4 +1,5 @@
 /* One set of listeners for the whole app: elements declare what they do with data-a, data-form and data-in attributes. */
+import { openSharedTrip } from '../actions/shared-trip.js';
 import { FORMS } from '../actions/forms.js';
 import { A } from '../actions/index.js';
 import { render } from './router.js';
@@ -128,7 +129,7 @@ export function initEvents() {
   });
   window.addEventListener('hashchange', () => {
     closeModal();
-    render();
+    if (ob || !openSharedTrip()) render();
   });
   window.addEventListener(
     'scroll',

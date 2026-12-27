@@ -19,7 +19,7 @@ export function profilePage() {
   <div class="page-head"><div><div class="eyebrow">${ic('user', 14)} Profile & settings</div><h1>Your profile</h1></div></div>
   <section class="card profile-hero">${cover(c.art)}
     <div class="profile-hero-body">${avatar('me', 'av-xl')}
-      <div class="grow" style="padding-bottom:4px;min-width:200px"><h2 style="font-size:22px">${esc(p.name)}</h2><p class="muted small">${esc(p.study || 'Exchange student')} · ${esc(p.homeUni)} → ${esc(c.host)}</p>
+      <div class="grow" style="padding-bottom:4px;min-width:200px"><h2 style="font-size:22px">${esc(p.name)}</h2><p class="muted small">${esc(p.study || 'Exchange student')} · ${p.homeUni ? esc(p.homeUni) + ' → ' : ''}${esc(c.host)}</p>
         <div class="row-wrap mt-8"><span class="tag tag-blue">${ic('pin', 12)} ${esc(p.city)}, ${esc(p.country || c.country)}</span><span class="tag tag-green">${ic('sparkles', 12)} ${pn}</span></div></div>
       <div class="row-wrap"><button class="btn btn-ghost" data-a="share-profile">${ic('share', 15)} Share</button><button class="btn btn-primary" data-a="edit-profile">${ic('edit', 15)} Edit profile</button></div>
     </div>

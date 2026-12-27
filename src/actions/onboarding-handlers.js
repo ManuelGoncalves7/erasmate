@@ -1,4 +1,5 @@
 /* Click handlers, one per data-a attribute. Onboarding. */
+import { openSharedTrip } from './shared-trip.js';
 import { go, render } from '../app/router.js';
 import { renderTopbar } from '../components/shell.js';
 import { toast } from '../components/toast.js';
@@ -79,8 +80,10 @@ export const onboardingActions = {
     save();
     closeOnboarding();
     renderTopbar();
-    go('dashboard');
-    render();
+    if (!openSharedTrip()) {
+      go('dashboard');
+      render();
+    }
     toast(
       first
         ? `Welcome to ERASMATE, ${esc(S.profile.name)}! Your recommendations are ready.`

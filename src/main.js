@@ -1,5 +1,6 @@
 /* Entry point: loads the saved state and starts the app. */
 import { scheduleAccept } from './actions/connections.js';
+import { openSharedTrip } from './actions/shared-trip.js';
 import { initEvents } from './app/events.js';
 import { registerPages, render } from './app/router.js';
 import { applyTheme } from './app/theme.js';
@@ -38,3 +39,4 @@ Object.entries(S.connections).forEach(([id, st]) => {
   if (st === 'pending') scheduleAccept(id);
 });
 if (!S.onboarded) openOnboarding(0);
+else openSharedTrip();

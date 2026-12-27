@@ -5,16 +5,20 @@ import { applyTheme } from '../app/theme.js';
 import { openModal, confirmModal } from '../components/modal.js';
 import { renderShell } from '../components/shell.js';
 import { toast } from '../components/toast.js';
+import { INT } from '../data/interests.js';
 import { editProfileModal } from '../modals/profile.js';
 import { openOnboarding } from '../pages/onboarding.js';
 import { invalidateItems } from '../services/items.js';
+import { appUrl } from '../services/trip-link.js';
 import { S, resetState } from '../state/store.js';
 import { ui } from '../state/ui.js';
 
 export const profileActions = {
   'edit-profile': () => openModal(editProfileModal, { live: false }),
   'share-profile': () =>
-    copyText(`https://erasmate.app/u/${encodeURIComponent(S.profile.name.toLowerCase())}`),
+    copyText(
+      `${S.profile.name} · Erasmus in ${S.profile.city} · Likes ${S.profile.interests.map(i => INT[i].label.toLowerCase()).join(', ')}\nMeet me on ERASMATE: ${appUrl()}`,
+    ),
   export: () => {
     downloadFile('erasmate-data.json', JSON.stringify(S, null, 2), 'application/json');
     toast('Your data was exported as JSON.');
