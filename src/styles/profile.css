@@ -6,11 +6,14 @@
   height: 150px;
 }
 .profile-hero-body {
-  padding: 0 24px 22px;
+  padding: 14px 24px 22px;
   display: flex;
-  align-items: flex-end;
+  align-items: flex-start;
   gap: 18px;
-  margin-top: -44px;
   position: relative;
   flex-wrap: wrap;
+}
+/* Only the avatar overlaps the cover, so the name stays readable */
+.profile-hero-body > .av {
+  margin-top: -58px;
 }

@@ -69,6 +69,13 @@
   }
 }
 @media (max-width: 760px) {
+  .composer {
+    gap: 8px;
+  }
+  .profile-hero-body {
+    flex-direction: column;
+    align-items: flex-start;
+  }
   body {
     font-size: 14px;
   }

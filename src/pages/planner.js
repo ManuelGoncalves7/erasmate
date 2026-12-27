@@ -164,6 +164,7 @@ export function plannerPage() {
 }
 
 export function runGenerate(scroll) {
+  if (!$('#planOut')) return; // the student already left the page
   const p = ui.plan;
   if (p.dest === 'Other' && !p.other.trim()) {
     toast('Type a destination name first.', 'warn');

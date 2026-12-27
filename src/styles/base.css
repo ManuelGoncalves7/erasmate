@@ -71,6 +71,11 @@ svg {
 .ic {
   flex: none;
 }
+/* Text with a small icon at the start of the line */
+.icon-line .ic {
+  display: inline-block;
+  vertical-align: -1px;
+}
 ::selection {
   background: rgba(73, 123, 250, 0.22);
 }

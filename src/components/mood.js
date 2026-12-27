@@ -31,7 +31,7 @@ export function moodCard(full) {
       today
         ? `<div class="mood-msg"><b>${MOOD_MSG[today][0]}</b>${MOOD_MSG[today][1]}
       <div class="row-wrap mt-8">${['low', 'stressed', 'okay'].includes(today) ? `<button class="link-btn" data-a="nav" data-to="wellbeing">See gentle suggestions ${ic('chevR', 13)}</button>` : `<button class="link-btn" data-a="nav" data-to="community">See what's on ${ic('chevR', 13)}</button>`}</div></div>`
-        : `<p class="xs subtle mt-12">${ic('lock', 11)} Saved only on this device. Never shared with other students.</p>`
+        : `<p class="xs subtle mt-12 icon-line">${ic('lock', 11)} Saved only on this device. Never shared with other students.</p>`
     }
   </div>`;
 }
