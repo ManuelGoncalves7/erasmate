@@ -4,13 +4,13 @@ A web app that helps Erasmus students plan trips, meet people and look after the
 
 Software Engineering course project, by a team of 6 Erasmus students.
 
-![Dashboard with a suggested trip, the week and people to meet](docs/images/dashboard.jpg)
+![Dashboard with the forecast, a trip idea, the next days, the budget and real events](docs/images/dashboard.jpg)
 
 ## What it does
 
 | Area | Features |
 | --- | --- |
-| **Personalised planner** | Onboarding questionnaire, recommendations with a match percentage, day-by-day trip itineraries with estimated costs |
+| **Personalised planner** | 22 host cities, onboarding questionnaire, recommendations with a match percentage, day-by-day itineraries for 22 destinations |
 | **Social community** | Activities to join or create, groups, feed, student profiles and chat |
 | **Well-being** | Private mood check-ins, weekly goals, gentle suggestions and where to find support |
 | **My Erasmus** | Weekly calendar, saved plans and export to a calendar app |
@@ -63,12 +63,14 @@ docs/          project documentation
 - [Use cases and user stories](docs/use-cases.md)
 - [Architecture](docs/architecture.md): layers, data model and main flows, with diagrams
 - [Technical decisions](docs/decisions.md): what we chose and why
+- [Design](docs/design.md): how we simplified the dashboard and the two skills we used
+- [Data sources](docs/data-sources.md): where prices, dates, distances and photos come from
 - [Testing](docs/testing.md)
 - [Demo script](docs/demo-script.md)
 
 ## This is a prototype
 
-There is no server and no login. Students, activities, prices and weather are example data, and chat replies are automatic. Everything you do is saved only in your browser. [Future work](docs/decisions.md#future-work) explains what a real product would need.
+There is no server and no login. Cities, places, events and weather are real. Students, their activities and chat replies are invented, and travel costs are estimates. [Data sources](docs/data-sources.md) lists what is what. Everything you do is saved only in your browser. [Future work](docs/decisions.md#future-work) explains what a real product would need.
 
 ## How to contribute
 
@@ -79,4 +81,4 @@ There is no server and no login. Students, activities, prices and weather are ex
 
 ## Photos
 
-The photos in `public/images` come from [Unsplash](https://unsplash.com) and are used under the [Unsplash License](https://unsplash.com/license).
+Authors and licenses are in [Data sources](docs/data-sources.md#photo-credits).

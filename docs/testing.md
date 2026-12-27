@@ -1,17 +1,19 @@
 # Testing
 
-Run the tests with `npm test`. There are 49 tests in 8 files and they take a few seconds.
+Run the tests with `npm test`. There are 70 tests in 10 files and they take a few seconds.
 
 | File | What it checks |
 | --- | --- |
 | `dates.test.js` | Weeks, months, clock changes and labels such as "Tomorrow" |
-| `transport.test.js` | Distances, and time and price from each city |
+| `transport.test.js` | Road data, and time and price from each city |
 | `travel.test.js` | Every combination of destination, duration, budget and style, plus special cases |
 | `recommendations.test.js` | Points, order, personas and monthly budget |
+| `data.test.js` | Every city, place, destination, photo, price source and event is complete |
+| `weather.test.js` | One request for each city, and nothing breaks without a connection |
 | `trip-link.test.js` | Shared links, including changed or invalid ones |
 | `state.test.js` | Saving, damaged data, the calendar, .ics export and escaping of user text |
 | `architecture.test.js` | Logic never depends on the interface |
-| `app.test.js` | One student from the first screen to creating an activity |
+| `app.test.js` | One student from the first screen to creating an activity and planning a trip, including keyboard focus |
 
 The tests use a fixed date (6 October 2026), so they give the same result on any day.
 
@@ -24,7 +26,9 @@ Every pull request runs the linter, the format check, the tests and the build.
 Before this version we also opened the app in Microsoft Edge:
 
 - all pages at 390 and 820 pixels wide, with no content wider than the screen;
-- 216 buttons and links clicked automatically, with no errors;
+- more than 250 buttons and links clicked automatically, with no errors;
+- all 22 host cities, one by one, to confirm that each has places and events;
+- an accessibility check with axe, with no problems left (see [Design](design.md));
 - a shared link opened by a new student, who lands on the right trip after the questionnaire;
 - a link with malicious code, which was shown as text and did not run.
 
@@ -43,5 +47,5 @@ These checks were done once and are not part of `npm test`.
 ## Not covered
 
 - Other browsers, such as Firefox and Safari
-- A full accessibility review
+- An accessibility review with real users
 - Tests with real students

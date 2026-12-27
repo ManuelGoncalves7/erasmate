@@ -36,19 +36,18 @@ flowchart LR
 
 **Main flow**
 
-1. The student opens the Travel Planner. The form is filled in from their profile.
-2. The student chooses destination, duration, budget, interests, style and date.
-3. The student asks for the trip.
-4. The system calculates travel time and cost from the student's city.
-5. The system picks activities that match the interests and builds each day.
-6. The system shows the itinerary, the costs and students who want to go too.
-7. The student saves the trip, which appears in My Erasmus.
+1. The student opens the Travel Planner. The form is filled in from their profile, and a first plan is ready.
+2. The student changes destination, date, duration, budget, comfort or interests.
+3. The system calculates travel time and cost from the student's city.
+4. The system picks activities that match the interests and builds each day.
+5. The system shows the new itinerary, the costs and students who want to go too.
+6. The student saves the trip, which appears in My Erasmus.
 
 **Alternative flows**
 
 - **2a. Other destination:** the student types a city. If the system knows it, it uses its data. If not, it uses general suggestions and says that travel time varies.
-- **5a. Over budget:** the system switches to budget style, then swaps paid activities for free ones. If it still costs too much, it says so and suggests closer destinations.
-- **5b. Long journey for a day trip:** the system warns the student and suggests a weekend.
+- **4a. Over budget:** the system switches to budget style, then swaps paid activities for free ones. If it still costs too much, it says so and suggests closer destinations.
+- **4b. Long journey for a day trip:** the system warns the student and suggests a weekend.
 
 ## UC4: Create an activity
 

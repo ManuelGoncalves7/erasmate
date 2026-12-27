@@ -32,12 +32,19 @@
 **Why:** results are free, instant and the same every time, so we can test and explain them.
 **Cost:** quality depends on the activities and tags we wrote.
 
-## 6. Estimate travel from distance
+## 6. Estimate travel from real distances
 
 **Before:** each destination had one fixed time and price, measured from Ljubljana, even for students in Lisbon.
-**Decision:** calculate an estimate from the distance between the two cities.
-**Alternative:** a transport API, which would need a server, a key and possibly payment.
-**Cost:** estimates ignore real routes, dates and demand.
+**Decision:** store real road distances for the host cities and calculate time and price from them.
+**Alternative:** a live transport service, which would need a server, a key and possibly payment.
+**Cost:** estimates ignore timetables, dates and demand.
+
+## 7. Real data, stored in the code
+
+**Decision:** use real places, official prices and real events, each with a link to its source. Only the weather is requested live.
+**Alternative:** collect everything live from other sites.
+**Why:** most of those sites do not offer data for reuse, and the demo must work even if one of them is down.
+**Cost:** prices and dates get old. The date of the check is in [Data sources](data-sources.md).
 
 ## Future work
 
@@ -45,5 +52,5 @@
 2. **Real messages** between students, with ways to block and report.
 3. **Moderation and safety** before meeting strangers through the app.
 4. **Data protection:** consent and GDPR rules, above all for mood data, which is health-related.
-5. **Real data** for transport, events and weather.
+5. **Live data** for transport and events.
 6. **Research with students:** interviews and usability tests to check that the features solve the right problems.

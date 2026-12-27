@@ -6,7 +6,7 @@ Erasmus students use separate tools to plan trips, find people and get support. 
 
 **Main user:** a student on, or about to start, an Erasmus exchange.
 
-**Scope of this version:** a working prototype that runs in the browser with example data. Other students are simulated.
+**Scope of this version:** a working prototype that runs in the browser. Cities, places and events are real; other students are simulated.
 
 Priorities follow MoSCoW: **Must**, **Should**, **Could**.
 
@@ -31,6 +31,7 @@ Priorities follow MoSCoW: **Must**, **Should**, **Could**.
 | FR15 | Share a trip with a link that opens the same plan | Could | Done | `services/trip-link.js` |
 | FR16 | Export activities and trips to a calendar app (.ics) | Could | Done | `services/calendar.js` |
 | FR17 | Export or delete all personal data | Should | Done | `actions/profile-handlers.js` |
+| FR18 | See the current weather in their city | Could | Done | `services/weather.js` |
 
 *Simulated* means the student can use the feature, but the other side is automatic because there is no server.
 
@@ -38,13 +39,14 @@ Priorities follow MoSCoW: **Must**, **Should**, **Could**.
 
 | ID | Requirement | How it is met |
 | --- | --- | --- |
-| NFR1 | **Privacy:** mood data never leaves the device | State is stored only in `localStorage`; the app has no server |
+| NFR1 | **Privacy:** mood data never leaves the device | State is stored only in `localStorage`. The app has no server; its only data request sends the coordinates of the city to a weather service |
 | NFR2 | **Safety:** the app does not replace professional help | The well-being page shows a disclaimer, support services and the 112 number |
 | NFR3 | **Security:** text typed by users cannot run as code | Text is escaped before it is shown; shared links are validated |
 | NFR4 | **Responsive:** usable on phone, tablet and computer | Layouts checked at 390, 820 and 1440 pixels wide |
-| NFR5 | **Accessibility:** usable with a keyboard and reduced motion | Native buttons and labels, and support for the reduced motion setting. No full accessibility audit has been done |
+| NFR5 | **Accessibility:** usable with a keyboard and reduced motion | Native buttons and labels, focus kept in dialogs and after clicks, and support for the reduced motion setting. Checked with axe in light and dark mode, but not with real users |
 | NFR6 | **Maintainability:** logic does not depend on the interface | Layer rules checked by an automated test |
 | NFR7 | **Reliability:** damaged saved data does not stop the app | The app starts with a clean state |
+| NFR8 | **Honest data:** the student knows what is real | Official prices link to their source, estimates say "About", and example activities are labelled |
 
 ## Which tests cover which requirements
 
@@ -56,5 +58,6 @@ Priorities follow MoSCoW: **Must**, **Should**, **Could**.
 | FR13, FR16, NFR3, NFR7 | `tests/state.test.js` |
 | FR15, NFR3 | `tests/trip-link.test.js` |
 | NFR6 | `tests/architecture.test.js` |
+| NFR8 | `tests/data.test.js` |
 
 The remaining requirements were checked by using the app.

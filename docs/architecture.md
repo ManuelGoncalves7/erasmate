@@ -18,7 +18,7 @@ flowchart TB
     state[state: saved data and temporary data]
   end
   subgraph base [Base]
-    data[data: example content]
+    data[data: cities, trips, events, examples]
     utils[utils: dates, HTML, helpers]
   end
   storage[(Browser localStorage)]
@@ -82,14 +82,16 @@ flowchart TD
   O --> N
 ```
 
-**Travel time and price.** From Ljubljana, the app uses the values stored with each destination. From other cities it calculates the straight-line distance (haversine formula) and estimates:
+**Travel time and price.** For the 22 host cities, the app has the real road distance and driving time to each destination (OpenStreetMap data). For other cities it estimates the road from the straight-line distance (haversine formula). Then:
 
-| Distance | Transport | Return price | One-way time |
+| Road distance | Transport | Return price | One-way time |
 | --- | --- | --- | --- |
-| Up to 700 km | Bus or train | €10 + €0.07 per km | 0.4 h + 1 h per 75 km |
-| Over 700 km | Plane | €40 + €0.04 per km | 3.5 h + 1 h per 750 km |
+| Up to 900 km | Bus or train | €8 + €0.08 per km | Driving time + 15% |
+| Over 900 km | Plane | €40 + €0.04 per km in a straight line | 3.5 h + 1 h per 750 km |
 
-The formula was adjusted to stay within €12 of the stored Ljubljana prices, and a test checks this. These are estimates, not real fares.
+Prices and times are estimates, not real fares. Hostel and food costs start from a European average and change with the price level of the country (Eurostat).
+
+**Weather.** The dashboard is drawn first and then asks Open-Meteo for the weather and the forecast. Without a connection, that space stays empty and everything else works.
 
 ## How activities are recommended
 
@@ -99,7 +101,7 @@ Each activity has tags such as `padel` or `culture`. It gets:
 - 1 point for each tag suggested by their social or well-being answers;
 - 1 extra point each for being free (low budgets) and for matching the preferred group size.
 
-The points become the percentage shown on the card: 52 + 9 per point, kept between 55% and 98%. Activities with no points show no percentage. The rules are simple on purpose, so that we can explain every recommendation.
+The points become the match percentage: 52 + 9 per point, kept between 55% and 98%. Activities with no points show no percentage. The rules are simple on purpose, so that we can explain every recommendation.
 
 ## Data model
 
