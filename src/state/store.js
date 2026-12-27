@@ -29,7 +29,7 @@ export function defaultState() {
       checkins: true,
     },
     joined: ['a0', 'a1', 'a2', 'a3', 'a4'],
-    saved: ['a5', 'e3', 'a14'],
+    saved: ['a5', 'a14'],
     savedPlaces: ['p2', 'p4'],
     completed: [],
     personal: [
@@ -65,7 +65,7 @@ export function defaultState() {
         id: 'n1',
         icon: 'calendar',
         c: 'blue',
-        text: '<b>Football Meetup</b> is on Wednesday at 18:00 — 10 students are going.',
+        text: '<b>Football Meetup</b> is on Wednesday at 18:00. 10 students are going.',
         ts: now - 25 * 6e4,
         read: false,
         to: ['open', 'a4'],

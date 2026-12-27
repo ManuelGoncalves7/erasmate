@@ -1,7 +1,14 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { DESTS } from '../src/data/destinations.js';
 import { DURATIONS, STYLES, TRIP_BUDGETS } from '../src/data/options.js';
-import { bestTrips, buildTrip, defaultPlan, moveTrip, nextSaturday } from '../src/services/travel.js';
+import {
+  bestTrips,
+  buildTrip,
+  defaultPlan,
+  moveTrip,
+  nextSaturday,
+  tripTitle,
+} from '../src/services/travel.js';
 import { resetState, S } from '../src/state/store.js';
 
 const plan = changes => ({ ...defaultPlan(), dest: 'Vienna', budget: 'flex', style: 'balanced', ...changes });
@@ -21,7 +28,7 @@ describe('buildTrip', () => {
             expect(total).toBe(transport + stay + food + acts);
             expect(t.match).toBeGreaterThanOrEqual(55);
             expect(t.match).toBeLessThanOrEqual(98);
-            expect(t.notes.some(n => n[1].startsWith('Even optimised'))).toBe(total > max);
+            expect(t.notes.some(n => n.startsWith('To spend less'))).toBe(total > max);
             for (const day of t.itinerary) {
               const times = day.items.map(x => x.time);
               expect(times).toEqual([...times].sort());
@@ -36,13 +43,27 @@ describe('buildTrip', () => {
   it('switches to the cheaper style when the budget is too small', () => {
     const t = buildTrip(plan({ style: 'comfortable', budget: '50-100' }));
     expect(t.style).toBe('budget');
-    expect(t.notes[0][1]).toContain('Switched to budget-friendly');
+    expect(t.notes[0]).toContain('budget option');
   });
 
   it('starts with activities only after arriving', () => {
-    const items = buildTrip(plan({ dest: 'Prague', dur: 'weekend' })).itinerary[0].items; // 7 h away
+    const items = buildTrip(plan({ dest: 'Prague', dur: 'weekend' })).itinerary[0].items; // about 8 h 30 away
     expect(items[0]).toMatchObject({ time: '06:00', kind: 'travel' });
-    expect(items[1].time).toBe('14:00');
+    expect(items[1].time).toBe('17:00');
+  });
+
+  it('shows prices that add up, and the right meal for the time of day', () => {
+    for (const dest of Object.keys(DESTS)) {
+      const t = buildTrip(plan({ dest, dur: 'week' }));
+      const paid = activities(t).filter(x => x.kind === 'act');
+      expect(Math.round(paid.reduce((sum, x) => sum + x.c, 0))).toBe(t.costs.activities);
+      for (const x of activities(t)) if (x.t.startsWith('Lunch')) expect(x.time < '16:00').toBe(true);
+    }
+  });
+
+  it('names the trip', () => {
+    expect(tripTitle(buildTrip(plan({ dur: 'day' })))).toBe('Day trip to Vienna');
+    expect(tripTitle(buildTrip(plan({ dur: 'weekend' })))).toBe('Weekend in Vienna');
   });
 
   it('changes cost and time with the host city', () => {
@@ -50,11 +71,11 @@ describe('buildTrip', () => {
     S.profile.city = 'Lisbon';
     const fromLisbon = buildTrip(plan({}));
     expect(fromLisbon.costs.transport).toBeGreaterThan(fromLjubljana.costs.transport);
-    expect(fromLisbon.reasons.at(-1)).toMatch(/plane from Lisbon$/);
+    expect(fromLisbon.time).toContain('plane');
   });
 
   it('warns about long journeys on a day trip', () => {
-    const warns = t => t.notes.some(n => n[1].includes('a lot for one day'));
+    const warns = t => t.notes.some(n => n.includes('a lot for one day'));
     expect(warns(buildTrip(plan({ dest: 'Prague', dur: 'day' })))).toBe(true);
     expect(warns(buildTrip(plan({ dest: 'Lake Bled', dur: 'day' })))).toBe(false);
   });

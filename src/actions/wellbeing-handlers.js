@@ -13,11 +13,7 @@ export const wellbeingActions = {
     refresh();
     if (g.done)
       toast(
-        pick([
-          'Nice one. Small steps matter.',
-          'Goal complete — well done!',
-          'Ticked off. Be proud of that.',
-        ]),
+        pick(['Nice one. Small steps matter.', 'Goal complete, well done!', 'Ticked off. Be proud of that.']),
       );
   },
   'del-goal': el => {

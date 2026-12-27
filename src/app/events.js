@@ -1,4 +1,5 @@
 /* One set of listeners for the whole app: elements declare what they do with data-a, data-form and data-in attributes. */
+import { filterCities } from '../components/city-picker.js';
 import { openSharedTrip } from '../actions/shared-trip.js';
 import { FORMS } from '../actions/forms.js';
 import { A } from '../actions/index.js';
@@ -13,6 +14,7 @@ import { nextSaturday } from '../services/travel.js';
 import { S, save } from '../state/store.js';
 import { ui } from '../state/ui.js';
 import { $, $$ } from '../utils/dom.js';
+import { keepFocus } from '../utils/focus.js';
 
 export function initEvents() {
   document.addEventListener('click', e => {
@@ -44,10 +46,6 @@ export function initEvents() {
     if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) && !ob) {
       e.preventDefault();
       $('#searchInput')?.focus();
-    }
-    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('article[data-a]')) {
-      e.preventDefault();
-      e.target.click();
     }
     if (
       e.target.id === 'searchInput' &&
@@ -85,7 +83,8 @@ export function initEvents() {
     if (t.classList.contains('err') && t.value.trim()) t.classList.remove('err');
     const k = t.dataset.in;
     if (!k) return;
-    if (k === 'disc-q') {
+    if (k === 'city-q') filterCities(t.value);
+    else if (k === 'disc-q') {
       ui.disc.q = t.value;
       $('#discGrid').innerHTML = discGrid();
     } else if (k === 'ev-q') {
@@ -107,8 +106,12 @@ export function initEvents() {
     if (k === 'disc-sort') {
       ui.disc.sort = t.value;
       $('#discGrid').innerHTML = discGrid();
-    } else if (k === 'plan-date') ui.plan.date = t.value || nextSaturday();
-    else if (k === 'theme') {
+    } else if (k?.startsWith('plan-') && k !== 'plan-other') {
+      ui.plan[k.slice('plan-'.length)] = t.value || nextSaturday(); // only the date can be empty
+      ui.trip = null; // the page builds the new plan
+      keepFocus(() => render(true));
+      if (t.value === 'Other') $('#planOther')?.focus();
+    } else if (k === 'theme') {
       S.settings.theme = t.value;
       applyTheme();
       save();
@@ -130,6 +133,7 @@ export function initEvents() {
   window.addEventListener('hashchange', () => {
     closeModal();
     if (ob || !openSharedTrip()) render();
+    if (!ob) $('#view').focus({ preventScroll: true });
   });
   window.addEventListener(
     'scroll',

@@ -1,9 +1,10 @@
 /* Activities and events for the current city, and questions about them. */
 import { BASE_ITEMS } from '../data/activities.js';
+import { EVENTS } from '../data/events.js';
 import { STU, STUDENTS } from '../data/students.js';
 import { ci, fill } from './city.js';
 import { S } from '../state/store.js';
-import { iso, addDays, WEEK0, parseISO, TODAY, relDay } from '../utils/dates.js';
+import { iso, addDays, WEEK0, parseISO, TODAY, relDay, fmtDate } from '../utils/dates.js';
 
 export let _itemsCache = null,
   _itemsKey = '';
@@ -21,11 +22,13 @@ export function allItems() {
       title: fill(title),
       loc: fill(loc),
       org: fill(b.org),
-      art: b.art === '@dayart' ? c.day.art : b.art,
+      art: { '@dayart': c.day.art, '@cityart': c.art }[b.art] ?? b.art,
       date: iso(addDays(WEEK0, b.d)),
     };
   });
-  _itemsCache = base.concat(S.custom.map(x => ({ ...x })));
+  _itemsCache = base
+    .concat(EVENTS.filter(e => e.city === S.profile.city))
+    .concat(S.custom.map(x => ({ ...x })));
   _itemsKey = key;
   return _itemsCache;
 }
@@ -37,9 +40,9 @@ export function invalidateItems() {
 export const item = id => allItems().find(i => i.id === id);
 
 export function isPast(it) {
-  const d = parseISO(it.date);
+  const d = parseISO(it.end || it.date);
   if (d < TODAY) return true;
-  if (+d === +TODAY) {
+  if (+d === +TODAY && it.time !== 'All day') {
     const [h, m] = it.time.split(':').map(Number);
     const n = new Date();
     return n.getHours() * 60 + n.getMinutes() > h * 60 + m + 90;
@@ -56,7 +59,8 @@ export function going(it) {
 }
 
 export function whenStr(it) {
-  return relDay(it.date) + ', ' + it.time;
+  if (it.end && it.end !== it.date) return `${relDay(it.date)} to ${fmtDate(it.end)}`;
+  return it.time === 'All day' ? relDay(it.date) : relDay(it.date) + ', ' + it.time;
 }
 
 export function orgName(org) {

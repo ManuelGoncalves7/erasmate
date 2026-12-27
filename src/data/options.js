@@ -13,15 +13,15 @@ export const PLAN_INTERESTS = [
 export const DURATIONS = [
   ['day', 'Day trip', 1],
   ['weekend', 'Weekend', 2],
-  ['short', '3–4 days', 3],
-  ['week', '5–7 days', 5],
+  ['short', '3 days', 3],
+  ['week', '5 days', 5],
 ];
 
 export const TRIP_BUDGETS = [
   ['u50', 'Under €50', 50],
-  ['50-100', '€50–€100', 100],
-  ['100-200', '€100–€200', 200],
-  ['200-350', '€200–€350', 350],
+  ['50-100', '€50 to €100', 100],
+  ['100-200', '€100 to €200', 200],
+  ['200-350', '€200 to €350', 350],
   ['flex', 'Flexible', Infinity],
 ];
 

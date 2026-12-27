@@ -25,7 +25,7 @@ export function searchAll(q) {
       res.push({
         g: i.kind === 'event' ? 'Events' : 'Activities',
         t: i.title,
-        s: whenStr(i) + ' · ' + euro(i.cost),
+        s: whenStr(i) + ' · ' + (i.cost === null ? 'See website' : euro(i.cost)),
         art: i.art,
         a: 'open',
         id: i.id,

@@ -11,7 +11,8 @@ import { tripSig } from '../services/travel.js';
 import { S, save } from '../state/store.js';
 import { ui, invited } from '../state/ui.js';
 import { fmtDate } from '../utils/dates.js';
-import { $, esc } from '../utils/dom.js';
+import { esc } from '../utils/dom.js';
+import { keepFocus } from '../utils/focus.js';
 import { uid } from '../utils/helpers.js';
 
 export const plannerActions = {
@@ -20,8 +21,8 @@ export const plannerActions = {
       p = ui.plan;
     if (multi) p[f] = p[f].includes(v) ? p[f].filter(x => x !== v) : p[f].concat(v);
     else p[f] = v;
-    render(true);
-    if (f === 'dest' && v === 'Other') setTimeout(() => $('[data-in="plan-other"]')?.focus(), 30);
+    ui.trip = null; // the page builds the new plan
+    keepFocus(() => render(true));
   },
   generate: () => runGenerate(),
   'save-trip': () => {
@@ -36,7 +37,7 @@ export const plannerActions = {
       toast(`${esc(t.dest)} saved to My Erasmus.`, 'ok', { label: 'View', fn: () => go('myerasmus') });
     }
     save();
-    render(true);
+    keepFocus(() => render(true));
   },
   'del-trip': el => {
     const t = S.trips.find(x => x.id === el.dataset.id);
@@ -91,7 +92,7 @@ export const plannerActions = {
       });
     }
     save();
-    render(true);
+    keepFocus(() => render(true));
   },
   'create-travel-group': () => openModal(travelGroupModal, { live: false }),
   invite: () => openModal(inviteModal),

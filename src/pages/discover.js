@@ -1,13 +1,13 @@
 /* Discover page: activities, places and events. */
-import { actCard, emptyState, placeCard } from '../components/cards.js';
+import { emptyState } from '../components/cards.js';
 import { ic } from '../components/icons.js';
-import { CATEGORIES, CAT_STYLE } from '../data/activities.js';
+import { activityList, eventAgenda, placeList } from '../components/listings.js';
+import { CATEGORIES } from '../data/activities.js';
 import { placesFor, city } from '../services/city.js';
 import { allItems, isPast, going } from '../services/items.js';
-import { score } from '../services/recommendations.js';
-import { S } from '../state/store.js';
+import { placesRanked, score } from '../services/recommendations.js';
 import { ui } from '../state/ui.js';
-import { addDays, WEEK0, parseISO } from '../utils/dates.js';
+import { addDays, parseISO, TODAY } from '../utils/dates.js';
 import { esc } from '../utils/dom.js';
 
 export function discoverList() {
@@ -31,15 +31,13 @@ export function eventList() {
   const d = ui.disc,
     q = d.evQ.trim().toLowerCase();
   let list = allItems().filter(i => i.kind === 'event' && !isPast(i));
-  const endWeek = +addDays(WEEK0, 7),
-    sat = +addDays(WEEK0, 4),
-    nextWk = +addDays(WEEK0, 14);
+  const month = +addDays(TODAY, 30),
+    quarter = +addDays(TODAY, 90);
   const f = {
     all: () => true,
-    week: x => x < endWeek,
-    weekend: x => x >= sat && x < endWeek,
-    next: x => x >= endWeek && x < nextWk,
-    later: x => x >= nextWk,
+    month: x => x <= month,
+    quarter: x => x > month && x <= quarter,
+    later: x => x > quarter,
   }[d.evRange];
   list = list.filter(i => f(+parseISO(i.date)));
   if (q)
@@ -50,82 +48,85 @@ export function eventList() {
 export function discGrid() {
   const d = ui.disc;
   if (d.tab === 'activities') {
-    const l = discoverList();
-    return l.length
-      ? `<div class="auto-grid">${l.map(actCard).join('')}</div>`
+    const list = discoverList();
+    // Only the best match of the whole list deserves the big spot
+    const withFeature = d.sort === 'match' && d.cat === 'All' && !d.q.trim();
+    return list.length
+      ? activityList(list, withFeature)
       : emptyState(
           'search',
           'No activities match',
-          'Try another filter or search term — or create your own activity.',
+          'Try another filter or search term, or create your own activity.',
           `<button class="btn btn-primary btn-sm mt-8" data-a="create">${ic('plus', 15)} Create activity</button>`,
         );
   }
   if (d.tab === 'events') {
-    const l = eventList();
-    return l.length
-      ? `<div class="auto-grid">${l.map(actCard).join('')}</div>`
+    const list = eventList();
+    return list.length
+      ? eventAgenda(list)
       : emptyState('calendar', 'No events in this range', 'Try a different date range or clear your search.');
   }
-  const pl = placesFor(city()).filter(p => d.placeCat === 'All' || p.cat === d.placeCat);
-  return `<div class="auto-grid">${pl.map(placeCard).join('')}</div>`;
+  return placeList(placesRanked(placesFor(city())).filter(p => d.placeCat === 'All' || p.cat === d.placeCat));
+}
+
+const INTRO = {
+  activities: 'Examples from simulated students. Join one to add it to your calendar.',
+  places: 'Real places. A price with “About” is our estimate; the others come from official sites.',
+  events: 'Real events. Check the official site for tickets and changes.',
+};
+const SORTS = [
+  ['match', 'Best match'],
+  ['soon', 'Soonest'],
+  ['cheap', 'Cheapest'],
+  ['popular', 'Most popular'],
+];
+const RANGES = [
+  ['all', 'All dates'],
+  ['month', 'Next 30 days'],
+  ['quarter', 'In 1 to 3 months'],
+  ['later', 'Later'],
+];
+
+const chips = (action, options, current) =>
+  `<div class="chips">${options.map(([v, label]) => `<button class="chip ${v === current ? 'active' : ''}" data-a="${action}" data-v="${v}" aria-pressed="${v === current}">${label}</button>`).join('')}</div>`;
+
+const searchBox = (name, value, label) =>
+  `<div class="search">${ic('search', 17)}<input type="search" data-in="${name}" value="${esc(value)}" placeholder="${label}" aria-label="${label}"></div>`;
+
+function toolbar(places) {
+  const d = ui.disc;
+  if (d.tab === 'activities')
+    return `${searchBox('disc-q', d.q, 'Search activities')}
+      <label class="sort">Sort by <select class="select" data-in="disc-sort">${SORTS.map(([v, label]) => `<option value="${v}" ${d.sort === v ? 'selected' : ''}>${label}</option>`).join('')}</select></label>
+      ${chips(
+        'disc-cat',
+        CATEGORIES.map(c => [c, c]),
+        d.cat,
+      )}`;
+  if (d.tab === 'events')
+    return searchBox('ev-q', d.evQ, 'Search events') + chips('ev-range', RANGES, d.evRange);
+  const cats = ['All', ...new Set(places.map(p => p.cat))];
+  return chips(
+    'place-cat',
+    cats.map(c => [c, c]),
+    d.placeCat,
+  );
 }
 
 export function discoverPage() {
   const d = ui.disc,
-    n = {
-      activities: allItems().filter(i => i.kind === 'activity' && !isPast(i)).length,
-      places: placesFor(city()).length,
-      events: allItems().filter(i => i.kind === 'event' && !isPast(i)).length,
-    };
-  const placeCats = ['All', ...new Set(placesFor(city()).map(p => p.cat))];
-  let toolbar;
-  if (d.tab === 'activities')
-    toolbar = `
-    <div class="between" style="flex-wrap:wrap;margin-bottom:14px">
-      <div class="search" style="max-width:340px">${ic('search', 17)}<input type="search" data-in="disc-q" value="${esc(d.q)}" placeholder="Search activities by name…" aria-label="Search activities" style="padding-right:12px"></div>
-      <label class="row small muted" style="gap:8px">Sort by <select class="select" data-in="disc-sort" style="width:auto;height:36px">${[
-        ['match', 'Best match'],
-        ['soon', 'Soonest'],
-        ['cheap', 'Cheapest'],
-        ['popular', 'Most popular'],
-      ]
-        .map(o => `<option value="${o[0]}" ${d.sort === o[0] ? 'selected' : ''}>${o[1]}</option>`)
-        .join('')}</select></label>
-    </div>
-    <div class="chips" style="margin-bottom:20px">${CATEGORIES.map(c => `<button class="chip ${d.cat === c ? 'active' : ''}" data-a="disc-cat" data-v="${c}">${c === 'All' ? '' : ic((CAT_STYLE[c] || ['', '', 'euro'])[2], 14)}${c === 'Free' ? 'Free activities' : c}</button>`).join('')}</div>`;
-  else if (d.tab === 'events')
-    toolbar = `
-    <div class="between" style="flex-wrap:wrap;margin-bottom:20px">
-      <div class="search" style="max-width:340px">${ic('search', 17)}<input type="search" data-in="ev-q" value="${esc(d.evQ)}" placeholder="Search events, festivals, concerts…" aria-label="Search events" style="padding-right:12px"></div>
-      <div class="chips">${[
-        ['all', 'All dates'],
-        ['week', 'This week'],
-        ['weekend', 'This weekend'],
-        ['next', 'Next week'],
-        ['later', 'Later'],
-      ]
-        .map(
-          o =>
-            `<button class="chip ${d.evRange === o[0] ? 'active' : ''}" data-a="ev-range" data-v="${o[0]}">${o[1]}</button>`,
-        )
-        .join('')}</div>
-    </div>`;
-  else
-    toolbar = `<div class="between" style="flex-wrap:wrap;margin-bottom:20px"><p class="muted">Recommended places in and around <b style="color:var(--text)">${esc(city())}</b>. ${S.savedPlaces.length} saved.</p>
-    <div class="chips">${placeCats.map(c => `<button class="chip ${d.placeCat === c ? 'active' : ''}" data-a="place-cat" data-v="${c}">${c}</button>`).join('')}</div></div>`;
+    places = placesFor(city()),
+    count = kind => allItems().filter(i => i.kind === kind && !isPast(i)).length;
+  const tabs = [
+    ['activities', 'Activities', count('activity')],
+    ['places', 'Places', places.length],
+    ['events', 'Events', count('event')],
+  ];
+  if (!places.some(p => p.cat === d.placeCat)) d.placeCat = 'All'; // the new city may not have that category
   return `
-  <div class="page-head"><div><div class="eyebrow">${ic('compass', 14)} Discover · ${esc(city())}</div><h1>Discover your Erasmus</h1><p>Find experiences, places and activities that match your interests.</p></div>
-    <button class="btn btn-primary" data-a="create">${ic('plus', 16)} Create activity</button></div>
-  <div class="seg" role="tablist" style="margin-bottom:20px">${[
-    ['activities', 'Activities', 'sparkles'],
-    ['places', 'Places', 'pin'],
-    ['events', 'Events', 'ticket'],
-  ]
-    .map(
-      t =>
-        `<button role="tab" class="${d.tab === t[0] ? 'active' : ''}" data-a="disc-tab" data-v="${t[0]}">${ic(t[2], 15)} ${t[1]} <span class="subtle xs">${n[t[0]]}</span></button>`,
-    )
-    .join('')}</div>
-  ${toolbar}
+  <div class="page-head"><div><h1>Discover ${esc(city())}</h1><p>${INTRO[d.tab]}</p></div>
+    <button class="btn btn-ghost" data-a="create">${ic('plus', 16)} Create activity</button></div>
+  <div class="seg" role="tablist" aria-label="What to discover">${tabs.map(([v, label, n]) => `<button role="tab" aria-selected="${d.tab === v}" class="${d.tab === v ? 'active' : ''}" data-a="disc-tab" data-v="${v}">${label} <span class="subtle">${n}</span></button>`).join('')}</div>
+  <div class="discover-tools">${toolbar(places)}</div>
   <div id="discGrid">${discGrid()}</div>`;
 }

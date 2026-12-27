@@ -1,8 +1,9 @@
 /* Activity and place dialogs. */
 import { art } from '../components/art.js';
 import { avatar, avStack } from '../components/avatar.js';
-import { catTag, joinBtn } from '../components/cards.js';
+import { catTag, joinBtn, placePrice, priceLabel } from '../components/cards.js';
 import { ic } from '../components/icons.js';
+import { photoCredit } from '../components/photo-credit.js';
 import { mHead } from '../components/modal.js';
 import { STU } from '../data/students.js';
 import { placesFor, city } from '../services/city.js';
@@ -13,41 +14,50 @@ import { fmtDate, iso, TODAY, addDays } from '../utils/dates.js';
 import { esc } from '../utils/dom.js';
 import { euro } from '../utils/helpers.js';
 
-/* Item detail modal */
-export function itemModal(id) {
-  const it = item(id);
-  if (!it) return mHead('Not found');
+/* Real events: no invented participants, only the way to the official page. */
+function officialNote(it) {
+  return `<div class="note info mt-16">${ic('info', 16)}<span>This is a real event. The date was checked in December 2026. See tickets and changes on the <a href="${esc(it.url)}" target="_blank" rel="noopener">official site</a>.</span></div>`;
+}
+
+function peopleSection(it) {
   const org = STU[it.org],
     ppl = participantsFor(it, 8);
   const spots = it.max ? Math.max(0, it.max - going(it)) : null;
-  return `<div class="modal-cover cover">${art(it.art)}${it.emoji ? `<span class="emoji">${esc(it.emoji)}</span>` : ''}<button class="close-fab" data-a="close" aria-label="Close">${ic('x', 18)}</button></div>
-  <div class="modal-body">
-    <div class="row-wrap">${catTag(it.cat)}${it.kind === 'event' ? '<span class="tag">Event</span>' : ''}${matchPct(it) ? `<span class="tag tag-green">${ic('sparkles', 12)} ${matchPct(it)}% match</span>` : ''}${isPast(it) ? '<span class="tag">Past</span>' : ''}</div>
-    <h2 class="mt-12" style="font-size:22px">${esc(it.title)}</h2>
-    <p class="muted mt-8">${esc(it.desc)}</p>
-    <div class="info-grid mt-16">
-      <div class="info">${ic('calendar', 18)}<div><small>Date</small><b>${fmtDate(it.date, true)}</b></div></div>
-      <div class="info">${ic('clock', 18)}<div><small>Time</small><b>${it.time}</b></div></div>
-      <div class="info">${ic('pin', 18)}<div><small>Location</small><b>${esc(it.loc)}</b></div></div>
-      <div class="info">${ic('euro', 18)}<div><small>Estimated cost</small><b>${it.cost ? euro(it.cost) + ' per person' : 'Free'}</b></div></div>
-    </div>
-    <div class="divider"></div>
-    <h4 class="subtle" style="text-transform:uppercase;letter-spacing:.05em;font-size:11.5px">Organiser</h4>
+  return `<div class="divider"></div>
+    <h4 class="subtle" style="text-transform:uppercase;letter-spacing:.05em;font-size:12px">Organiser</h4>
     <div class="row mt-8">${org ? avatar(org) : it.mine ? avatar('me') : `<span class="av" style="background:var(--navy)">${ic('flag', 16)}</span>`}
       <div class="grow"><b>${esc(orgName(it.org))}</b><div class="xs subtle">${org ? org.country + ' · ' + org.uni : it.mine ? 'You organised this' : 'Verified organiser'}</div></div>
       ${org ? `<button class="btn btn-sm btn-ghost" data-a="message" data-id="${org.id}">${ic('msg', 14)} Message</button>` : ''}</div>
     <div class="divider"></div>
-    <div class="between"><h4 class="subtle" style="text-transform:uppercase;letter-spacing:.05em;font-size:11.5px">Participants</h4><span class="small muted">${going(it)} ${it.max ? 'of ' + it.max : ''} going${spots !== null && !isPast(it) ? ` · <b style="color:${spots <= 2 ? 'var(--rose-ink)' : 'var(--green-ink)'}">${spots} spot${spots === 1 ? '' : 's'} left</b>` : ''}</span></div>
+    <div class="between"><h4 class="subtle" style="text-transform:uppercase;letter-spacing:.05em;font-size:12px">Participants</h4><span class="small muted">${going(it)} ${it.max ? 'of ' + it.max : ''} going${spots !== null && !isPast(it) ? ` · <b style="color:${spots <= 2 ? 'var(--rose-ink)' : 'var(--green-ink)'}">${spots} spot${spots === 1 ? '' : 's'} left</b>` : ''}</span></div>
     <div class="row mt-8">${avStack((isJoined(it.id) ? ['me'] : []).concat(ppl), going(it), 7)}<span class="small muted">${ppl
       .slice(0, 2)
       .map(p => p.name)
       .join(', ')}${going(it) > 2 ? ' and others' : ''}</span></div>
-    ${it.max ? `<div class="progress mt-12"><span style="width:${Math.min(100, (going(it) / it.max) * 100)}%;background:var(--green)"></span></div>` : ''}
+    ${it.max ? `<div class="progress mt-12"><span style="width:${Math.min(100, (going(it) / it.max) * 100)}%;background:var(--green)"></span></div>` : ''}`;
+}
+
+/* Item detail modal */
+export function itemModal(id) {
+  const it = item(id);
+  if (!it) return mHead('Not found');
+  return `<div class="modal-cover cover">${art(it.art)}${it.emoji ? `<span class="emoji">${esc(it.emoji)}</span>` : ''}<button class="close-fab" data-a="close" aria-label="Close">${ic('x', 18)}</button></div>
+  <div class="modal-body">
+    <div class="row-wrap">${catTag(it.cat)}${it.kind === 'event' ? '<span class="tag">Event</span>' : ''}${matchPct(it) ? `<span class="tag tag-green">${matchPct(it)}% match</span>` : ''}${isPast(it) ? '<span class="tag">Past</span>' : ''}</div>
+    <h2 class="mt-12" style="font-size:22px">${esc(it.title)}</h2>
+    <p class="muted mt-8">${esc(it.desc)}</p>
+    <div class="info-grid mt-16">
+      <div class="info">${ic('calendar', 18)}<div><small>Date</small><b>${it.end && it.end !== it.date ? `${fmtDate(it.date)} to ${fmtDate(it.end)}` : fmtDate(it.date, true)}</b></div></div>
+      <div class="info">${ic('clock', 18)}<div><small>Time</small><b>${it.time}</b></div></div>
+      <div class="info">${ic('pin', 18)}<div><small>Location</small><b>${esc(it.loc)}</b></div></div>
+      <div class="info">${ic('euro', 18)}<div><small>Estimated cost</small><b>${priceLabel(it)}${it.cost ? ' per person' : ''}</b></div></div>
+    </div>
+    ${it.real ? officialNote(it) : peopleSection(it)}
     ${
       it.breakdown || it.cost
-        ? `<div class="divider"></div><h4 class="subtle" style="text-transform:uppercase;letter-spacing:.05em;font-size:11.5px;margin-bottom:10px">Cost breakdown</h4>
+        ? `<div class="divider"></div><h4 class="subtle" style="text-transform:uppercase;letter-spacing:.05em;font-size:12px;margin-bottom:10px">Cost breakdown</h4>
       <div class="breakdown">${(it.breakdown || [['Contribution per person', it.cost]]).map(([k, v]) => `<div><span class="muted">${esc(k)}</span><span>${euro(v)}</span></div>`).join('')}<div class="total"><span>Total per person</span><span>${euro(it.cost)}</span></div></div>
-      <p class="xs subtle mt-8">Illustrative demo estimate — final costs are agreed with the organiser.</p>`
+      <p class="xs subtle mt-8">Example cost. The organiser confirms the final price.</p>`
         : ''
     }
   </div>
@@ -66,12 +76,12 @@ export function placeModal(id) {
   <div class="modal-body"><div class="row-wrap"><span class="tag tag-blue">${p.cat}</span><span class="tag">${esc(city())}</span></div>
     <h2 class="mt-12" style="font-size:22px">${esc(p.name)}</h2><p class="muted mt-8">${esc(p.desc)}</p>
     <div class="info-grid mt-16">
-      <div class="info">${ic('euro', 18)}<div><small>Approx. cost</small><b>${p.cost ? '€' + p.cost : 'Free'}</b></div></div>
+      <div class="info">${ic('euro', 18)}<div><small>Cost</small><b>${placePrice(p)}</b></div></div>
       <div class="info">${ic('clock', 18)}<div><small>Suggested time</small><b>${p.dur}</b></div></div>
       <div class="info">${ic('route', 18)}<div><small>Getting there</small><b>${p.dist}</b></div></div>
-      <div class="info">${ic('users', 18)}<div><small>Saved by</small><b>${12 + p.name.length} students</b></div></div>
     </div>
-    <div class="note info mt-16">${ic('info', 16)}<span>Prices are approximate student prices for illustration. Check official sites before you go.</span></div>
+    <div class="note info mt-16">${ic('info', 16)}<span>${p.url ? `Price ${esc(p.note)}, checked in December 2026. <a href="${esc(p.url)}" target="_blank" rel="noopener">Official site</a>` : 'Costs and travel times without a source are our estimates.'}</span></div>
+    ${photoCredit(p.art) ? `<p class="small muted photo-credit mt-12">${photoCredit(p.art)}</p>` : ''}
   </div>
   <div class="modal-foot"><button class="btn btn-ghost" data-a="place-plan" data-id="${p.id}">${ic('users', 15)} Find people to go with</button><span class="grow"></span>
     <button class="btn ${saved ? 'on' : 'btn-primary'}" data-a="save-place" data-id="${p.id}">${ic(saved ? 'check' : 'bookmark', 15)} ${saved ? 'Saved to my places' : 'Save to my places'}</button></div>`;
@@ -93,7 +103,7 @@ export const ART_CHOICES = [
 ];
 
 export function createModal() {
-  return `${mHead('Create an activity', 'Share a plan — it appears instantly in the community feed and Discover.')}
+  return `${mHead('Create an activity', 'It will appear in the community feed and in Discover.')}
   <form data-form="create" novalidate><div class="modal-body"><div class="form-grid">
     <div class="field full"><label for="cName">Activity name *</label><input class="input" id="cName" name="title" maxlength="60" placeholder="e.g. Sunday volleyball by the river" autofocus></div>
     <div class="field full"><label for="cDesc">Description</label><textarea class="textarea" id="cDesc" name="desc" maxlength="300" placeholder="What's the plan? Who is it for?"></textarea></div>

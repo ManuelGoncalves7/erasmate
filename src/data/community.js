@@ -59,7 +59,7 @@ export const GROUPS = [
     c: 'green',
     members: 158,
     interests: ['nature', 'travel'],
-    desc: 'Lakes, peaks and caves — day hikes for every level.',
+    desc: 'Lakes, peaks and caves, day hikes for every level.',
   },
   {
     id: 'g7',
@@ -78,7 +78,7 @@ export const POSTS = [
     id: 'po1',
     by: 's1',
     title: 'Anyone up for padel this Saturday?',
-    text: 'Booked a court for 15:00 — we need one more player. Beginners totally fine, I can lend you a racket!',
+    text: 'Booked a court for 15:00, we need one more player. Beginners totally fine, I can lend you a racket!',
     meta: [
       ['pin', '@L:Ljubljana'],
       ['euro', '€5/person'],
@@ -105,7 +105,7 @@ export const POSTS = [
     action: 'group',
     label: 'Join group',
     dest: 'Vienna',
-    art: 'river',
+    art: 'city-vienna',
     ago: 130,
   },
   {
@@ -155,7 +155,7 @@ export const CONVOS = [
     id: 'c2',
     with: 's2',
     msgs: [
-      ['them', 'Vienna next weekend — still thinking about it?', -900],
+      ['them', 'Vienna next weekend, still thinking about it?', -900],
       ['me', "Probably! What's the budget looking like?", -880],
       ['them', 'Around €90 with train + hostel. Super doable.', -870],
     ],
@@ -175,7 +175,7 @@ export const CONVOS = [
     msgs: [
       [
         'them',
-        'Welcome to the city! Let me know if you need anything — SIM cards, bus card, anything.',
+        'Welcome to the city! Let me know if you need anything: SIM cards, bus card, anything.',
         -4000,
       ],
     ],
@@ -198,7 +198,7 @@ export const REPLIES = {
   s3: [
     "Lovely! Can't wait.",
     'That sounds delicious 😍',
-    'Perfect — see you Friday!',
+    'Perfect, see you Friday!',
     'Haha, no pressure, just come!',
   ],
   s4: [

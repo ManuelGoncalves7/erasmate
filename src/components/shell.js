@@ -12,14 +12,11 @@ export function unreadMsgs() {
 
 export function renderShell() {
   $('#app').innerHTML = `
+  <button class="skip-link" data-a="skip">Skip to content</button>
   <aside class="sidebar" aria-label="Main navigation">
-    <div class="brand"><div class="brand-mark">${logoMark()}</div><div class="brand-text"><div class="brand-name">ERASMATE</div><div class="brand-tag">Your Erasmus. Your People.</div></div></div>
+    <div class="brand"><div class="brand-mark">${logoMark()}</div><div class="brand-text"><div class="brand-name">ERASMATE</div><div class="brand-tag">For Erasmus students</div></div></div>
     <nav class="nav" id="nav"></nav>
-    <div class="side-card">
-      <h4>Tune your recommendations</h4>
-      <p>Update interests, budget or destination — everything adapts instantly.</p>
-      <button class="btn btn-ghost btn-sm btn-block" data-a="onboard">${ic('sliders', 15)} Edit preferences</button>
-    </div>
+    <button class="btn btn-ghost side-prefs" data-a="onboard">${ic('sliders', 15)} <span class="nav-label">Edit preferences</span></button>
   </aside>
   <div class="main">
     <header class="topbar" id="topbar"></header>

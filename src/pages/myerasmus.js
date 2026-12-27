@@ -3,6 +3,7 @@ import { cover, art } from '../components/art.js';
 import { evChip, listRow, emptyState, joinBtn } from '../components/cards.js';
 import { ic } from '../components/icons.js';
 import { weekItems } from '../services/calendar.js';
+import { tripTitle } from '../services/travel.js';
 import { placesFor, city } from '../services/city.js';
 import { item, isPast, whenStr, allItems, isJoined } from '../services/items.js';
 import { upcoming } from '../services/recommendations.js';
@@ -92,7 +93,7 @@ export function myerasmusPage() {
       ? S.trips
           .map(
             t =>
-              `<div class="list-item">${cover(t.art)}<div class="grow"><b>${esc(t.dest)} · ${t.durLabel}</b><div class="xs subtle">${fmtDate(t.date, true)} · €${t.costs.total} · ${t.styleLabel}${t.group ? ' · ' + esc(t.group) : ''}</div></div><button class="btn btn-sm btn-ghost" data-a="trip" data-id="${t.id}">View</button><button class="btn btn-sm btn-text btn-icon" data-a="del-trip" data-id="${t.id}" title="Remove">${ic('trash', 15)}</button></div>`,
+              `<div class="list-item">${cover(t.art)}<div class="grow"><b>${esc(tripTitle(t))}</b><div class="xs subtle">${fmtDate(t.date, true)} · €${t.costs.total} · ${t.styleLabel}${t.group ? ' · ' + esc(t.group) : ''}</div></div><button class="btn btn-sm btn-ghost" data-a="trip" data-id="${t.id}">View</button><button class="btn btn-sm btn-text btn-icon" data-a="del-trip" data-id="${t.id}" title="Remove">${ic('trash', 15)}</button></div>`,
           )
           .join('')
       : emptyState(
@@ -121,7 +122,7 @@ export function myerasmusPage() {
       : emptyState('check', 'Nothing completed yet', 'Your memories will collect here.');
   const gDone = S.goals.filter(g => g.done).length;
   return `
-  <div class="page-head"><div><div class="eyebrow">${ic('calendar', 14)} My Erasmus</div><h1>Your Erasmus, all in one place.</h1><p>Joined activities, saved plans, trips and goals — organised by day.</p></div>
+  <div class="page-head"><div><h1>My Erasmus</h1><p>Your activities, trips and personal plans.</p></div>
     <div class="row-wrap"><div class="seg">${[
       ['week', 'Week', 'grid'],
       ['list', 'List', 'list'],
@@ -162,7 +163,7 @@ export function myerasmusPage() {
       .join('')}</div>
     ${tabBody}
   </div><aside>
-    <div class="card pad"><div class="card-head"><h3>${ic('target', 16)} Well-being goals</h3><div class="ring" style="--p:${S.goals.length ? Math.round((gDone / S.goals.length) * 100) : 0};width:48px;height:48px" data-label="${gDone}/${S.goals.length}"></div></div>
+    <div class="card pad"><div class="card-head"><h2>${ic('target', 16)} Well-being goals</h2><div class="ring" style="--p:${S.goals.length ? Math.round((gDone / S.goals.length) * 100) : 0};width:48px;height:48px" data-label="${gDone}/${S.goals.length}"></div></div>
       ${S.goals
         .slice(0, 5)
         .map(
@@ -171,7 +172,7 @@ export function myerasmusPage() {
         )
         .join('')}
       <button class="link-btn mt-8" data-a="nav" data-to="wellbeing">Open well-being ${ic('chevR', 13)}</button></div>
-    <div class="card pad"><div class="card-head"><h3>${ic('ticket', 16)} Upcoming events</h3></div>
+    <div class="card pad"><div class="card-head"><h2>${ic('ticket', 16)} Upcoming events</h2></div>
       ${upcoming(allItems().filter(i => i.kind === 'event'))
         .sort((a, b) => a.date.localeCompare(b.date))
         .slice(0, 4)

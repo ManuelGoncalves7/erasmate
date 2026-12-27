@@ -18,10 +18,10 @@ export function wellbeingPage() {
   const summary = !logged.length
     ? 'No check-ins yet this week.'
     : avg >= 4
-      ? 'Mostly positive this week — lovely to see.'
+      ? 'Mostly positive this week, lovely to see.'
       : avg >= 3
         ? 'A mixed week, which is completely normal abroad.'
-        : "It's been a tougher week. Be kind to yourself — small steps count.";
+        : "It's been a tougher week. Be kind to yourself. Small steps count.";
   const gDone = S.goals.filter(g => g.done).length;
   const lowIds = ['a16', 'a11', 'a15', 'a10'];
   const insights = [
@@ -62,15 +62,14 @@ export function wellbeingPage() {
   <section class="wb-hero">
     <span class="blob" style="width:220px;height:220px;right:-40px;top:-60px;background:radial-gradient(circle,rgba(141,123,228,.35),transparent 70%)"></span>
     <span class="blob" style="width:180px;height:180px;right:160px;bottom:-90px;background:radial-gradient(circle,rgba(75,191,138,.3),transparent 70%)"></span>
-    <div class="eyebrow" style="color:var(--lav-ink)">${ic('heart', 14)} Well-being</div>
-    <h1>Your well-being matters.</h1>
+    <h1>Well-being</h1>
     <p>Erasmus is an adventure, but it's okay to have difficult days too. Everything on this page is private to you.</p>
     <div class="row-wrap mt-16"><span class="tag tag-lav">${ic('lock', 12)} Private by default</span><span class="tag">${ic('shield', 12)} Never shared with other students</span></div>
   </section>
 
   <div class="grid g2">
     ${moodCard(true)}
-    <div class="card pad"><div class="card-head"><h3>${ic('trend', 17)} Your last 7 days</h3><span class="xs subtle">${logged.length}/7 check-ins</span></div>
+    <div class="card pad"><div class="card-head"><h2>${ic('trend', 17)} Your last 7 days</h2><span class="xs subtle">${logged.length}/7 check-ins</span></div>
       <div class="chart" role="img" aria-label="Mood over the last seven days">${days
         .map(d => {
           const m = S.moods[d],
@@ -87,12 +86,12 @@ export function wellbeingPage() {
   <div class="grid g4">${insights.map(([t, d, icn, c, cta, to]) => `<div class="insight"><span class="oi tag-${c}">${ic(icn, 20)}</span><h3>${t}</h3><p>${d}</p><button class="link-btn" style="margin-top:auto" data-a="wb-go" data-v="${to.join(':')}">${cta} ${ic('chevR', 13)}</button></div>`).join('')}</div>
 
   <div class="grid g2 mt-24">
-    <div class="card pad" id="goals"><div class="card-head"><div><h3>${ic('target', 17)} Weekly well-being goals</h3><p class="xs subtle mt-4">Small, kind goals. Tick them off as you go.</p></div><div class="ring" style="--p:${S.goals.length ? Math.round((gDone / S.goals.length) * 100) : 0}" data-label="${gDone}/${S.goals.length}"></div></div>
+    <div class="card pad" id="goals"><div class="card-head"><div><h2>${ic('target', 17)} Weekly well-being goals</h2><p class="xs subtle mt-4">Small, kind goals. Tick them off as you go.</p></div><div class="ring" style="--p:${S.goals.length ? Math.round((gDone / S.goals.length) * 100) : 0}" data-label="${gDone}/${S.goals.length}"></div></div>
       ${S.goals.map(g => `<div class="goal ${g.done ? 'done' : ''}"><button class="check" data-a="goal" data-id="${g.id}" aria-label="Toggle goal" aria-pressed="${g.done}">${ic('check', 14, '', 3)}</button><span class="subtle">${ic(g.icon || 'target', 16)}</span><span class="gt grow">${esc(g.text)}</span><button class="btn btn-sm btn-text btn-icon del" data-a="del-goal" data-id="${g.id}" aria-label="Remove goal">${ic('x', 14)}</button></div>`).join('')}
       <form class="row mt-12" data-form="goal"><input class="input" name="g" placeholder="Add your own goal…" maxlength="70" style="height:38px"><button class="btn btn-ghost" type="submit">${ic('plus', 15)} Add</button></form>
-      ${gDone === S.goals.length && S.goals.length ? `<div class="note ok mt-12">${ic('sparkles', 16)}<span>All goals done this week. That's genuinely great.</span></div>` : ''}
+      ${gDone === S.goals.length && S.goals.length ? `<div class="note ok mt-12">${ic('check', 16)}<span>All goals done this week. That's genuinely great.</span></div>` : ''}
     </div>
-    <div class="card pad"><div class="card-head"><div><h3>${ic('users', 17)} Would you like to meet new people this week?</h3><p class="xs subtle mt-4">Low-pressure plans — go if you feel like it, skip if you don't.</p></div></div>
+    <div class="card pad"><div class="card-head"><div><h2>${ic('users', 17)} Would you like to meet new people this week?</h2><p class="xs subtle mt-4">Low-pressure plans. Go if you feel like it, skip if you don't.</p></div></div>
       <div class="stack-sm">${lowIds
         .map(item)
         .filter(Boolean)
@@ -126,7 +125,7 @@ export function wellbeingPage() {
         'green',
       ],
       [
-        'Emergency services — 112',
+        'Emergency services: 112',
         'If you or someone else is in immediate danger, call <b>112</b>, the free emergency number that works across the EU.',
         'phone',
         'rose',
@@ -138,5 +137,5 @@ export function wellbeingPage() {
       )
       .join('')}
   </div>
-  <div class="disclaimer mt-16">${ic('info', 20, 'subtle')}<div><b>ERASMATE is not a substitute for professional mental health support.</b><p class="small muted mt-4">We don't diagnose or give medical advice. Your mood check-ins are stored only on this device and are never shared with other students. If things feel heavy for more than a couple of weeks, please reach out to a professional — asking for help is a strong thing to do.</p></div></div>`;
+  <div class="disclaimer mt-16">${ic('info', 20, 'subtle')}<div><b>ERASMATE is not a substitute for professional mental health support.</b><p class="small muted mt-4">We don't diagnose or give medical advice. Your mood check-ins are stored only on this device and are never shared with other students. If things feel heavy for more than a couple of weeks, please reach out to a professional. Asking for help is a strong thing to do.</p></div></div>`;
 }

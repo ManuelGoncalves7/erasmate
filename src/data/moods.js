@@ -13,7 +13,7 @@ export const MOOD = Object.fromEntries(MOODS.map(m => [m.k, m]));
 export const MOOD_MSG = {
   great: [
     'Love that energy!',
-    'Enjoy it — and if you feel like sharing it, there are a few social plans coming up this week.',
+    'Enjoy it. If you feel like sharing it, there are a few social plans coming up this week.',
   ],
   good: [
     'Glad to hear it.',
@@ -21,11 +21,11 @@ export const MOOD_MSG = {
   ],
   okay: [
     'Okay days are completely normal.',
-    'A short walk, some daylight or a coffee with someone might lift things a little — no pressure.',
+    'A short walk, some daylight or a coffee with someone might lift things a little, no pressure.',
   ],
   low: [
     'Thanks for checking in honestly.',
-    'Low days happen to almost everyone abroad. Be gentle with yourself today. A low-pressure group walk or a call home can help — and if it lasts, talking to someone really helps.',
+    'Low days happen to almost everyone abroad. Be gentle with yourself today. A low-pressure group walk or a call home can help. If it lasts, talking to someone really helps.',
   ],
   stressed: [
     'That sounds like a lot right now.',

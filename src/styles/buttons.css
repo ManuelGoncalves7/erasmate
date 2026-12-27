@@ -30,15 +30,15 @@
   background: var(--navy-2);
 }
 .btn-blue {
-  background: var(--blue);
+  background: var(--blue-600);
   color: #fff;
   box-shadow: 0 4px 14px rgba(73, 123, 250, 0.28);
 }
 .btn-blue:hover {
-  background: var(--blue-600);
+  background: #2857cc;
 }
 .btn-green {
-  background: var(--green);
+  background: #1a7048;
   color: #fff;
 }
 .btn-green:hover {

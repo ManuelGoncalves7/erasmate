@@ -12,7 +12,6 @@ export function openSharedTrip() {
   history.replaceState(null, '', '#/planner');
   ui.plan = plan;
   ui.trip = null;
-  ui.planState = 'empty';
   render();
   runGenerate(true);
   return true;

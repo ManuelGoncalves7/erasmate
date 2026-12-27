@@ -15,7 +15,7 @@ import { esc } from '../utils/dom.js';
 export function travelGroupModal() {
   const t = ui.trip;
   const cands = t.wanting.map(id => STU[id]).concat(STUDENTS.filter(s => !t.wanting.includes(s.id)));
-  return `${mHead('Create a travel group', `Plan ${esc(t.dest)} together — we'll set up a group chat and add it to your planner.`)}
+  return `${mHead('Create a travel group', `Plan ${esc(t.dest)} together. We'll set up a group chat and add it to your planner.`)}
   <form data-form="tgroup" novalidate><div class="modal-body"><div class="form-grid">
     <div class="field full"><label for="tgName">Group name *</label><input class="input" id="tgName" name="name" value="${esc(t.dest)} ${t.days > 1 ? 'weekend' : 'day'} crew" maxlength="50" autofocus></div>
     <div class="field"><label for="tgDate">Date *</label><input class="input" type="date" id="tgDate" name="date" value="${t.date}" min="${iso(TODAY)}"></div>
@@ -25,7 +25,7 @@ export function travelGroupModal() {
     )
       .map(g => `<option ${S.profile.group === g[0] ? 'selected' : ''}>${g[1]} (${g[2]})</option>`)
       .join('')}</select></div>
-    <div class="field full"><span class="label">Invite students</span><div class="stack-sm" style="gap:6px;max-height:220px;overflow:auto">${cands.map((s, i) => `<label class="row" style="padding:8px 10px;border:1px solid var(--border);border-radius:12px;cursor:pointer"><input type="checkbox" name="inv" value="${s.id}" ${i < 2 ? 'checked' : ''} style="width:18px;height:18px;accent-color:var(--blue)">${avatar(s, 'av-sm')}<span class="grow"><b class="small">${s.name}</b> <span class="xs subtle">${s.country}</span>${t.wanting.includes(s.id) ? ` <span class="tag tag-teal" style="height:20px;font-size:10.5px">wants to go</span>` : ''}</span></label>`).join('')}</div></div>
+    <div class="field full"><span class="label">Invite students</span><div class="stack-sm" style="gap:6px;max-height:220px;overflow:auto">${cands.map((s, i) => `<label class="row" style="padding:8px 10px;border:1px solid var(--border);border-radius:12px;cursor:pointer"><input type="checkbox" name="inv" value="${s.id}" ${i < 2 ? 'checked' : ''} style="width:18px;height:18px;accent-color:var(--blue)">${avatar(s, 'av-sm')}<span class="grow"><b class="small">${s.name}</b> <span class="xs subtle">${s.country}</span>${t.wanting.includes(s.id) ? ` <span class="tag tag-teal" style="height:20px;font-size:12px">wants to go</span>` : ''}</span></label>`).join('')}</div></div>
     <div class="field full"><label for="tgMsg">Message (optional)</label><input class="input" id="tgMsg" name="msg" placeholder="Hey! Want to join me in ${esc(t.dest)}?"></div>
   </div></div>
   <div class="modal-foot"><button type="button" class="btn btn-ghost" data-a="close">Cancel</button><button type="submit" class="btn btn-blue">${ic('users', 15)} Create group</button></div></form>`;

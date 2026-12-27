@@ -316,14 +316,15 @@ function drawing(kind) {
 }
 
 /* Address of a photo in public/images. */
-export const photoUrl = name => `${import.meta.env.BASE_URL}images/${name}.jpg`;
+export const photoUrl = (name, small) =>
+  `${import.meta.env.BASE_URL}images/${name}${small ? '-480' : ''}.webp`;
 
 export function art(kind) {
   const name = PHOTO_ALIAS[kind] || kind;
   if (!PHOTOS.has(name)) return drawing(kind);
   return (
     drawing(kind) +
-    `<img class="photo" src="${photoUrl(name)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`
+    `<img class="photo" src="${photoUrl(name)}" srcset="${photoUrl(name, true)} 480w, ${photoUrl(name)} ${name.startsWith('place-') ? 880 : 1280}w" sizes="auto, (max-width: 760px) 100vw, 640px" alt="" loading="lazy" decoding="async" onerror="this.remove()">`
   );
 }
 

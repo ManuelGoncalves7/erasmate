@@ -1,10 +1,10 @@
 /* Travel engine: builds itineraries and cost estimates with local rules (no external AI). */
 import { DESTS } from '../data/destinations.js';
-import { DURATIONS, TRIP_BUDGETS, PLAN_INTERESTS, STYLES } from '../data/options.js';
+import { DURATIONS, TRIP_BUDGETS, STYLES } from '../data/options.js';
 import { STUDENTS } from '../data/students.js';
 import { monthlyBudget } from './budget.js';
 import { city } from './city.js';
-import { closerDestinations, distanceKm, transportBetween } from './transport.js';
+import { closerDestinations, destinationsFrom, distanceKm, transportBetween } from './transport.js';
 import { S } from '../state/store.js';
 import { addDays, TODAY, dowIdx, iso, parseISO, DOW_LONG } from '../utils/dates.js';
 import { clamp, uid } from '../utils/helpers.js';
@@ -30,7 +30,7 @@ export function profileToPlanInterests(p = S.profile) {
 export function defaultPlan() {
   const mb = monthlyBudget();
   return {
-    dest: Object.keys(DESTS).find(d => d !== S.profile.city),
+    dest: destinationsFrom(S.profile.city)[0],
     other: '',
     dur: 'weekend',
     budget: mb <= 100 ? 'u50' : mb <= 350 ? '50-100' : '100-200',
@@ -61,7 +61,7 @@ export function genericDest() {
 }
 
 /* Day trips are suggested up to this distance, and a longer journey than this gets a warning. */
-const DAY_TRIP_KM = 100;
+const DAY_TRIP_KM = 80;
 const MAX_DAY_TRIP_HOURS = 3;
 
 export const RATES = {
@@ -75,7 +75,9 @@ function resolveDest(p) {
   if (p.dest !== 'Other') return { key: p.dest, name: p.dest };
   const typed = p.other.trim();
   const known = Object.keys(DESTS).find(d => d.toLowerCase() === typed.toLowerCase());
-  return known ? { key: known, name: known } : { key: 'Other', name: typed || 'Your destination' };
+  return known
+    ? { key: known, name: known }
+    : { key: 'Other', name: typed.replace(/^./, c => c.toUpperCase()) || 'Your destination' };
 }
 
 /* Departure time that reaches the destination by midday, but never before 06:00. */
@@ -106,17 +108,17 @@ export function buildTrip(p) {
     return c;
   };
   const fillers = [
-    'Free time to wander a new neighbourhood',
-    'Slow morning & local bakery',
-    'Viewpoint & photo walk',
-    'Day trip to a nearby town',
-    'Rest & recharge time',
+    'Free time to explore',
+    'Walk around a new neighbourhood',
+    'Coffee and people watching',
+    'Look for a viewpoint',
+    'Buy something to take home',
   ];
   let fi = 0;
   const dayItem = () => {
     const c = take('day', x => x.sc > 0) || take('day');
     return c
-      ? { t: c.t, c: c.c, alt: c.alt, tags: c.tags }
+      ? { t: c.t, c: c.c, alt: c.alt, tags: c.tags, url: c.url, note: c.note }
       : { t: fillers[fi++ % fillers.length], c: 0, tags: ['nature'] };
   };
   const start = parseISO(p.date || nextSaturday());
@@ -143,7 +145,12 @@ export function buildTrip(p) {
       if (arrival <= 12) push('12:00', dayItem());
       if (arrival <= 14) push('14:00', dayItem());
       const cafe = take('day', x => x.tags.includes('food'));
-      push('17:00', cafe ? { t: cafe.t, c: cafe.c, alt: cafe.alt, tags: cafe.tags } : dayItem());
+      push(
+        '17:00',
+        cafe
+          ? { t: cafe.t, c: cafe.c, alt: cafe.alt, tags: cafe.tags, url: cafe.url, note: cafe.note }
+          : dayItem(),
+      );
       push('20:00', dinnerItem());
       nightSlot('22:00', push);
     } else if (last) {
@@ -162,11 +169,11 @@ export function buildTrip(p) {
     }
     it.push({ label: DOW_LONG[dowIdx(date)], date: iso(date), items });
   }
-  function foodItem() {
+  function foodItem(meal = 'Lunch') {
     const c = take('food', x => x.t.indexOf('Erasmus') < 0);
     return c
       ? { t: c.t, c: 0, tags: c.tags, kind: 'food' }
-      : { t: 'Lunch at a local spot', c: 0, tags: ['food'], kind: 'food' };
+      : { t: `${meal} at a local place`, c: 0, tags: ['food'], kind: 'food' };
   }
   function dinnerItem() {
     if (ints.includes('social') && !dinnerSocial) {
@@ -174,13 +181,13 @@ export function buildTrip(p) {
       used.add('Dinner with other Erasmus students');
       return { t: 'Dinner with other Erasmus students', c: 0, tags: ['social', 'food'], kind: 'social' };
     }
-    return foodItem();
+    return foodItem('Dinner');
   }
   function nightSlot(time, push) {
     if (ints.includes('nightlife')) {
       const n = take('night');
       if (n) {
-        push(time, { t: n.t + ' — nightlife pick', c: n.c, tags: n.tags });
+        push(time, { t: n.t, c: n.c, tags: n.tags });
         return;
       }
     }
@@ -198,7 +205,7 @@ export function buildTrip(p) {
       transport: Math.round(travel.price * r.tr),
       stay: Math.round(nights * r.bed * D.ci),
       food: Math.round(days * r.food * D.ci),
-      activities: acts,
+      activities: Math.round(acts),
     };
   };
   let style = p.style,
@@ -207,10 +214,7 @@ export function buildTrip(p) {
   if (tot(costs) > bMax && style !== 'budget') {
     style = 'budget';
     costs = calc(style);
-    notes.push([
-      'info',
-      `Switched to budget-friendly stays and transport to fit your ${TRIP_BUDGETS.find(b => b[0] === p.budget)[1]} budget.`,
-    ]);
+    notes.push('We chose the budget option for beds, transport and food, to stay near your limit.');
   }
   if (tot(costs) > bMax) {
     let swaps = 0;
@@ -219,6 +223,8 @@ export function buildTrip(p) {
         if (x.kind === 'act' && x.c > 0 && x.alt && tot(costs) > bMax) {
           x.t = x.alt;
           x.c = 0;
+          delete x.url;
+          delete x.note;
           x.swapped = true;
           swaps++;
           costs = calc(style);
@@ -226,37 +232,21 @@ export function buildTrip(p) {
       }),
     );
     if (swaps)
-      notes.push([
-        'info',
-        `Swapped ${swaps} paid ${swaps === 1 ? 'activity' : 'activities'} for free alternatives to optimise your budget.`,
-      ]);
+      notes.push(`We changed ${swaps} paid ${swaps === 1 ? 'activity' : 'activities'} for free ones.`);
   }
   costs.total = tot(costs);
   if (costs.total > bMax) {
     const closer = closerDestinations(city(), destName).slice(0, 2);
-    notes.push([
-      'warn',
-      `Even optimised, this trip is about €${costs.total}. Consider a shorter trip or ${closer.length ? 'a closer destination like ' + closer.join(' or ') : 'a higher budget'}.`,
-    ]);
-  } else if (bMax !== Infinity)
-    notes.push(['ok', `€${bMax - costs.total} under your budget — room for a souvenir or an extra coffee.`]);
+    notes.push(
+      `To spend less, try a shorter trip${closer.length ? ` or somewhere closer, like ${closer.join(' or ')}` : ''}.`,
+    );
+  }
   if (days === 1 && travel.hours > MAX_DAY_TRIP_HOURS)
-    notes.push([
-      'warn',
+    notes.push(
       `${destName} is ${travel.time} each way, which is a lot for one day. A weekend would work better.`,
-    ]);
+    );
   const matched = ints.filter(t => D.items.some(x => x.tags.includes(t)));
   const wanting = STUDENTS.filter(s => s.wants.includes(key));
-  const reasons = [
-    `Matches your interests: ${matched.map(t => PLAN_INTERESTS.find(x => x[0] === t)[1]).join(', ') || 'a bit of everything'}`,
-    costs.total <= bMax
-      ? `Fits your budget: €${costs.total}${bMax !== Infinity ? ' of €' + bMax : ''}`
-      : `Optimised for your budget where possible`,
-    wanting.length
-      ? `${wanting.length} Erasmus students in ${city()} want to go too`
-      : `Great for meeting other travellers`,
-    travel.hours === null ? `Check travel times from ${city()}` : `${travel.time} from ${city()}`,
-  ];
   const match = clamp(
     Math.round(58 + (matched.length / Math.max(1, ints.length)) * 30 + (costs.total <= bMax ? 8 : -6)),
     55,
@@ -277,7 +267,6 @@ export function buildTrip(p) {
     itinerary: it,
     costs,
     notes,
-    reasons,
     match,
     time: travel.time,
     date: p.date || nextSaturday(),
@@ -311,6 +300,9 @@ export function bestTrips() {
     })
     .sort((a, b) => b.rank - a.rank);
 }
+
+/* "Weekend in Rome", "Day trip to Lake Bled" */
+export const tripTitle = t => `${t.durLabel} ${t.days === 1 ? 'to' : 'in'} ${t.dest}`;
 
 /* The same trip on another date: itinerary days move with it. */
 export function moveTrip(trip, date) {

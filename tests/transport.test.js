@@ -2,7 +2,13 @@ import { describe, expect, it } from 'vitest';
 import { COORDS } from '../src/data/coordinates.js';
 import { CITIES } from '../src/data/cities.js';
 import { DESTS } from '../src/data/destinations.js';
-import { closerDestinations, distanceKm, transportBetween } from '../src/services/transport.js';
+import { ROADS } from '../src/data/roads.js';
+import {
+  closerDestinations,
+  destinationsFrom,
+  distanceKm,
+  transportBetween,
+} from '../src/services/transport.js';
 
 describe('transport', () => {
   it('has coordinates for every host city and destination', () => {
@@ -16,12 +22,14 @@ describe('transport', () => {
     expect(distanceKm('Vienna', 'Atlantis')).toBeNull();
   });
 
-  it('uses the researched values from Ljubljana', () => {
-    expect(transportBetween('Ljubljana', 'Vienna')).toMatchObject({
-      price: 38,
-      hours: 4,
-      time: '4 h by train',
-    });
+  it('has real road data from every host city to every destination', () => {
+    for (const city of Object.keys(CITIES))
+      for (const dest of Object.keys(DESTS).filter(d => d !== city))
+        expect(ROADS[city]?.[dest], `${city} to ${dest}`).toHaveLength(2);
+  });
+
+  it('goes by road when the distance allows it', () => {
+    expect(transportBetween('Ljubljana', 'Vienna')).toMatchObject({ hours: 5, price: 38 });
   });
 
   it('depends on the host city', () => {
@@ -32,19 +40,18 @@ describe('transport', () => {
     expect(fromLisbon.price).toBeGreaterThan(fromPrague.price);
   });
 
-  it('estimates values close to the researched ones', () => {
-    for (const [name, dest] of Object.entries(DESTS)) {
-      const estimated = 10 + distanceKm('Ljubljana', name) * 0.07;
-      expect(Math.abs(estimated - dest.transport)).toBeLessThanOrEqual(12);
-    }
-  });
-
   it('does not invent a time for unknown places', () => {
-    expect(transportBetween('Porto', 'Vienna')).toMatchObject({ hours: null, time: 'Travel time varies' });
+    expect(transportBetween('Braga', 'Vienna')).toMatchObject({ hours: null, time: 'Travel time varies' });
   });
 
   it('suggests only closer destinations, nearest first', () => {
     expect(closerDestinations('Ljubljana', 'Vienna').slice(0, 2)).toEqual(['Lake Bled', 'Trieste']);
     expect(closerDestinations('Ljubljana', 'Lake Bled')).toEqual([]);
+  });
+
+  it('lists every destination except the host city, nearest first', () => {
+    const list = destinationsFrom('Vienna');
+    expect(list).toHaveLength(Object.keys(DESTS).length - 1);
+    expect(list[0]).toBe('Bratislava');
   });
 });

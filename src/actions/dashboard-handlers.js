@@ -33,15 +33,16 @@ export const dashboardActions = {
       dur: best ? (best.days === 1 ? 'day' : 'weekend') : 'weekend',
       budget: mb <= 100 ? 'u50' : mb <= 350 ? '50-100' : '100-200',
     };
+    ui.trip = null;
     go('planner');
-    setTimeout(() => runGenerate(true), 150);
+    setTimeout(() => runGenerate(), 150);
   },
   'plan-dest': el => {
     closeModal();
     $('#searchResults')?.classList.remove('open');
     ui.plan = { ...(ui.plan || defaultPlan()), dest: el.dataset.id };
-    ui.planState = 'empty';
+    ui.trip = null;
     go('planner');
-    setTimeout(() => runGenerate(true), 60);
+    setTimeout(() => runGenerate(), 60);
   },
 };

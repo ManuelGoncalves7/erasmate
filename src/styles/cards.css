@@ -18,7 +18,12 @@
   gap: 12px;
   margin-bottom: 14px;
 }
+.card-head h2,
 .card-head h3 {
+  font-size: 15px;
+  line-height: 1.35;
+  font-weight: 650;
+
   display: flex;
   align-items: center;
   gap: 8px;

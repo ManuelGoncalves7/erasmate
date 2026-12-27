@@ -1,5 +1,5 @@
 /* Onboarding questionnaire. */
-import { cover } from '../components/art.js';
+import { cityPicker } from '../components/city-picker.js';
 import { optCard } from '../components/cards.js';
 import { ic, logoMark } from '../components/icons.js';
 import { CITIES } from '../data/cities.js';
@@ -13,6 +13,7 @@ import { S } from '../state/store.js';
 import { welcomeHtml } from './welcome.js';
 import { relDay } from '../utils/dates.js';
 import { $, esc } from '../utils/dom.js';
+import { updateLayers } from '../utils/focus.js';
 import { clone } from '../utils/helpers.js';
 
 export let ob = null;
@@ -26,9 +27,12 @@ export function openOnboarding(step = 0) {
     el = document.createElement('div');
     el.id = 'onb';
     el.className = 'onb';
+    el.setAttribute('role', 'dialog');
+    el.setAttribute('aria-label', 'Set up your profile');
     document.body.appendChild(el);
   }
   document.body.style.overflow = 'hidden';
+  updateLayers();
   renderOnb();
 }
 
@@ -36,6 +40,7 @@ export function closeOnboarding() {
   $('#onb')?.remove();
   ob = null;
   document.body.style.overflow = '';
+  updateLayers();
 }
 
 export function obValid() {
@@ -48,38 +53,44 @@ export function obValid() {
   return true;
 }
 
+/* The welcome screen has its own button next to the field, so it has no footer. */
+function footer(s, done) {
+  return `<div class="onb-foot"><div class="onb-foot-inner">
+      <button class="btn btn-ghost" data-a="ob-back">${ic('chevL', 16)} Back</button>
+      <span class="small subtle" id="obHint" style="flex:1;text-align:center"></span>
+      ${
+        done
+          ? `<button class="btn btn-blue btn-lg" data-a="ob-finish">Explore My Erasmus ${ic('arrowR', 17)}</button>`
+          : `<button class="btn btn-primary btn-lg" data-a="ob-next" ${obValid() ? '' : 'aria-disabled="true" style="opacity:.5"'}>${s === 5 ? 'See my profile' : 'Continue'} ${ic('arrowR', 17)}</button>`
+      }
+    </div></div>`;
+}
+
 export function renderOnb() {
   const d = ob.d,
     s = ob.step,
     el = $('#onb');
-  const lbl = (arr, k) => (arr.find(x => x[0] === k) || [])[1] || '—';
+  const lbl = (arr, k) => (arr.find(x => x[0] === k) || [])[1] || 'None';
   let body;
   if (s === 0) {
     body = welcomeHtml(d);
   } else if (s === 1) {
-    body = `<div class="eyebrow">${ic('pin', 14)} Destination</div><h1>Where are you going for your Erasmus?</h1><p class="lead">We'll tailor places, events and trip ideas to your host city. You can change this any time.</p>
-      <div class="opt-grid">${Object.entries(CITIES)
-        .map(
-          ([n, c]) =>
-            `<button class="opt city ${d.city === n ? 'active' : ''}" data-a="ob-city" data-v="${n}" aria-pressed="${d.city === n}">${cover(c.art)}<span class="tick">${ic('check', 13, '', 3)}</span><span class="ob"><b>${n}</b><small>${c.country} · ${c.tagline}</small></span></button>`,
-        )
-        .join('')}
-        <button class="opt ${!CITIES[d.city] ? 'active' : ''}" data-a="ob-city" data-v="__other"><span class="tick">${ic('check', 13, '', 3)}</span><span class="oi tag-lav">${ic('globe', 20)}</span><span><b>Other destination</b><br><small>Anywhere else in Europe</small></span></button>
-      </div>
-      ${!CITIES[d.city] ? `<div class="form-grid mt-16" style="max-width:520px"><div class="field"><label>City</label><input class="input" data-ob="city" value="${esc(d.city)}" placeholder="e.g. Vienna"></div><div class="field"><label>Country</label><input class="input" data-ob="country" value="${esc(d.country)}" placeholder="e.g. Austria"></div></div>` : ''}`;
+    body = `<h1>Where are you going for your Erasmus?</h1><p class="lead">Places, events and trip ideas depend on your city. You can change it later.</p>
+      ${cityPicker(d.city, 'ob-city', `<button class="opt ${!CITIES[d.city] ? 'active' : ''}" data-a="ob-city" data-v="__other"><span class="tick">${ic('check', 13, '', 3)}</span><span class="oi tag-lav">${ic('globe', 20)}</span><span><b>Other destination</b><br><small>Anywhere else in Europe</small></span></button>`)}
+      ${!CITIES[d.city] ? `<div class="form-grid mt-16" style="max-width:520px"><div class="field"><label>City</label><input class="input" data-ob="city" value="${esc(d.city)}" placeholder="e.g. Lyon"></div><div class="field"><label>Country</label><input class="input" data-ob="country" value="${esc(d.country)}" placeholder="e.g. France"></div></div>` : ''}`;
   } else if (s === 2) {
-    body = `<div class="eyebrow">${ic('sparkles', 14)} Interests</div><h1>What does your ideal Erasmus experience look like?</h1><p class="lead">Pick as many as you like. These drive your activity, people and trip recommendations. <b class="nowrap">${d.interests.length} selected</b></p>
+    body = `<h1>What do you like?</h1><p class="lead">Pick as many as you want. We use them to recommend activities, people and trips. <b class="nowrap">${d.interests.length} selected</b></p>
       <div class="opt-grid">${INTERESTS.map(i => optCard(d.interests.includes(i.k), `data-a="ob-toggle" data-f="interests" data-v="${i.k}"`, i.icon, i.c, i.label, i.d)).join('')}</div>`;
   } else if (s === 3) {
-    body = `<div class="eyebrow">${ic('wallet', 14)} Budget & travel</div><h1>How much would you like to spend on travelling and activities?</h1><p class="lead">We'll keep recommendations within your range. Figures are only used on your device.</p>
+    body = `<h1>How much do you want to spend?</h1><p class="lead">For trips and activities, each month.</p>
       <div class="opt-grid" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">${BUDGETS.map(b => optCard(d.budget === b[0], `data-a="ob-set" data-f="budget" data-v="${b[0]}"`, null, '', b[1], b[0] === 'flex' ? 'Show me everything' : 'Monthly')).join('')}</div>
       <div class="q-block"><h3>How often would you like to travel?</h3><div class="opt-pills">${FREQS.map(f => `<button class="pill ${d.freq === f[0] ? 'active' : ''}" data-a="ob-set" data-f="freq" data-v="${f[0]}">${f[1]}</button>`).join('')}</div></div>
       <div class="q-block"><h3>Preferred group size</h3><div class="opt-grid" style="grid-template-columns:repeat(auto-fill,minmax(170px,1fr));margin-top:0">${GROUP_SIZES.map(g => optCard(d.group === g[0], `data-a="ob-set" data-f="group" data-v="${g[0]}"`, null, '', g[1], g[2])).join('')}</div></div>`;
   } else if (s === 4) {
-    body = `<div class="eyebrow">${ic('users', 14)} Social</div><h1>How would you like to meet people?</h1><p class="lead">Choose all that feel right — we'll suggest people and groups that fit.</p>
+    body = `<h1>How would you like to meet people?</h1><p class="lead">Choose all that feel right and we'll suggest people and groups that fit.</p>
       <div class="opt-grid">${SOCIALS.map(o => optCard(d.social.includes(o[0]), `data-a="ob-toggle" data-f="social" data-v="${o[0]}"`, o[2], 'green', o[1], '')).join('')}</div>`;
   } else if (s === 5) {
-    body = `<div class="eyebrow">${ic('heart', 14)} Well-being</div><h1>What matters most to you during your Erasmus?</h1><p class="lead">Optional. This helps us suggest balanced plans and gentle reminders.</p>
+    body = `<h1>What matters most to you?</h1><p class="lead">Optional. This helps us suggest balanced plans and gentle reminders.</p>
       <div class="opt-grid">${WELL.map(o => optCard(d.wellbeing.includes(o[0]), `data-a="ob-toggle" data-f="wellbeing" data-v="${o[0]}"`, o[2], 'lav', o[1], '')).join('')}</div>
       <div class="privacy-note">${ic('lock', 18)}<div><b>Check-ins are optional and private by default.</b><br><span class="muted">Your mood data stays on this device and is never shared with other students. ERASMATE is not a substitute for professional support.</span></div>
         <label class="switch" style="margin-left:auto" title="Daily check-ins"><input type="checkbox" data-ob-check="checkins" ${d.checkins ? 'checked' : ''}><span></span></label></div>`;
@@ -92,7 +103,7 @@ export function renderOnb() {
       trip = bestTrips()[0];
     S.profile = prev;
     invalidateItems();
-    body = `<div class="eyebrow" style="color:var(--green-ink)">${ic('check', 14)} All set</div><h1>Your Erasmus profile is ready!</h1><p class="lead">Here's what we learned, ${esc(d.name)}. Everything below shapes what you'll see across ERASMATE.</p>
+    body = `<h1>Your profile is ready</h1><p class="lead">Here's what we learned, ${esc(d.name)}. Everything below shapes what you'll see across ERASMATE.</p>
       <div class="summary">
         <div class="card pad">
           <div class="sum-row"><span class="k">Destination</span><b>${esc(d.city)}, ${esc(d.country || cityInfo(d.city).country)}</b></div>
@@ -100,40 +111,31 @@ export function renderOnb() {
           <div class="sum-row"><span class="k">Monthly budget</span><b>${lbl(BUDGETS, d.budget).replace('/month', '')}</b></div>
           <div class="sum-row"><span class="k">Travel frequency</span><b>${lbl(FREQS, d.freq)}</b></div>
           <div class="sum-row"><span class="k">Group size</span><b>${lbl(GROUP_SIZES, d.group)}</b></div>
-          <div class="sum-row"><span class="k">Meeting people</span><span>${d.social.map(x => lbl(SOCIALS, x)).join(', ') || '—'}</span></div>
-          <div class="sum-row"><span class="k">Well-being focus</span><span>${d.wellbeing.map(x => lbl(WELL, x)).join(', ') || '—'}</span></div>
+          <div class="sum-row"><span class="k">Meeting people</span><span>${d.social.map(x => lbl(SOCIALS, x)).join(', ') || 'None'}</span></div>
+          <div class="sum-row"><span class="k">Well-being focus</span><span>${d.wellbeing.map(x => lbl(WELL, x)).join(', ') || 'None'}</span></div>
           <button class="link-btn mt-8" data-a="ob-goto" data-v="1">${ic('edit', 14)} Edit answers</button>
         </div>
         <div class="persona"><span class="xs" style="opacity:.75;font-weight:650;letter-spacing:.06em;text-transform:uppercase">Your Erasmus persona</span><h2>${pn}</h2><p>${pd}</p>
-          <ul>${trip ? `<li>${ic('check', 15)}<span>Next adventure idea: <b>${trip.dest}</b> — ${trip.durLabel.toLowerCase()} for about €${trip.costs.total}</span></li>` : ''}
+          <ul>${trip ? `<li>${ic('check', 15)}<span>Next adventure idea: <b>${trip.dest}</b>, ${trip.durLabel.toLowerCase()} for about €${trip.costs.total}</span></li>` : ''}
           ${recs.map(r => `<li>${ic('check', 15)}<span>${esc(r.title)} · ${relDay(r.date)}</span></li>`).join('')}
           <li>${ic('check', 15)}<span>${peopleRanked().filter(p => p.interests.some(i => d.interests.includes(i))).length} students share your interests</span></li></ul></div>
       </div>`;
   }
   el.classList.toggle('onb-welcome', s === 0);
   const done = s === 6;
-  el.innerHTML = `<div class="onb-bg"></div>
-    <div class="onb-top">
+  el.innerHTML = `<div class="onb-top">
       <div class="row"><div class="brand-mark">${logoMark()}</div><b class="brand-name">ERASMATE</b></div>
       ${s > 0 && !done ? `<div class="onb-progress"><div class="onb-steps">${Array.from({ length: OB_STEPS }, (_, i) => `<i class="${i + 1 < s ? 'done' : i + 1 === s ? 'cur' : ''}"></i>`).join('')}</div><span class="xs subtle bold">Step ${s} of ${OB_STEPS}</span></div>` : '<div></div>'}
       ${ob.editing ? `<button class="close-fab" data-a="ob-close" aria-label="Close">${ic('x', 18)}</button>` : '<div style="width:36px"></div>'}
     </div>
     <div class="onb-main"><div class="onb-card" key="${s}">${body}</div></div>
-    <div class="onb-foot"><div class="onb-foot-inner">
-      ${s > 0 ? `<button class="btn btn-ghost" data-a="ob-back">${ic('chevL', 16)} Back</button>` : `<span class="small subtle row" style="gap:6px">${ic('lock', 14)} Your answers stay on this device</span>`}
-      <span class="small subtle" id="obHint" style="flex:1;text-align:center"></span>
-      ${
-        done
-          ? `<button class="btn btn-blue btn-lg" data-a="ob-finish">Explore My Erasmus ${ic('arrowR', 17)}</button>`
-          : `<button class="btn btn-primary btn-lg" data-a="ob-next" ${obValid() ? '' : 'aria-disabled="true" style="opacity:.5"'}>${s === 0 ? "Let's get started" : s === 5 ? 'See my profile' : 'Continue'} ${ic('arrowR', 17)}</button>`
-      }
-    </div></div>`;
+    ${s === 0 ? '' : footer(s, done)}`;
   el.scrollTop = 0;
 }
 
 export function obUpdateNext() {
   const b = $('[data-a="ob-next"]');
-  if (b) {
+  if (b && ob.step > 0) {
     const v = obValid();
     b.style.opacity = v ? '' : '.5';
     v ? b.removeAttribute('aria-disabled') : b.setAttribute('aria-disabled', 'true');

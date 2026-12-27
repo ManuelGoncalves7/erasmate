@@ -2,9 +2,8 @@
 import { cover } from './art.js';
 import { ic } from './icons.js';
 import { CAT_STYLE } from '../data/activities.js';
-import { INT } from '../data/interests.js';
-import { isPast, isJoined, going, isSaved, whenStr, orgName } from '../services/items.js';
-import { matchPct, sharedTags } from '../services/recommendations.js';
+
+import { isPast, isJoined, going } from '../services/items.js';
 import { S } from '../state/store.js';
 import { relDay } from '../utils/dates.js';
 import { esc } from '../utils/dom.js';
@@ -19,6 +18,12 @@ export function catTag(cat, solid) {
   return `<span class="tag ${solid ? 'tag-solid' : st[0]}">${ic(st[2], 13)} ${cat}</span>`;
 }
 
+/* cost null means the price is on the official page */
+export function priceLabel(it) {
+  if (it.cost === null) return 'See website';
+  return it.cost ? euro(it.cost) : 'Free';
+}
+
 export function joinBtn(it, size = 'btn-sm') {
   if (isPast(it))
     return `<button class="btn ${size} btn-ghost" disabled>${ic('check', 14)} ${isJoined(it.id) ? 'Attended' : 'Ended'}</button>`;
@@ -26,51 +31,17 @@ export function joinBtn(it, size = 'btn-sm') {
     return `<button class="btn ${size} on" data-a="open" data-id="${it.id}">${ic('star', 14)} Organiser</button>`;
   const full = it.max && going(it) >= it.max && !isJoined(it.id);
   return isJoined(it.id)
-    ? `<button class="btn ${size} on" data-a="join" data-id="${it.id}" title="Leave">${ic('check', 14, '', 2.4)} Joined</button>`
-    : `<button class="btn ${size} btn-primary" data-a="join" data-id="${it.id}" ${full ? 'disabled' : ''}>${full ? 'Full' : it.kind === 'event' ? 'Going' : 'Join activity'}</button>`;
-}
-
-export function actCard(it) {
-  const pct = matchPct(it);
-  return `<article class="card act hover-lift" data-a="open" data-id="${it.id}" tabindex="0">
-    ${cover(it.art, '', `<div class="cover-tags">${catTag(it.cat, true)}<button class="save-fab ${isSaved(it.id) ? 'saved' : ''}" data-a="save" data-id="${it.id}" aria-label="Save" title="${isSaved(it.id) ? 'Saved' : 'Save'}">${ic('bookmark', 15)}</button></div>${it.emoji ? `<span class="emoji">${esc(it.emoji)}</span>` : ''}`)}
-    <div class="act-body">
-      ${
-        pct
-          ? `<span class="match">${ic('sparkles', 13)} ${pct}% match${
-              sharedTags(it).length
-                ? ' · ' +
-                  sharedTags(it)
-                    .slice(0, 2)
-                    .map(t => INT[t].label.split(' ')[0])
-                    .join(', ')
-                : ''
-            }</span>`
-          : ''
-      }
-      <div class="act-title">${esc(it.title)}</div>
-      <div class="meta">
-        <span>${ic('calendar', 14)} ${whenStr(it)}</span>
-        <span class="ellipsis">${ic('pin', 14)} <span class="ellipsis">${esc(it.loc)}</span></span>
-        <span>${ic('users', 14)} ${going(it)} ${it.kind === 'event' ? 'going' : 'participants'} · by ${esc(orgName(it.org))}</span>
-      </div>
-      <p class="act-desc clamp2">${esc(it.desc)}</p>
-      <div class="act-foot"><span class="price ${it.cost ? '' : 'free'}">${it.cost ? euro(it.cost) + '<span class="xs subtle">/person</span>' : 'Free'}</span><span class="grow"></span>${joinBtn(it)}</div>
-    </div></article>`;
+    ? `<button class="btn ${size} on" data-a="join" data-id="${it.id}" title="Leave">${ic('check', 14, '', 2.4)} ${it.real ? 'Planned' : 'Joined'}</button>`
+    : `<button class="btn ${size} btn-primary" data-a="join" data-id="${it.id}" ${full ? 'disabled' : ''}>${full ? 'Full' : it.kind === 'event' ? 'Plan to go' : 'Join'}</button>`;
 }
 
 export function emptyState(icon, title, sub, btn) {
   return `<div class="empty"><div class="ei">${ic(icon, 24)}</div><b>${title}</b><span class="small">${sub}</span>${btn || ''}</div>`;
 }
 
-export function placeCard(p) {
-  const saved = S.savedPlaces.includes(p.id);
-  return `<article class="card act hover-lift" data-a="place" data-id="${p.id}" tabindex="0">
-    ${cover(p.art, '', `<div class="cover-tags"><span class="tag tag-solid">${p.cat}</span><span class="tag tag-dark">${ic('clock', 12)} ${p.dur}</span></div>`)}
-    <div class="act-body"><div class="act-title">${esc(p.name)}</div><p class="act-desc clamp2">${esc(p.desc)}</p>
-      <div class="meta"><span>${ic('route', 14)} ${p.dist}</span></div>
-      <div class="act-foot"><span class="price ${p.cost ? '' : 'free'}">${p.cost ? '~€' + p.cost : 'Free'}</span><span class="grow"></span>
-      <button class="btn btn-sm ${saved ? 'on' : 'btn-ghost'}" data-a="save-place" data-id="${p.id}">${ic(saved ? 'check' : 'bookmark', 14)} ${saved ? 'Saved' : 'Save to my places'}</button></div></div></article>`;
+/* Official prices have a url; the others are our estimate. */
+export function placePrice(p) {
+  return p.cost ? (p.url ? '' : 'About ') + euro(p.cost) : 'Free';
 }
 
 export function evChip(x) {

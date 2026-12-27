@@ -24,6 +24,7 @@ export const generalActions = {
     closeModal();
     go(el.dataset.to);
   },
+  skip: () => $('#view').focus(),
   close: () => closeModal(),
   'confirm-ok': () => {
     const f = CONFIRM_FN;
@@ -72,7 +73,7 @@ export const generalActions = {
         'text/calendar',
       )
     )
-      toast('Calendar file downloaded (.ics) — open it to add to your calendar.');
+      toast('Calendar file downloaded (.ics). Open it to add to your calendar.');
     if (!isJoined(it.id) && !isSaved(it.id)) {
       S.saved.push(it.id);
       save();

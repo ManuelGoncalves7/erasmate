@@ -117,7 +117,7 @@
 }
 .info small {
   display: block;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-3);
   font-weight: 600;
   text-transform: uppercase;

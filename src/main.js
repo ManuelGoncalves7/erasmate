@@ -6,7 +6,7 @@ import { registerPages, render } from './app/router.js';
 import { applyTheme } from './app/theme.js';
 import { renderShell } from './components/shell.js';
 import { communityPage, communityAfter } from './pages/community.js';
-import { dashboardPage } from './pages/dashboard.js';
+import { dashboardAfter, dashboardPage } from './pages/dashboard.js';
 import { discoverPage } from './pages/discover.js';
 import { myerasmusPage } from './pages/myerasmus.js';
 import { openOnboarding } from './pages/onboarding.js';
@@ -27,7 +27,7 @@ registerPages(
     myerasmus: myerasmusPage,
     profile: profilePage,
   },
-  { community: communityAfter },
+  { dashboard: dashboardAfter, community: communityAfter },
 );
 
 load();

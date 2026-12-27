@@ -37,7 +37,7 @@ export function fallbackCopy(t, cb) {
     document.execCommand('copy');
     cb();
   } catch {
-    toast('Copy not available — select the text manually.', 'warn');
+    toast('Copy not available. Select the text manually.', 'warn');
   }
   ta.remove();
 }

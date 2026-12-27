@@ -1,9 +1,10 @@
 /* Travel time and price between the host city and a destination. */
 import { COORDS } from '../data/coordinates.js';
 import { DESTS } from '../data/destinations.js';
+import { ROADS } from '../data/roads.js';
 
 const EARTH_RADIUS_KM = 6371;
-const MAX_ROAD_KM = 700; // above this distance the trip is by plane
+const MAX_ROAD_KM = 900; // above this road distance the trip is by plane
 const UNKNOWN = { km: null, hours: null, price: 45, time: 'Travel time varies' };
 
 /* Straight-line distance in km (haversine formula), or null if a place is unknown. */
@@ -18,34 +19,42 @@ export function distanceKm(from, to) {
   return 2 * EARTH_RADIUS_KM * Math.asin(Math.sqrt(h));
 }
 
+/* Real road distance and driving time from the host cities. For other cities, an estimate from the straight line. */
+function roadBetween(from, to) {
+  if (ROADS[from]?.[to]) return ROADS[from][to];
+  const km = distanceKm(from, to);
+  return km === null ? null : [km * 1.3, (km * 1.3) / 85];
+}
+
 function hoursLabel(hours) {
   const h = Math.floor(hours),
     m = Math.round((hours - h) * 60);
-  return `${h} h${m ? ' ' + m : ''}`;
+  return [h ? h + ' h' : '', m ? (h ? m : m + ' min') : ''].filter(Boolean).join(' ');
 }
 
-/* One-way travel time and return price in euros.
-   Trips from Ljubljana use the researched values in DESTS. Other cities use an estimate based on distance. */
+/* Estimated one-way travel time and return price in euros. */
 export function transportBetween(from, to) {
-  const km = distanceKm(from, to);
-  if (km === null) return UNKNOWN;
-  const known = DESTS[to];
-  if (from === 'Ljubljana' && known)
-    return { km, hours: known.hours, price: known.transport, time: known.time };
+  const road = roadBetween(from, to);
+  if (!road) return UNKNOWN;
+  const [km, driving] = road;
   const plane = km > MAX_ROAD_KM;
-  const exact = plane ? 3.5 + km / 750 : 0.4 + km / 75; // flights include airport time
+  const direct = distanceKm(from, to);
+  const exact = plane ? 3.5 + direct / 750 : driving * 1.15; // flights include airport time, buses make stops
   const hours = Math.max(0.5, Math.round(exact * 2) / 2);
-  const price = Math.round(plane ? 40 + km * 0.04 : 10 + km * 0.07);
+  const price = Math.round(plane ? 40 + direct * 0.04 : 8 + km * 0.08);
   return { km, hours, price, time: `about ${hoursLabel(hours)} by ${plane ? 'plane' : 'bus or train'}` };
+}
+
+/* All destinations except the host city, nearest first. Unknown distances go last. */
+export function destinationsFrom(from) {
+  const km = d => distanceKm(from, d) ?? Infinity;
+  return Object.keys(DESTS)
+    .filter(d => d !== from)
+    .sort((a, b) => km(a) - km(b) || a.localeCompare(b));
 }
 
 /* Destinations closer to the host city than the given one, nearest first. */
 export function closerDestinations(from, to) {
   const limit = distanceKm(from, to) ?? Infinity;
-  return Object.keys(DESTS)
-    .filter(d => d !== from && d !== to)
-    .map(d => [d, distanceKm(from, d)])
-    .filter(([, km]) => km !== null && km < limit)
-    .sort((a, b) => a[1] - b[1])
-    .map(([d]) => d);
+  return destinationsFrom(from).filter(d => d !== to && (distanceKm(from, d) ?? Infinity) < limit);
 }

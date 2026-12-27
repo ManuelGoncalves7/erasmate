@@ -1,3 +1,5 @@
+import { PHOTO_CREDITS } from './photo-credits.js';
+
 /* Pictures that have a real photo in public/images (file name = kind). */
 export const PHOTOS = new Set([
   'mountain',
@@ -35,6 +37,19 @@ export const PHOTOS = new Set([
   'city-venice',
   'city-zagreb',
   'city-trieste',
+  'city-amsterdam',
+  'city-berlin',
+  'city-bratislava',
+  'city-florence',
+  'city-krakow',
+  'city-milan',
+  'city-munich',
+  'city-paris',
+  'city-porto',
+  'city-rome',
+  'city-salzburg',
+  'city-split',
+  ...Object.keys(PHOTO_CREDITS).filter(k => k.startsWith('place-')),
 ]);
 
 /* Kinds that share a photo with another kind. */

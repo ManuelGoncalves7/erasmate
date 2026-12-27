@@ -77,7 +77,7 @@ export function persona(p) {
   if (i.has('culture') || i.has('music'))
     return [
       'The Culture Seeker',
-      "Museums, concerts and hidden corners — we'll surface the city's cultural side.",
+      "Museums, concerts and hidden corners. We'll surface the city's cultural side.",
     ];
   if (i.has('sports') || i.has('football') || i.has('padel'))
     return [
@@ -85,11 +85,32 @@ export function persona(p) {
       'You meet people through games and sport. Expect matches, courts and teams to join.',
     ];
   if (i.has('food'))
-    return ['The Food Explorer', 'Markets, dinners and local dishes — the tastiest way to make friends.'];
+    return ['The Food Explorer', 'Markets, dinners and local dishes, the tastiest way to make friends.'];
   if (i.has('wellbeing'))
     return [
       'The Balanced Explorer',
       "Calm, curious and intentional. We'll keep things low-pressure and well-paced.",
     ];
-  return ['The Open-Minded Explorer', "A bit of everything — we'll mix it up and learn as you go."];
+  return ['The Open-Minded Explorer', "A bit of everything. We'll mix it up and learn as you go."];
 }
+
+/* Interests that each kind of place suits. */
+const PLACE_INTERESTS = {
+  Landmark: ['travel', 'culture'],
+  Museum: ['culture'],
+  Culture: ['culture', 'music'],
+  Neighbourhood: ['people', 'nightlife', 'food'],
+  Market: ['food'],
+  Park: ['nature', 'sports', 'wellbeing'],
+  Nature: ['nature', 'sports'],
+  Beach: ['nature', 'sports'],
+  Wellness: ['wellbeing'],
+  'Day trip': ['travel', 'nature'],
+};
+
+export const placeInterests = p =>
+  (PLACE_INTERESTS[p.cat] || []).filter(i => S.profile.interests.includes(i));
+
+/* Places that share more interests with the student come first. Equal ones keep their order. */
+export const placesRanked = places =>
+  [...places].sort((a, b) => placeInterests(b).length - placeInterests(a).length);

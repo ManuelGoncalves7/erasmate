@@ -24,9 +24,25 @@ describe('using the app', () => {
     expect($('#obName').value).toBe('');
     click('[data-a="ob-next"]');
     expect($('#obName')).not.toBeNull();
+    expect($('#obHint').textContent).toContain('first name');
+    expect(document.activeElement).toBe($('#obName'));
+
     type('#obName', 'Ana <b>');
     click('[data-a="ob-next"]');
     expect($('#obName')).toBeNull();
+  });
+
+  it('offers every host city and finds them by name or country', () => {
+    const visible = () =>
+      [...document.querySelectorAll('[data-city]')].filter(c => !c.hidden).map(c => c.dataset.v);
+    expect(visible()).toHaveLength(22);
+    type('[data-in="city-q"]', 'ITALY');
+    expect(visible()).toEqual(['Florence', 'Milan', 'Rome', 'Trieste', 'Venice']);
+    type('[data-in="city-q"]', 'nowhere');
+    expect(visible()).toEqual([]);
+    expect($('#cityNone').hidden).toBe(false);
+    type('[data-in="city-q"]', '');
+    expect(visible()).toHaveLength(22);
   });
 
   it('finishes onboarding and shows the dashboard', () => {
@@ -55,6 +71,68 @@ describe('using the app', () => {
     await openPage('community');
     expect($('#view').textContent).toContain('Chess <script>');
     expect($('#view script')).toBeNull();
+  });
+
+  it('keeps the dashboard short and free of dashes', async () => {
+    await openPage('dashboard');
+    const text = $('#view').textContent;
+    expect(text).not.toMatch(/[—–]/);
+    expect(document.querySelectorAll('#view section')).toHaveLength(7);
+    expect($('.trip-idea ul').children.length).toBeGreaterThan(0);
+    expect(document.querySelectorAll('.event-row').length).toBeGreaterThan(0);
+    expect(document.querySelectorAll('.place-tile')).toHaveLength(4);
+    expect(document.querySelectorAll('.suggestion').length).toBeLessThanOrEqual(4);
+  });
+
+  it('shows real events with a link and no invented participants', async () => {
+    await openPage('discover');
+    click('[data-a="disc-tab"][data-v="events"]');
+    click('#view [data-a="open"]');
+    expect($('.modal a[target="_blank"]').href).toMatch(/^https:/);
+    expect($('.modal').textContent).not.toContain('Participants');
+    click('.modal [data-a="close"]');
+  });
+
+  it('plans a trip at once, and again when an option changes', async () => {
+    await openPage('planner');
+    expect($('.itinerary').textContent).toContain('Return journey');
+    const choose = (field, value) => {
+      $(`[data-in="plan-${field}"]`).value = value;
+      $(`[data-in="plan-${field}"]`).dispatchEvent(new Event('change', { bubbles: true }));
+    };
+    choose('dest', 'Vienna');
+    choose('dur', 'short');
+    choose('budget', 'flex');
+    expect($('.trip h2').textContent).toBe('3 days in Vienna');
+    expect(document.querySelectorAll('.it-day')).toHaveLength(3);
+    expect($('#planOut a[target="_blank"]').href).toMatch(/^https:/);
+    click('[data-a="save-trip"]');
+    expect($('.saved-trips').textContent).toContain('3 days in Vienna');
+    choose('dest', 'Other');
+    expect(document.activeElement.id).toBe('planOther');
+    choose('dest', 'Vienna');
+  });
+
+  it('keeps the keyboard focus after a click redraws the page', async () => {
+    await openPage('discover');
+    const tab = '[data-a="disc-tab"][data-v="places"]';
+    $(tab).focus();
+    click(tab);
+    expect(document.activeElement).toBe($(tab));
+    click('[data-a="disc-tab"][data-v="activities"]');
+  });
+
+  it('moves the focus into a dialog and back to where it was', () => {
+    const card = '#view [data-a="open"]';
+    $(card).focus();
+    click(card);
+    expect($('.modal').contains(document.activeElement)).toBe(true);
+    expect($('#app').hasAttribute('inert')).toBe(true);
+    expect($('#' + $('.modal').getAttribute('aria-labelledby')).textContent).not.toBe('');
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    expect($('.modal')).toBeNull();
+    expect($('#app').hasAttribute('inert')).toBe(false);
+    expect(document.activeElement).toBe($(card));
   });
 
   it('remembers everything after a reload', () => {

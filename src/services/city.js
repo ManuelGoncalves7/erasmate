@@ -1,5 +1,6 @@
 /* Information about the current host city. */
-import { CITIES, PLACES } from '../data/cities.js';
+import { CITIES } from '../data/cities.js';
+import { PLACES } from '../data/places.js';
 import { S } from '../state/store.js';
 
 export function cityInfo(name) {
@@ -9,10 +10,7 @@ export function cityInfo(name) {
       cc: (S.profile.country || 'EU').slice(0, 2).toUpperCase(),
       host: 'Host university',
       art: 'city',
-      temp: 10,
-      cond: 'Mild',
       day: { title: 'Nature day trip outside ' + name, loc: 'Near ' + name, art: 'hike' },
-      tagline: 'Your Erasmus home',
     }
   );
 }
@@ -24,7 +22,7 @@ export function placesFor(city) {
       id: 'px1',
       name: city + ' Old Town',
       cat: 'Neighbourhood',
-      art: 'castle',
+      art: '',
       cost: 0,
       dur: '2 h',
       dist: 'City centre',
@@ -36,7 +34,7 @@ export function placesFor(city) {
       cat: 'Park',
       art: 'park',
       cost: 0,
-      dur: '1–2 h',
+      dur: '1 to 2 h',
       dist: '10 min walk',
       desc: 'Green space for runs, picnics and meeting other students.',
     },
@@ -48,13 +46,13 @@ export function placesFor(city) {
       cost: 6,
       dur: '2 h',
       dist: '15 min walk',
-      desc: 'Local history and art — often free on the first Sunday.',
+      desc: 'Local history and art, often free on the first Sunday.',
     },
     {
       id: 'px4',
       name: 'Riverside Promenade',
       cat: 'Neighbourhood',
-      art: 'river',
+      art: '',
       cost: 0,
       dur: '1 h',
       dist: '10 min walk',
@@ -71,3 +69,9 @@ export const fill = s =>
   String(s)
     .replace(/\{city\}/g, S.profile.city)
     .replace(/\{country\}/g, S.profile.country || ci().country);
+
+/* The name of a host city as we write it, for example "vienna" gives "Vienna". */
+export function knownCity(typed) {
+  const name = typed.trim().toLowerCase();
+  return Object.keys(CITIES).find(c => c.toLowerCase() === name);
+}

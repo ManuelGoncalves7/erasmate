@@ -3,6 +3,7 @@ import { route, NAV } from './routes.js';
 import { refreshModal } from '../components/modal.js';
 import { renderNav, renderTopbar } from '../components/shell.js';
 import { $ } from '../utils/dom.js';
+import { keepFocus } from '../utils/focus.js';
 
 /* Pages register themselves from main.js, so the router does not depend on them. */
 const PAGES = {};
@@ -40,7 +41,9 @@ export function render(keepScroll) {
 }
 
 export function refresh() {
-  render(true);
+  keepFocus(() => {
+    render(true);
+    renderTopbar();
+  });
   refreshModal();
-  renderTopbar();
 }
