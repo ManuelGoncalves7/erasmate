@@ -1,0 +1,60 @@
+/* Avatars */
+.av {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-weight: 700;
+  font-size: 13px;
+  flex: none;
+  letter-spacing: 0.02em;
+  position: relative;
+}
+.av-xs {
+  width: 24px;
+  height: 24px;
+  font-size: 10px;
+}
+.av-sm {
+  width: 30px;
+  height: 30px;
+  font-size: 11.5px;
+}
+.av-lg {
+  width: 52px;
+  height: 52px;
+  font-size: 18px;
+}
+.av-xl {
+  width: 88px;
+  height: 88px;
+  font-size: 30px;
+  border: 4px solid var(--surface);
+}
+.av-stack {
+  display: flex;
+}
+.av-stack .av {
+  border: 2px solid var(--surface);
+  margin-left: -8px;
+}
+.av-stack .av:first-child {
+  margin-left: 0;
+}
+.av-stack .more {
+  background: var(--surface-3);
+  color: var(--text-2);
+}
+.online::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--green);
+  border: 2px solid var(--surface);
+}
