@@ -10,6 +10,7 @@ import { invalidateItems } from '../services/items.js';
 import { persona, recommended, peopleRanked } from '../services/recommendations.js';
 import { bestTrips } from '../services/travel.js';
 import { S } from '../state/store.js';
+import { welcomeHtml } from './welcome.js';
 import { relDay } from '../utils/dates.js';
 import { $, esc } from '../utils/dom.js';
 import { clone } from '../utils/helpers.js';
@@ -54,15 +55,7 @@ export function renderOnb() {
   const lbl = (arr, k) => (arr.find(x => x[0] === k) || [])[1] || '—';
   let body;
   if (s === 0) {
-    body = `<div class="eyebrow">${ic('sparkles', 14)} Welcome</div>
-      <h1>Your Erasmus. Your People. Your Experience.</h1>
-      <p class="lead">ERASMATE is your companion abroad: personalised trips and activities, a community of students who share your interests, and gentle tools to look after yourself. It takes about a minute to set up.</p>
-      <div class="pillars">
-        <div class="pillar"><div class="oi tag-blue">${ic('plane', 22)}</div><h3>Plan & discover</h3><p>Trips, places and activities matched to your interests and budget.</p></div>
-        <div class="pillar"><div class="oi tag-green">${ic('users', 22)}</div><h3>Meet your people</h3><p>Join groups, find teammates and travel buddies with shared interests.</p></div>
-        <div class="pillar"><div class="oi tag-lav">${ic('heart', 22)}</div><h3>Feel good abroad</h3><p>Private check-ins, small goals and support when you need it.</p></div>
-      </div>
-      <div class="field mt-24" style="max-width:360px"><label for="obName">What should we call you?</label><input class="input" id="obName" data-ob="name" value="${esc(d.name)}" placeholder="Your first name" autocomplete="given-name"></div>`;
+    body = welcomeHtml(d);
   } else if (s === 1) {
     body = `<div class="eyebrow">${ic('pin', 14)} Destination</div><h1>Where are you going for your Erasmus?</h1><p class="lead">We'll tailor places, events and trip ideas to your host city. You can change this any time.</p>
       <div class="opt-grid">${Object.entries(CITIES)
@@ -117,6 +110,7 @@ export function renderOnb() {
           <li>${ic('check', 15)}<span>${peopleRanked().filter(p => p.interests.some(i => d.interests.includes(i))).length} students share your interests</span></li></ul></div>
       </div>`;
   }
+  el.classList.toggle('onb-welcome', s === 0);
   const done = s === 6;
   el.innerHTML = `<div class="onb-bg"></div>
     <div class="onb-top">

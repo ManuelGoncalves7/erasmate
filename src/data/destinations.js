@@ -4,7 +4,7 @@
 export const DESTS = {
   Budapest: {
     country: 'Hungary',
-    art: 'river',
+    art: 'city-budapest',
     transport: 30,
     ci: 1,
     time: '5 h by bus',
@@ -37,7 +37,7 @@ export const DESTS = {
   },
   Vienna: {
     country: 'Austria',
-    art: 'museum',
+    art: 'city-vienna',
     transport: 38,
     ci: 1.35,
     time: '4 h by train',
@@ -64,7 +64,7 @@ export const DESTS = {
   },
   Prague: {
     country: 'Czech Republic',
-    art: 'river',
+    art: 'city-prague',
     transport: 42,
     ci: 0.95,
     time: '7 h by bus',
@@ -85,7 +85,7 @@ export const DESTS = {
   },
   Venice: {
     country: 'Italy',
-    art: 'sea',
+    art: 'city-venice',
     transport: 28,
     ci: 1.5,
     time: '3 h 30 by bus',
@@ -124,7 +124,7 @@ export const DESTS = {
   },
   Zagreb: {
     country: 'Croatia',
-    art: 'castle',
+    art: 'city-zagreb',
     transport: 18,
     ci: 0.9,
     time: '2 h 30 by bus',
@@ -184,7 +184,7 @@ export const DESTS = {
   },
   Trieste: {
     country: 'Italy',
-    art: 'sea',
+    art: 'city-trieste',
     transport: 16,
     ci: 1.2,
     time: '1 h 30 by bus',

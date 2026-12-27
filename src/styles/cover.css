@@ -44,3 +44,15 @@
   background: var(--blue);
   color: #fff;
 }
+/* Photos sit on top of the drawing and hide the optional emoji */
+.cover > .photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.cover:has(> .photo) > .emoji {
+  display: none;
+}

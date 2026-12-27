@@ -1,8 +1,9 @@
-/* Cover pictures: generated SVG illustrations. */
+/* Cover pictures: a real photo on top of a generated SVG drawing. If the photo fails to load, the drawing shows. */
+import { PHOTO_ALIAS, PHOTOS } from '../data/photos.js';
 
 let artN = 0;
 
-export function art(kind, extra = '') {
+function drawing(kind) {
   const id = 'a' + ++artN;
   const g = (c1, c2, dir = 'v') =>
     `<linearGradient id="${id}${dir}" x1="0" y1="0" x2="${dir === 'h' ? 1 : 0}" y2="${dir === 'h' ? 0 : 1}"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient>`;
@@ -311,7 +312,19 @@ export function art(kind, extra = '') {
     default:
       s = sky('#DCE6FF', '#F2F6FF');
   }
-  return `<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${s}</svg>${extra}`;
+  return `<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${s}</svg>`;
+}
+
+/* Address of a photo in public/images. */
+export const photoUrl = name => `${import.meta.env.BASE_URL}images/${name}.jpg`;
+
+export function art(kind) {
+  const name = PHOTO_ALIAS[kind] || kind;
+  if (!PHOTOS.has(name)) return drawing(kind);
+  return (
+    drawing(kind) +
+    `<img class="photo" src="${photoUrl(name)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`
+  );
 }
 
 export function cover(kind, cls = '', inner = '', style = '') {
