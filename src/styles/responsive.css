@@ -50,6 +50,9 @@
   }
 }
 @media (max-width: 980px) {
+  .profile-panels {
+    grid-template-columns: 1fr;
+  }
   .planner {
     grid-template-columns: minmax(0, 1fr);
   }

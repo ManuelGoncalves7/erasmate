@@ -33,7 +33,7 @@ export function profilePage() {
   ]
     .map(([l, v]) => `<div class="card kpi"><span>${l}</span><b class="mt-4">${v}</b></div>`)
     .join('')}</div>
-  <div class="grid g2 mt-24">
+  <div class="grid g2 mt-24 profile-panels">
     <div class="card pad-lg"><div class="card-head"><h3>${ic('sliders', 17)} Your Erasmus preferences</h3><button class="btn btn-sm btn-soft" data-a="onboard">${ic('edit', 14)} Edit preferences</button></div>
       <div class="sum-row"><span class="k">Destination</span><span class="row" style="gap:8px"><b>${esc(p.city)}</b><button class="link-btn" data-a="city">Change</button></span></div>
       <div class="sum-row"><span class="k">Interests</span><div class="row-wrap">${p.interests.map(i => `<span class="tag tag-${INT[i].c}">${ic(INT[i].icon, 12)} ${INT[i].label}</span>`).join('')}</div></div>
@@ -45,7 +45,7 @@ export function profilePage() {
       <p class="xs subtle mt-8">${ic('info', 12)} These answers personalise Dashboard, Discover, Travel Planner and Community.</p>
     </div>
     <div class="stack">
-      <div class="card pad-lg"><h3 style="margin-bottom:6px">${ic('sliders', 17)} Settings</h3>
+      <div class="card pad-lg"><div class="card-head"><h3>${ic('sliders', 17)} Settings</h3></div>
         <div class="setting"><span class="si">${ic('palette', 18)}</span><div class="grow"><b>Appearance</b><div class="xs subtle">Light, dark or follow your system</div></div><select class="select" data-in="theme" style="width:auto;height:36px">${[
           ['system', 'System'],
           ['light', 'Light'],
