@@ -290,7 +290,7 @@ function drawing(kind) {
         sky('#E7F0FF', '#F6FAFF') +
         '<rect x="70" y="60" width="150" height="90" rx="22" fill="#497BFA"/><path d="M110 150 l-14 28 l40 -28z" fill="#497BFA"/>' +
         '<rect x="180" y="100" width="150" height="90" rx="22" fill="#4BBF8A"/><path d="M290 190 l14 28 l-40 -28z" fill="#4BBF8A"/>' +
-        '<text x="145" y="114" font-family="Inter,Arial" font-weight="800" font-size="32" fill="#fff" text-anchor="middle">Hola</text><text x="255" y="154" font-family="Inter,Arial" font-weight="800" font-size="30" fill="#fff" text-anchor="middle">Živjo</text>';
+        '<text x="145" y="114" font-family="Inter Variable,Inter,Arial" font-weight="800" font-size="32" fill="#fff" text-anchor="middle">Hola</text><text x="255" y="154" font-family="Inter Variable,Inter,Arial" font-weight="800" font-size="30" fill="#fff" text-anchor="middle">Živjo</text>';
       break;
     case 'festive':
       s =

@@ -15,6 +15,7 @@ import { profilePage } from './pages/profile.js';
 import { wellbeingPage } from './pages/wellbeing.js';
 import { load, S } from './state/store.js';
 
+import '@fontsource-variable/inter';
 import './styles/main.css';
 
 registerPages(
