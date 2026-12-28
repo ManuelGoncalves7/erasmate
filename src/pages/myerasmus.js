@@ -162,7 +162,9 @@ export function myerasmusPage() {
         ([v, label]) =>
           `<button type="button" class="${m.view === v ? 'active' : ''}" data-a="my-view" data-v="${v}" aria-pressed="${m.view === v}">${label}</button>`,
       )
-      .join('')}</div><button type="button" class="btn btn-primary" data-a="add-personal">Add a plan</button></div></div>
+      .join(
+        '',
+      )}</div><button type="button" class="btn btn-primary" data-a="add-personal">Add a plan</button></div></div>
   ${m.view === 'week' ? calendar() : agenda(next)}
   <div class="my-more"><section>
     <div class="seg" role="tablist" aria-label="Your lists">${tabs.map(([v, label, items]) => `<button type="button" role="tab" aria-selected="${current === v}" class="${current === v ? 'active' : ''}" data-a="my-tab" data-v="${v}">${label} <span class="subtle">${items.length}</span></button>`).join('')}</div>

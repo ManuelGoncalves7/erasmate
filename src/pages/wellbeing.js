@@ -12,7 +12,8 @@ import { esc } from '../utils/dom.js';
 /* Calm activities, easy to join alone */
 const EASY_PLANS = ['a15', 'a16', 'a11', 'a10'];
 
-const go = (to, text) => `<button type="button" class="text-link" data-a="wb-go" data-v="${to}">${text}</button>`;
+const go = (to, text) =>
+  `<button type="button" class="text-link" data-a="wb-go" data-v="${to}">${text}</button>`;
 
 /* ---------- Today ---------- */
 

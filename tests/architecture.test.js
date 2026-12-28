@@ -27,4 +27,23 @@ describe('architecture', () => {
         }
       }
     });
+
+  it('declares an explicit type on every button in src and index.html', () => {
+    const targets = ['index.html', ...files.map(f => join('src', f))];
+    const missing = [];
+    for (const file of targets) {
+      const text = readFileSync(resolve(file), 'utf8');
+      for (const m of text.matchAll(/<button\b([^>]*)>/g)) {
+        if (!/\btype\s*=\s*["'](button|submit)["']/.test(m[1])) {
+          missing.push(`${file}: ${m[0]}`);
+        }
+      }
+    }
+    expect(missing).toEqual([]);
+  });
+
+  it('does not load third-party Google Fonts in index.html', () => {
+    const html = readFileSync(resolve('index.html'), 'utf8');
+    expect(html).not.toMatch(/fonts\.googleapis\.com|fonts\.gstatic\.com/);
+  });
 });
