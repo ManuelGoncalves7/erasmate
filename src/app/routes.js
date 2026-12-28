@@ -10,7 +10,7 @@ export const NAV = [
   ['profile', 'Profile & Settings', 'user'],
 ];
 
-/* Five entries fit on a phone. My Erasmus opens from the dashboard and Profile from the avatar. */
+/* Five entries fit on a phone. My Erasmus and Profile open from the top bar. */
 export const MOBILE_NAV = [
   ['dashboard', 'Home', 'home'],
   ['discover', 'Discover', 'compass'],

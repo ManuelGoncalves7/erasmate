@@ -32,7 +32,7 @@ We did it in two rounds. First we removed too much, and the page felt empty. The
 | Purple box asking to "tune" recommendations | One plain button: "Change my answers" |
 | People to meet and "Picked for you" | Removed. They are in Community and Discover |
 
-On phones, the bottom menu has five entries instead of six, so the text is readable. My Erasmus opens from the dashboard.
+On phones, the bottom menu has five entries instead of six, so the text is readable. My Erasmus and Profile open from the top bar.
 
 We also removed the long dashes from the text of the whole app and wrote shorter sentences.
 

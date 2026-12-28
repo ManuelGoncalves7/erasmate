@@ -118,6 +118,9 @@
     width: 44px;
     height: 44px;
   }
+  .icon-btn.mobile-cal {
+    display: grid;
+  }
   .content {
     padding: 6px 16px 32px;
   }
@@ -254,7 +257,7 @@
     display: none;
   }
 }
-@media (max-width: 380px) {
+@media (max-width: 440px) {
   .city-chip {
     display: none;
   }

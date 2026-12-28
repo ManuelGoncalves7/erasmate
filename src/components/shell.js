@@ -38,12 +38,22 @@ export function renderNav() {
   ).join('');
   $('#bnav').innerHTML = MOBILE_NAV.map(
     n =>
-      `<button class="${r === n[0] ? 'active' : ''}" data-a="nav" data-to="${n[0]}">${ic(n[2], 21)}<span>${n[1]}</span></button>`,
+      `<button type="button" class="${r === n[0] ? 'active' : ''}" data-a="nav" data-to="${n[0]}"${r === n[0] ? ' aria-current="page"' : ''}>${ic(n[2], 21)}<span>${n[1]}</span></button>`,
   ).join('');
+  const syncTopNav = (sel, active) => {
+    const el = $(sel);
+    if (!el) return;
+    el.classList.toggle('active', active);
+    if (active) el.setAttribute('aria-current', 'page');
+    else el.removeAttribute('aria-current');
+  };
+  syncTopNav('.mobile-cal', r === 'myerasmus');
+  syncTopNav('.avatar-btn', r === 'profile');
 }
 
 export function renderTopbar() {
   const c = ci(),
+    r = route(),
     unread = S.notifs.some(n => !n.read);
   const prev = $('#searchInput'),
     sv = prev ? prev.value : '',
@@ -63,10 +73,11 @@ export function renderTopbar() {
       <div class="search-results" id="searchResults" role="listbox"></div>
     </div>
     <div class="top-actions">
+      <button type="button" class="icon-btn mobile-cal${r === 'myerasmus' ? ' active' : ''}" data-a="nav" data-to="myerasmus" aria-label="My Erasmus" title="My Erasmus"${r === 'myerasmus' ? ' aria-current="page"' : ''}>${ic('calendar', 19)}</button>
       <div style="position:relative">
         <button class="icon-btn" data-a="notifs" aria-label="Notifications">${ic('bell', 19)}${unread ? '<span class="dot"></span>' : ''}</button>
         <div id="notifPanel"></div>
       </div>
-      <button class="avatar-btn" data-a="nav" data-to="profile" aria-label="Your profile">${avatar('me')}</button>
+      <button class="avatar-btn${r === 'profile' ? ' active' : ''}" data-a="nav" data-to="profile" aria-label="Your profile"${r === 'profile' ? ' aria-current="page"' : ''}>${avatar('me')}</button>
     </div>`;
 }
