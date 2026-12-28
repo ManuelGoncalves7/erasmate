@@ -39,7 +39,7 @@ export function personalModal(date) {
 export function personalView(id) {
   const p = S.personal.find(x => x.id === id);
   return `${mHead(esc(p.title), 'Personal plan')}<div class="modal-body"><div class="info-grid"><div class="info">${ic('calendar', 18)}<div><small>Date</small><b>${fmtDate(p.date, true)}</b></div></div><div class="info">${ic('clock', 18)}<div><small>Time</small><b>${p.time}</b></div></div></div><p class="small muted mt-12">Only you can see personal plans.</p></div>
-  <div class="modal-foot"><button class="btn btn-danger" data-a="del-personal" data-id="${p.id}">${ic('trash', 15)} Remove</button><button class="btn btn-primary" data-a="close">Close</button></div>`;
+  <div class="modal-foot"><button type="button" class="btn btn-danger" data-a="del-personal" data-id="${p.id}">${ic('trash', 15)} Remove</button><button type="button" class="btn btn-primary" data-a="close">Close</button></div>`;
 }
 
 export function creditsModal() {

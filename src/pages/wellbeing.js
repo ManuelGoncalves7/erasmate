@@ -12,7 +12,7 @@ import { esc } from '../utils/dom.js';
 /* Calm activities, easy to join alone */
 const EASY_PLANS = ['a15', 'a16', 'a11', 'a10'];
 
-const go = (to, text) => `<button class="text-link" data-a="wb-go" data-v="${to}">${text}</button>`;
+const go = (to, text) => `<button type="button" class="text-link" data-a="wb-go" data-v="${to}">${text}</button>`;
 
 /* ---------- Today ---------- */
 
@@ -69,7 +69,7 @@ function goals() {
     <ul class="wb-goals">${S.goals
       .map(
         g =>
-          `<li class="goal ${g.done ? 'done' : ''}"><button class="check" data-a="goal" data-id="${g.id}" role="checkbox" aria-checked="${g.done}" aria-label="${esc(g.text)}">${ic('check', 14, '', 3)}</button><span class="gt grow">${esc(g.text)}</span><button class="btn btn-sm btn-text btn-icon" data-a="del-goal" data-id="${g.id}" aria-label="Remove ${esc(g.text)}">${ic('x', 14)}</button></li>`,
+          `<li class="goal ${g.done ? 'done' : ''}"><button type="button" class="check" data-a="goal" data-id="${g.id}" role="checkbox" aria-checked="${g.done}" aria-label="${esc(g.text)}">${ic('check', 14, '', 3)}</button><span class="gt grow">${esc(g.text)}</span><button type="button" class="btn btn-sm btn-text btn-icon" data-a="del-goal" data-id="${g.id}" aria-label="Remove ${esc(g.text)}">${ic('x', 14)}</button></li>`,
       )
       .join('')}</ul>
     <form class="wb-add" data-form="goal"><label class="sr-only" for="goalText">New goal</label><input class="input" id="goalText" name="g" placeholder="Something small you want to do" maxlength="70"><button class="btn btn-ghost" type="submit">Add</button></form></section>`;
@@ -85,7 +85,7 @@ function easyPlans() {
     <ul class="plain-list">${plans
       .map(
         i =>
-          `<li class="wb-plan"><div class="grow"><button class="bold" data-a="open" data-id="${i.id}">${esc(i.title)}</button><span class="small muted">${whenStr(i)}, ${priceLabel(i).toLowerCase()}</span></div>${joinBtn(i)}</li>`,
+          `<li class="wb-plan"><div class="grow"><button type="button" class="bold" data-a="open" data-id="${i.id}">${esc(i.title)}</button><span class="small muted">${whenStr(i)}, ${priceLabel(i).toLowerCase()}</span></div>${joinBtn(i)}</li>`,
       )
       .join('')}</ul></section>`;
 }

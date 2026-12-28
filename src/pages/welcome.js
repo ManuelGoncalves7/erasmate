@@ -16,7 +16,7 @@ export function welcomeHtml(d) {
       <div class="welcome-start">
         <label for="obName">What’s your name?</label>
         <input class="input" id="obName" data-ob="name" value="${esc(d.name)}" autocomplete="given-name" maxlength="30" aria-describedby="obHint">
-        <button class="btn btn-lg" data-a="ob-next">Let’s go</button>
+        <button type="button" class="btn btn-lg" data-a="ob-next">Let’s go</button>
         <p id="obHint" role="alert"></p>
       </div>
     </div>

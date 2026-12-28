@@ -22,7 +22,7 @@ export function renderSearch() {
           g = r.g;
           return (
             head +
-            `<button class="sr-item ${i === 0 ? 'focus' : ''}" data-a="${r.a}" data-id="${esc(r.id)}" data-search="1">
+            `<button type="button" class="sr-item ${i === 0 ? 'focus' : ''}" data-a="${r.a}" data-id="${esc(r.id)}" data-search="1">
       <span class="sr-thumb">${r.person ? avatar(r.person, 'av-sm') : `<div class="cover" style="width:34px;height:34px">${art(r.art)}</div>`}</span>
       <span class="grow"><span class="bold ellipsis" style="display:block">${esc(r.t)}</span><span class="xs subtle ellipsis" style="display:block">${esc(r.s)}</span></span>${ic('chevR', 15, 'subtle')}</button>`
           );

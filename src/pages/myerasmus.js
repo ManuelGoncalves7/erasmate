@@ -25,7 +25,7 @@ function calendarDay(d) {
   return `<li class="cal-day ${today ? 'today' : ''} ${canAdd ? '' : 'past'}">
     <h3><span>${today ? 'Today' : DOW[dowIdx(date)]}</span> <b>${date.getDate()}</b></h3>
     ${d.items.map(evChip).join('')}
-    ${canAdd ? `<button class="cal-add" data-a="add-personal" data-v="${d.date}" aria-label="Add a plan on ${fmtDate(date, true)}">${ic('plus', 16)}</button>` : ''}</li>`;
+    ${canAdd ? `<button type="button" class="cal-add" data-a="add-personal" data-v="${d.date}" aria-label="Add a plan on ${fmtDate(date, true)}">${ic('plus', 16)}</button>` : ''}</li>`;
 }
 
 /* Seven days from today, so the calendar always shows what comes next. */
@@ -35,10 +35,10 @@ function calendar() {
   const free = days.every(d => !d.items.length);
   return `<section class="calendar" aria-label="Calendar">
     <div class="cal-bar"><h2>${dayMonth(start)} to ${dayMonth(addDays(start, 6))}</h2>
-      <div class="row">${ui.my.weekOffset ? '<button class="btn btn-ghost btn-sm" data-a="week" data-v="0">Today</button>' : ''}
-        <button class="btn btn-ghost btn-sm btn-icon" data-a="week" data-v="-1" aria-label="Previous 7 days">${ic('chevL', 16)}</button><button class="btn btn-ghost btn-sm btn-icon" data-a="week" data-v="1" aria-label="Next 7 days">${ic('chevR', 16)}</button></div></div>
+      <div class="row">${ui.my.weekOffset ? '<button type="button" class="btn btn-ghost btn-sm" data-a="week" data-v="0">Today</button>' : ''}
+        <button type="button" class="btn btn-ghost btn-sm btn-icon" data-a="week" data-v="-1" aria-label="Previous 7 days">${ic('chevL', 16)}</button><button type="button" class="btn btn-ghost btn-sm btn-icon" data-a="week" data-v="1" aria-label="Next 7 days">${ic('chevR', 16)}</button></div></div>
     <ol class="cal">${days.map(calendarDay).join('')}</ol>
-    ${free ? `<p class="muted">These days are free. <button class="text-link" data-a="nav" data-to="discover">Find something to do</button> or <button class="text-link" data-a="nav" data-to="planner">plan a trip</button>.</p>` : ''}
+    ${free ? `<p class="muted">These days are free. <button type="button" class="text-link" data-a="nav" data-to="discover">Find something to do</button> or <button type="button" class="text-link" data-a="nav" data-to="planner">plan a trip</button>.</p>` : ''}
   </section>`;
 }
 
@@ -47,9 +47,9 @@ function calendar() {
 const row = (picture, name, details, actions) =>
   `<div class="list-item">${picture}<div class="grow">${name}<span class="small muted">${details}</span></div>${actions}</div>`;
 const nameButton = (action, id, name) =>
-  `<button class="bold" data-a="${action}" data-id="${id}">${esc(name)}</button>`;
+  `<button type="button" class="bold" data-a="${action}" data-id="${id}">${esc(name)}</button>`;
 const removeButton = (action, id, name, icon = 'x') =>
-  `<button class="btn btn-sm btn-text btn-icon" data-a="${action}" data-id="${id}" aria-label="Remove ${esc(name)}">${ic(icon, 15)}</button>`;
+  `<button type="button" class="btn btn-sm btn-text btn-icon" data-a="${action}" data-id="${id}" aria-label="Remove ${esc(name)}">${ic(icon, 15)}</button>`;
 
 const tripRow = t =>
   row(
@@ -99,7 +99,7 @@ function agenda(activities) {
       'calendar',
       'Nothing planned yet',
       'Join an activity or save a trip.',
-      `<button class="btn btn-primary btn-sm mt-8" data-a="nav" data-to="discover">See activities</button>`,
+      `<button type="button" class="btn btn-primary btn-sm mt-8" data-a="nav" data-to="discover">See activities</button>`,
     );
   const dates = [...new Set(all.map(x => x.date))];
   return dates
@@ -160,12 +160,12 @@ export function myerasmusPage() {
     ]
       .map(
         ([v, label]) =>
-          `<button class="${m.view === v ? 'active' : ''}" data-a="my-view" data-v="${v}" aria-pressed="${m.view === v}">${label}</button>`,
+          `<button type="button" class="${m.view === v ? 'active' : ''}" data-a="my-view" data-v="${v}" aria-pressed="${m.view === v}">${label}</button>`,
       )
-      .join('')}</div><button class="btn btn-primary" data-a="add-personal">Add a plan</button></div></div>
+      .join('')}</div><button type="button" class="btn btn-primary" data-a="add-personal">Add a plan</button></div></div>
   ${m.view === 'week' ? calendar() : agenda(next)}
   <div class="my-more"><section>
-    <div class="seg" role="tablist" aria-label="Your lists">${tabs.map(([v, label, items]) => `<button role="tab" aria-selected="${current === v}" class="${current === v ? 'active' : ''}" data-a="my-tab" data-v="${v}">${label} <span class="subtle">${items.length}</span></button>`).join('')}</div>
+    <div class="seg" role="tablist" aria-label="Your lists">${tabs.map(([v, label, items]) => `<button type="button" role="tab" aria-selected="${current === v}" class="${current === v ? 'active' : ''}" data-a="my-tab" data-v="${v}">${label} <span class="subtle">${items.length}</span></button>`).join('')}</div>
     <div class="my-list">${list.length ? list.map(toRow).join('') : emptyState(...empty)}</div>
   </section><aside>
     <section><h2>Small things for this week</h2>
@@ -173,10 +173,10 @@ export function myerasmusPage() {
         .slice(0, 5)
         .map(
           g =>
-            `<div class="goal ${g.done ? 'done' : ''}"><button class="check" data-a="goal" data-id="${g.id}" role="checkbox" aria-checked="${g.done}" aria-label="${esc(g.text)}">${ic('check', 14, '', 3)}</button><span class="gt">${esc(g.text)}</span></div>`,
+            `<div class="goal ${g.done ? 'done' : ''}"><button type="button" class="check" data-a="goal" data-id="${g.id}" role="checkbox" aria-checked="${g.done}" aria-label="${esc(g.text)}">${ic('check', 14, '', 3)}</button><span class="gt">${esc(g.text)}</span></div>`,
         )
         .join('')}
-      <button class="text-link" data-a="nav" data-to="wellbeing">Change this list</button></section>
+      <button type="button" class="text-link" data-a="nav" data-to="wellbeing">Change this list</button></section>
     ${events.length ? `<section><h2>Coming up in ${esc(city())}</h2><ul class="plain-list">${events.map(e => `<li>${nameButton('open', e.id, e.title)}<span class="small muted">${whenStr(e)}${isJoined(e.id) ? '. You plan to go' : ''}</span></li>`).join('')}</ul></section>` : ''}
   </aside></div>`;
 }

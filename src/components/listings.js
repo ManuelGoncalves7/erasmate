@@ -17,10 +17,10 @@ function because(interests) {
 
 /* The button covers the whole item, so all of it can be clicked but the keyboard stops only once. */
 const openButton = (action, id, title) =>
-  `<button class="open-item" data-a="${action}" data-id="${id}">${esc(title)}</button>`;
+  `<button type="button" class="open-item" data-a="${action}" data-id="${id}">${esc(title)}</button>`;
 
 function saveButton(action, id, title, saved) {
-  return `<button class="btn btn-sm btn-ghost btn-icon save-item ${saved ? 'saved' : ''}" data-a="${action}" data-id="${id}" aria-pressed="${saved}" aria-label="Save ${esc(title)}" title="${saved ? 'Saved' : 'Save'}">${ic('bookmark', 16)}</button>`;
+  return `<button type="button" class="btn btn-sm btn-ghost btn-icon save-item ${saved ? 'saved' : ''}" data-a="${action}" data-id="${id}" aria-pressed="${saved}" aria-label="Save ${esc(title)}" title="${saved ? 'Saved' : 'Save'}">${ic('bookmark', 16)}</button>`;
 }
 
 const savePlace = p => saveButton('save-place', p.id, p.name, S.savedPlaces.includes(p.id));
@@ -37,7 +37,7 @@ export function placeList([first, ...others]) {
         <p>${esc(first.desc)}</p>
         <p><b>${placePrice(first)}</b>${first.note ? ` ${esc(first.note)}` : ''}<br><span class="muted">${first.cat}. ${first.dur}. ${first.dist}.</span></p>
         ${why ? `<p class="small muted">${why}</p>` : ''}
-        <div class="item-actions"><button class="btn ${S.savedPlaces.includes(first.id) ? 'on' : 'btn-primary'}" data-a="save-place" data-id="${first.id}">${S.savedPlaces.includes(first.id) ? 'Saved' : 'Save this place'}</button></div>
+        <div class="item-actions"><button type="button" class="btn ${S.savedPlaces.includes(first.id) ? 'on' : 'btn-primary'}" data-a="save-place" data-id="${first.id}">${S.savedPlaces.includes(first.id) ? 'Saved' : 'Save this place'}</button></div>
       </div>
     </article>
     <ul class="rows">${others.map(placeRow).join('')}</ul>`;

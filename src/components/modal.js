@@ -54,12 +54,12 @@ export function refreshModal() {
 }
 
 export const mHead = (title, sub = '') =>
-  `<div class="modal-head"><div><h2>${title}</h2>${sub ? `<p>${sub}</p>` : ''}</div><button class="close-fab" data-a="close" aria-label="Close">${ic('x', 18)}</button></div>`;
+  `<div class="modal-head"><div><h2>${title}</h2>${sub ? `<p>${sub}</p>` : ''}</div><button type="button" class="close-fab" data-a="close" aria-label="Close">${ic('x', 18)}</button></div>`;
 
 export function confirmModal(title, text, okLabel, onOk, danger) {
   CONFIRM_FN = onOk;
   openModal(
-    `${mHead(title)}<div class="modal-body"><p class="muted">${text}</p></div><div class="modal-foot"><button class="btn btn-ghost" data-a="close">Cancel</button><button class="btn ${danger ? 'btn-danger' : 'btn-primary'}" data-a="confirm-ok">${okLabel}</button></div>`,
+    `${mHead(title)}<div class="modal-body"><p class="muted">${text}</p></div><div class="modal-foot"><button type="button" class="btn btn-ghost" data-a="close">Cancel</button><button type="button" class="btn ${danger ? 'btn-danger' : 'btn-primary'}" data-a="confirm-ok">${okLabel}</button></div>`,
     { size: 'sm', live: false },
   );
 }

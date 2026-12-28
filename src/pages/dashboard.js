@@ -23,26 +23,26 @@ const MAX_PLACES = 4;
 const MAX_HIGHLIGHTS = 3;
 
 const title = (text, link = '', attrs = '') =>
-  `<div class="section-title"><h2>${text}</h2>${link ? `<button class="link-btn" ${attrs}>${link}</button>` : ''}</div>`;
+  `<div class="section-title"><h2>${text}</h2>${link ? `<button type="button" class="link-btn" ${attrs}>${link}</button>` : ''}</div>`;
 
 function planRow({ date, type, id, title, time }) {
   const action = { item: 'open', trip: 'trip', personal: 'personal' }[type];
-  return `<li><button class="plan-row" data-a="${action}" data-id="${esc(id)}">
+  return `<li><button type="button" class="plan-row" data-a="${action}" data-id="${esc(id)}">
     <span class="plan-day">${relDay(date)}</span><b class="ellipsis">${esc(title)}</b><span class="muted">${time}</span></button></li>`;
 }
 
 function suggestionRow(it) {
   return `<li class="suggestion">${cover(it.art)}
-    <div class="grow"><button class="bold ellipsis" data-a="open" data-id="${it.id}">${esc(it.title)}</button>
+    <div class="grow"><button type="button" class="bold ellipsis" data-a="open" data-id="${it.id}">${esc(it.title)}</button>
       <span class="small muted">${whenStr(it)}, ${priceLabel(it).toLowerCase()}</span></div>${joinBtn(it)}</li>`;
 }
 
 function eventRow(it) {
-  return `<li><button class="event-row" data-a="open" data-id="${it.id}"><b>${esc(it.title)}</b><span class="small muted">${whenStr(it)}</span></button></li>`;
+  return `<li><button type="button" class="event-row" data-a="open" data-id="${it.id}"><b>${esc(it.title)}</b><span class="small muted">${whenStr(it)}</span></button></li>`;
 }
 
 function placeTile(p) {
-  return `<li><button class="place-tile" data-a="place" data-id="${p.id}"><b>${esc(p.name)}</b><span class="small muted">${esc(p.desc)}</span><span class="small">${placePrice(p)}, ${p.dur.toLowerCase()}</span></button></li>`;
+  return `<li><button type="button" class="place-tile" data-a="place" data-id="${p.id}"><b>${esc(p.name)}</b><span class="small muted">${esc(p.desc)}</span><span class="small">${placePrice(p)}, ${p.dur.toLowerCase()}</span></button></li>`;
 }
 
 /* What the student would do, how far it is and who else wants to go. */
@@ -60,7 +60,7 @@ function tripIdea(trip, city) {
       <p class="muted">About €${trip.costs.total} in total. ${trip.time.replace('about', 'Around')} from ${esc(city)}.</p>
       <ul>${highlights.map(i => `<li>${esc(i.t)}</li>`).join('')}</ul>
       ${names.length ? `<p class="small muted">${people} ${trip.wanting.length > 1 ? 'want' : 'wants'} to go too.</p>` : ''}
-      <div class="row-wrap"><button class="btn btn-primary" data-a="explore-trip" data-id="${esc(trip.key)}">See the full plan</button><button class="btn btn-ghost" data-a="hero-next">Another idea</button></div>
+      <div class="row-wrap"><button type="button" class="btn btn-primary" data-a="explore-trip" data-id="${esc(trip.key)}">See the full plan</button><button type="button" class="btn btn-ghost" data-a="hero-next">Another idea</button></div>
     </div>
     ${cover(trip.art)}
   </section>`;
