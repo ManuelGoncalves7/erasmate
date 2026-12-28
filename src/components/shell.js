@@ -16,7 +16,7 @@ export function renderShell() {
   <aside class="sidebar" aria-label="Main navigation">
     <div class="brand"><div class="brand-mark">${logoMark()}</div><div class="brand-text"><div class="brand-name">ERASMATE</div><div class="brand-tag">For Erasmus students</div></div></div>
     <nav class="nav" id="nav"></nav>
-    <button class="btn btn-ghost side-prefs" data-a="onboard">${ic('sliders', 15)} <span class="nav-label">Change my answers</span></button>
+    <button class="btn btn-ghost side-prefs" data-a="onboard" aria-label="Change my answers" title="Change my answers">${ic('sliders', 15)} <span class="nav-label">Change my answers</span></button>
   </aside>
   <div class="main">
     <header class="topbar" id="topbar"></header>
@@ -29,13 +29,12 @@ export function renderShell() {
 
 export function renderNav() {
   const r = route();
-  $('#nav').innerHTML = NAV.map(
-    (
-      n,
-      i,
-    ) => `${i === 0 ? '<div class="nav-section">Explore</div>' : i === 4 ? '<div class="nav-section">You</div>' : ''}
-    <button class="nav-item ${r === n[0] ? 'active' : ''}" data-a="nav" data-to="${n[0]}" title="${n[1]}" ${r === n[0] ? 'aria-current="page"' : ''}>${ic(n[2], 19)}<span class="nav-label">${n[1]}</span>${n[0] === 'community' && unreadMsgs() ? `<span class="count">${unreadMsgs()}</span>` : ''}</button>`,
-  ).join('');
+  $('#nav').innerHTML = NAV.map((n, i) => {
+    const unread = n[0] === 'community' ? unreadMsgs() : 0;
+    const label = unread ? `${n[1]}, ${unread} unread` : n[1];
+    return `${i === 0 ? '<div class="nav-section">Explore</div>' : i === 4 ? '<div class="nav-section">You</div>' : ''}
+    <button class="nav-item ${r === n[0] ? 'active' : ''}" data-a="nav" data-to="${n[0]}" aria-label="${label}" title="${n[1]}" ${r === n[0] ? 'aria-current="page"' : ''}>${ic(n[2], 19)}<span class="nav-label">${n[1]}</span>${unread ? `<span class="count">${unread}</span>` : ''}</button>`;
+  }).join('');
   $('#bnav').innerHTML = MOBILE_NAV.map(
     n =>
       `<button type="button" class="${r === n[0] ? 'active' : ''}" data-a="nav" data-to="${n[0]}"${r === n[0] ? ' aria-current="page"' : ''}>${ic(n[2], 21)}<span>${n[1]}</span></button>`,
@@ -65,7 +64,7 @@ export function renderTopbar() {
   }, 0);
   $('#topbar').innerHTML = `
     <div class="mobile-brand"><div class="brand-mark" style="width:34px;height:34px">${logoMark(18)}</div></div>
-    <button class="city-chip" data-a="city" title="Change destination">${ic('pin', 15)}<span class="cn">${esc(S.profile.city)}, ${esc(S.profile.country || c.country)}</span><span class="cc">${esc(c.cc)}</span></button>
+    <button class="city-chip" data-a="city" aria-label="Change destination: ${esc(S.profile.city)}, ${esc(S.profile.country || c.country)}" title="Change destination">${ic('pin', 15)}<span class="cn">${esc(S.profile.city)}, ${esc(S.profile.country || c.country)}</span><span class="cc">${esc(c.cc)}</span></button>
     <div class="search" id="search">
       ${ic('search', 17)}
       <input id="searchInput" type="search" placeholder="Search" autocomplete="off" aria-label="Search">
