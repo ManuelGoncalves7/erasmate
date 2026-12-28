@@ -13,11 +13,11 @@ export function cityPicker(selected, action, extra = '') {
     .map(name => {
       const { country, art } = CITIES[name],
         on = name === selected;
-      return `<button type="button" class="opt city ${on ? 'active' : ''}" data-a="${action}" data-v="${name}" data-city="${normalise(name + ' ' + country)}" aria-pressed="${on}">${cover(art)}<span class="tick">${ic('check', 13, '', 3)}</span><span class="ob"><b>${name}</b><small>${country}</small></span></button>`;
+      return `<button type="button" class="opt city ${on ? 'active' : ''}" role="radio" data-a="${action}" data-v="${name}" data-city="${normalise(name + ' ' + country)}" aria-checked="${on}">${cover(art)}<span class="tick">${ic('check', 13, '', 3)}</span><span class="ob"><span class="opt-title">${name}</span><span class="opt-desc">${country}</span></span></button>`;
     });
   return `<div class="search city-search">${ic('search', 17)}<input type="search" data-in="city-q" placeholder="Search city or country" aria-label="Search city or country" autocomplete="off"></div>
-    <div class="opt-grid city-grid">${cards.join('')}${extra}</div>
-    <p class="muted mt-16" id="cityNone" role="status" hidden>No city found. ${extra ? 'Choose Other destination' : 'Type it below'} to add yours.</p>`;
+    <fieldset class="choice-group"><legend class="sr-only">Choose your host city</legend><div class="opt-grid city-grid" role="radiogroup" aria-label="Host cities">${cards.join('')}${extra}</div></fieldset>
+    <p class="muted mt-16" id="cityNone" role="status" hidden>No city found. ${extra ? 'Choose Another city' : 'Type it below'} to add yours.</p>`;
 }
 
 /* Hides the cities that do not match, without drawing the page again. */
