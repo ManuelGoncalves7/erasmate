@@ -57,7 +57,7 @@ export function discGrid() {
           'search',
           'No activities match',
           'Try another filter or search term, or create your own activity.',
-          `<button class="btn btn-primary btn-sm mt-8" data-a="create">${ic('plus', 15)} Create activity</button>`,
+          `<button type="button" class="btn btn-primary btn-sm mt-8" data-a="create">${ic('plus', 15)} Create activity</button>`,
         );
   }
   if (d.tab === 'events') {
@@ -88,7 +88,7 @@ const RANGES = [
 ];
 
 const chips = (action, options, current) =>
-  `<div class="chips">${options.map(([v, label]) => `<button class="chip ${v === current ? 'active' : ''}" data-a="${action}" data-v="${v}" aria-pressed="${v === current}">${label}</button>`).join('')}</div>`;
+  `<div class="chips">${options.map(([v, label]) => `<button type="button" class="chip ${v === current ? 'active' : ''}" data-a="${action}" data-v="${v}" aria-pressed="${v === current}">${label}</button>`).join('')}</div>`;
 
 const searchBox = (name, value, label) =>
   `<div class="search">${ic('search', 17)}<input type="search" data-in="${name}" value="${esc(value)}" placeholder="${label}" aria-label="${label}"></div>`;
@@ -125,8 +125,8 @@ export function discoverPage() {
   if (!places.some(p => p.cat === d.placeCat)) d.placeCat = 'All'; // the new city may not have that category
   return `
   <div class="page-head"><div><h1>Discover ${esc(city())}</h1><p>${INTRO[d.tab]}</p></div>
-    <button class="btn btn-ghost" data-a="create">${ic('plus', 16)} Create activity</button></div>
-  <div class="seg" role="tablist" aria-label="What to discover">${tabs.map(([v, label, n]) => `<button role="tab" aria-selected="${d.tab === v}" class="${d.tab === v ? 'active' : ''}" data-a="disc-tab" data-v="${v}">${label} <span class="subtle">${n}</span></button>`).join('')}</div>
+    <button type="button" class="btn btn-ghost" data-a="create">${ic('plus', 16)} Create activity</button></div>
+  <div class="seg" role="tablist" aria-label="What to discover">${tabs.map(([v, label, n]) => `<button type="button" role="tab" aria-selected="${d.tab === v}" class="${d.tab === v ? 'active' : ''}" data-a="disc-tab" data-v="${v}">${label} <span class="subtle">${n}</span></button>`).join('')}</div>
   <div class="discover-tools">${toolbar(places)}</div>
   <div id="discGrid">${discGrid()}</div>`;
 }

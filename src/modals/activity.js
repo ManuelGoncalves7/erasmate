@@ -27,7 +27,7 @@ function peopleSection(it) {
     <h4 class="subtle" style="text-transform:uppercase;letter-spacing:.05em;font-size:12px">Organiser</h4>
     <div class="row mt-8">${org ? avatar(org) : it.mine ? avatar('me') : `<span class="av" style="background:var(--navy)">${ic('flag', 16)}</span>`}
       <div class="grow"><b>${esc(orgName(it.org))}</b><div class="xs subtle">${org ? org.country + ' · ' + org.uni : it.mine ? 'You organised this' : 'Verified organiser'}</div></div>
-      ${org ? `<button class="btn btn-sm btn-ghost" data-a="message" data-id="${org.id}">${ic('msg', 14)} Message</button>` : ''}</div>
+      ${org ? `<button type="button" class="btn btn-sm btn-ghost" data-a="message" data-id="${org.id}">${ic('msg', 14)} Message</button>` : ''}</div>
     <div class="divider"></div>
     <div class="between"><h4 class="subtle" style="text-transform:uppercase;letter-spacing:.05em;font-size:12px">Participants</h4><span class="small muted">${going(it)} ${it.max ? 'of ' + it.max : ''} going${spots !== null && !isPast(it) ? ` · <b style="color:${spots <= 2 ? 'var(--rose-ink)' : 'var(--green-ink)'}">${spots} spot${spots === 1 ? '' : 's'} left</b>` : ''}</span></div>
     <div class="row mt-8">${avStack((isJoined(it.id) ? ['me'] : []).concat(ppl), going(it), 7)}<span class="small muted">${ppl
@@ -41,7 +41,7 @@ function peopleSection(it) {
 export function itemModal(id) {
   const it = item(id);
   if (!it) return mHead('Not found');
-  return `<div class="modal-cover cover">${art(it.art)}${it.emoji ? `<span class="emoji">${esc(it.emoji)}</span>` : ''}<button class="close-fab" data-a="close" aria-label="Close">${ic('x', 18)}</button></div>
+  return `<div class="modal-cover cover">${art(it.art)}${it.emoji ? `<span class="emoji">${esc(it.emoji)}</span>` : ''}<button type="button" class="close-fab" data-a="close" aria-label="Close">${ic('x', 18)}</button></div>
   <div class="modal-body">
     <div class="row-wrap">${catTag(it.cat)}${it.kind === 'event' ? '<span class="tag">Event</span>' : ''}${matchPct(it) ? `<span class="tag tag-green">${matchPct(it)}% match</span>` : ''}${isPast(it) ? '<span class="tag">Past</span>' : ''}</div>
     <h2 class="mt-12" style="font-size:22px">${esc(it.title)}</h2>
@@ -62,8 +62,8 @@ export function itemModal(id) {
     }
   </div>
   <div class="modal-foot">
-    <button class="btn btn-ghost ${isSaved(it.id) ? 'saved' : ''}" data-a="save" data-id="${it.id}">${ic('bookmark', 15)} ${isSaved(it.id) ? 'Saved' : 'Save'}</button>
-    <button class="btn btn-ghost" data-a="ics" data-id="${it.id}">${ic('calPlus', 15)} Add to calendar</button>
+    <button type="button" class="btn btn-ghost ${isSaved(it.id) ? 'saved' : ''}" data-a="save" data-id="${it.id}">${ic('bookmark', 15)} ${isSaved(it.id) ? 'Saved' : 'Save'}</button>
+    <button type="button" class="btn btn-ghost" data-a="ics" data-id="${it.id}">${ic('calPlus', 15)} Add to calendar</button>
     <span class="grow"></span>${joinBtn(it, '')}
   </div>`;
 }
@@ -72,7 +72,7 @@ export function placeModal(id) {
   const p = placesFor(city()).find(x => x.id === id);
   if (!p) return mHead('Not found');
   const saved = S.savedPlaces.includes(p.id);
-  return `<div class="modal-cover cover">${art(p.art)}<button class="close-fab" data-a="close" aria-label="Close">${ic('x', 18)}</button></div>
+  return `<div class="modal-cover cover">${art(p.art)}<button type="button" class="close-fab" data-a="close" aria-label="Close">${ic('x', 18)}</button></div>
   <div class="modal-body"><div class="row-wrap"><span class="tag tag-blue">${p.cat}</span><span class="tag">${esc(city())}</span></div>
     <h2 class="mt-12" style="font-size:22px">${esc(p.name)}</h2><p class="muted mt-8">${esc(p.desc)}</p>
     <div class="info-grid mt-16">
@@ -83,8 +83,8 @@ export function placeModal(id) {
     <div class="note info mt-16">${ic('info', 16)}<span>${p.url ? `Price ${esc(p.note)}, checked in December 2026. <a href="${esc(p.url)}" target="_blank" rel="noopener">Official site</a>` : 'Costs and travel times without a source are our estimates.'}</span></div>
     ${photoCredit(p.art) ? `<p class="small muted photo-credit mt-12">${photoCredit(p.art)}</p>` : ''}
   </div>
-  <div class="modal-foot"><button class="btn btn-ghost" data-a="place-plan" data-id="${p.id}">${ic('users', 15)} Find people to go with</button><span class="grow"></span>
-    <button class="btn ${saved ? 'on' : 'btn-primary'}" data-a="save-place" data-id="${p.id}">${ic(saved ? 'check' : 'bookmark', 15)} ${saved ? 'Saved to my places' : 'Save to my places'}</button></div>`;
+  <div class="modal-foot"><button type="button" class="btn btn-ghost" data-a="place-plan" data-id="${p.id}">${ic('users', 15)} Find people to go with</button><span class="grow"></span>
+    <button type="button" class="btn ${saved ? 'on' : 'btn-primary'}" data-a="save-place" data-id="${p.id}">${ic(saved ? 'check' : 'bookmark', 15)} ${saved ? 'Saved to my places' : 'Save to my places'}</button></div>`;
 }
 
 export const ART_CHOICES = [

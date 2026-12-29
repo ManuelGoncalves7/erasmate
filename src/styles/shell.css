@@ -260,6 +260,14 @@
   color: var(--text);
   border-color: var(--border-strong);
 }
+.icon-btn.active {
+  background: var(--blue-soft);
+  color: var(--blue-ink);
+  border-color: var(--blue);
+}
+.icon-btn.mobile-cal {
+  display: none;
+}
 .icon-btn .dot {
   position: absolute;
   top: 8px;
@@ -275,6 +283,10 @@
   padding: 2px;
   border: 1px solid var(--border);
   background: var(--surface);
+}
+.avatar-btn.active {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 2px var(--blue-soft);
 }
 .content {
   width: 100%;

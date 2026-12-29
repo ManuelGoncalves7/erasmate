@@ -61,8 +61,8 @@ function costs(t) {
     <dl>${lines.map(([label, c]) => `<div><dt>${label}</dt><dd>${euro(c)}</dd></div>`).join('')}</dl>
     ${t.notes.map(n => `<p class="small">${esc(n)}</p>`).join('')}
     <div class="trip-actions">
-      <button class="btn ${saved ? 'on' : 'btn-primary'}" data-a="save-trip">${saved ? `${ic('check', 15)} Saved` : 'Save this trip'}</button>
-      <button class="btn btn-ghost" data-a="invite">Share</button>
+      <button type="button" class="btn ${saved ? 'on' : 'btn-primary'}" data-a="save-trip">${saved ? `${ic('check', 15)} Saved` : 'Save this trip'}</button>
+      <button type="button" class="btn btn-ghost" data-a="invite">Share</button>
     </div>
   </aside>`;
 }
@@ -71,14 +71,14 @@ function costs(t) {
 
 function company(t) {
   const names = t.wanting.map(
-    id => `<button class="link-name" data-a="person" data-id="${id}">${STU[id].name}</button>`,
+    id => `<button type="button" class="link-name" data-a="person" data-id="${id}">${STU[id].name}</button>`,
   );
   const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names[0];
   const inGroup = S.tripGroups.includes(t.key);
   return `<section class="trip-company"><h2>Who is coming?</h2>
     <p>${names.length ? `${list} ${names.length > 1 ? 'want' : 'wants'} to go to ${esc(t.dest)} too.` : 'Nobody has asked for this trip yet. Start a group and invite people who share your interests.'}</p>
-    <div class="row-wrap">${names.length ? `<button class="btn ${inGroup ? 'on' : 'btn-ghost'}" data-a="join-trip-group" data-id="${esc(t.key)}">${inGroup ? `${ic('check', 15)} You joined` : `Join ${STU[t.wanting[0]].name}'s group`}</button>` : ''}
-      <button class="btn btn-ghost" data-a="create-travel-group">Start a new group</button></div></section>`;
+    <div class="row-wrap">${names.length ? `<button type="button" class="btn ${inGroup ? 'on' : 'btn-ghost'}" data-a="join-trip-group" data-id="${esc(t.key)}">${inGroup ? `${ic('check', 15)} You joined` : `Join ${STU[t.wanting[0]].name}'s group`}</button>` : ''}
+      <button type="button" class="btn btn-ghost" data-a="create-travel-group">Start a new group</button></div></section>`;
 }
 
 /* ---------- Page ---------- */
@@ -103,7 +103,7 @@ export function savedTripsHtml() {
   return `<ul class="saved-trips">${S.trips
     .map(
       t =>
-        `<li><button data-a="trip" data-id="${t.id}"><b>${esc(tripTitle(t))}</b><span class="small muted">${fmtDate(t.date)}, €${t.costs.total}</span></button><button class="btn btn-sm btn-text btn-icon" data-a="del-trip" data-id="${t.id}" aria-label="Remove ${esc(t.dest)}">${ic('trash', 15)}</button></li>`,
+        `<li><button type="button" data-a="trip" data-id="${t.id}"><b>${esc(tripTitle(t))}</b><span class="small muted">${fmtDate(t.date)}, €${t.costs.total}</span></button><button type="button" class="btn btn-sm btn-text btn-icon" data-a="del-trip" data-id="${t.id}" aria-label="Remove ${esc(t.dest)}">${ic('trash', 15)}</button></li>`,
     )
     .join('')}</ul>`;
 }
@@ -123,10 +123,10 @@ function planForm(p) {
     <fieldset class="field"><legend>What you like</legend><div class="opt-pills">${PLAN_INTERESTS.map(
       ([v, label]) => {
         const on = p.interests.includes(v);
-        return `<button class="pill ${on ? 'active' : ''}" data-a="plan-set" data-f="interests" data-v="${v}" data-multi="1" aria-pressed="${on}">${label}</button>`;
+        return `<button type="button" class="pill ${on ? 'active' : ''}" data-a="plan-set" data-f="interests" data-v="${v}" data-multi="1" aria-pressed="${on}">${label}</button>`;
       },
     ).join('')}</div></fieldset>
-    <button class="btn btn-primary btn-lg plan-go ${p.dest === 'Other' ? '' : 'phone-only'}" data-a="generate">Plan my trip</button>
+    <button type="button" class="btn btn-primary btn-lg plan-go ${p.dest === 'Other' ? '' : 'phone-only'}" data-a="generate">Plan my trip</button>
   </div>`;
 }
 

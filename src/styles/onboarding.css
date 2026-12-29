@@ -82,13 +82,14 @@
   display: flex;
   gap: 4px;
 }
-.onb-steps i {
+.onb-steps .onb-step {
+  display: block;
   width: 22px;
   height: 4px;
   border-radius: 99px;
   background: var(--border-strong);
 }
-.onb-steps i.done {
+.onb-steps .onb-step.done {
   background: var(--blue);
 }
 .onb-main {
@@ -158,14 +159,24 @@
   gap: 2px;
   padding: 10px 12px 12px;
 }
-.opt b {
+.opt .opt-title {
   font-size: 14px;
   font-weight: 650;
 }
-.opt small {
+.opt .opt-desc {
   color: var(--text-2);
   font-size: 12.5px;
   line-height: 1.4;
+}
+.choice-group {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.choice .opt-meta {
+  font-size: 12px;
+  color: var(--text-2);
 }
 .opt.other {
   justify-content: flex-end;

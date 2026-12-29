@@ -46,14 +46,14 @@ export function profilePage() {
       <div class="grow"><h1>${esc(p.name)}</h1>
         <p class="muted">${esc(p.study || 'Exchange student')} at ${esc(c.host)}${p.homeUni ? `. From ${esc(p.homeUni)}` : ''}</p>
         <p class="small muted">${count(S.joined.length, 'activity', 'activities')}, ${count(connections, 'connection', 'connections')} and ${count(S.groups.length + S.travelGroups.length, 'group', 'groups')}</p></div>
-      <div class="row-wrap"><button class="btn btn-primary" data-a="edit-profile">Edit profile</button><button class="btn btn-ghost" data-a="share-profile">Share</button></div>
+      <div class="row-wrap"><button type="button" class="btn btn-primary" data-a="edit-profile">Edit profile</button><button type="button" class="btn btn-ghost" data-a="share-profile">Share</button></div>
     </div>
     ${p.bio ? `<p class="profile-bio">${esc(p.bio)}</p>` : ''}
   </section>
   <div class="profile-panels">
-    <section><div class="section-title"><h2>Your answers</h2><button class="link-btn" data-a="onboard">Change answers</button></div>
+    <section><div class="section-title"><h2>Your answers</h2><button type="button" class="link-btn" data-a="onboard">Change answers</button></div>
       <p class="small muted">We use them to choose activities, places, people and trips.</p>
-      <dl class="answers"><div><dt>City</dt><dd>${esc(p.city)}, ${esc(p.country || c.country)} <button class="text-link" data-a="city">Change city</button></dd></div></dl>
+      <dl class="answers"><div><dt>City</dt><dd>${esc(p.city)}, ${esc(p.country || c.country)} <button type="button" class="text-link" data-a="city">Change city</button></dd></div></dl>
       ${answerList(p)}
     </section>
     <section><div class="section-title"><h2>Settings</h2></div>
@@ -63,7 +63,7 @@ export function profilePage() {
       ${setting('Daily mood question', 'On your dashboard. You can always skip it', toggle('Daily mood question', 'checkins', p.checkins))}
       <div class="section-title"><h2>Your data</h2></div>
       <p class="muted">Everything stays in this browser, and your mood is never shown to other students. The app only asks Open-Meteo for the weather, with the location of your city.</p>
-      <div class="row-wrap mt-12"><button class="btn btn-ghost" data-a="export">Export my data</button><button class="btn btn-ghost" data-a="credits">Photo credits</button><button class="btn btn-danger" data-a="reset">Reset demo</button></div>
+      <div class="row-wrap mt-12"><button type="button" class="btn btn-ghost" data-a="export">Export my data</button><button type="button" class="btn btn-ghost" data-a="credits">Photo credits</button><button type="button" class="btn btn-danger" data-a="reset">Reset demo</button></div>
     </section>
   </div>`;
 }

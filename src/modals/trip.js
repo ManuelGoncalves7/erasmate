@@ -35,25 +35,25 @@ export function inviteModal() {
   const t = ui.trip,
     link = esc(tripLink(t));
   return `${mHead('Invite friends', `Share your ${esc(t.dest)} trip with friends.`)}
-  <div class="modal-body"><span class="label">Link to this trip</span><div class="row mt-8"><input class="input" readonly value="${link}" id="inviteLink"><button class="btn btn-ghost" data-a="copy" data-v="${link}">${ic('copy', 15)} Copy</button></div>
+  <div class="modal-body"><span class="label">Link to this trip</span><div class="row mt-8"><input class="input" readonly value="${link}" id="inviteLink"><button type="button" class="btn btn-ghost" data-a="copy" data-v="${link}">${ic('copy', 15)} Copy</button></div>
     <div class="divider"></div><span class="label">Your connections & matches</span>
     <div class="stack-sm mt-8" style="gap:0">${peopleRanked()
       .slice(0, 6)
       .map(
         s =>
-          `<div class="mini-person">${avatar(s, 'av-sm')}<div class="grow"><b class="small">${s.name}</b><div class="xs subtle">${s.country}</div></div><button class="btn btn-sm ${invited.has(s.id) ? 'on' : 'btn-soft'}" data-a="invite-one" data-id="${s.id}">${invited.has(s.id) ? ic('check', 14) + ' Invited' : 'Invite'}</button></div>`,
+          `<div class="mini-person">${avatar(s, 'av-sm')}<div class="grow"><b class="small">${s.name}</b><div class="xs subtle">${s.country}</div></div><button type="button" class="btn btn-sm ${invited.has(s.id) ? 'on' : 'btn-soft'}" data-a="invite-one" data-id="${s.id}">${invited.has(s.id) ? ic('check', 14) + ' Invited' : 'Invite'}</button></div>`,
       )
       .join('')}</div></div>
-  <div class="modal-foot"><button class="btn btn-primary" data-a="close">Done</button></div>`;
+  <div class="modal-foot"><button type="button" class="btn btn-primary" data-a="close">Done</button></div>`;
 }
 
 export function tripModal(id) {
   const t = S.trips.find(x => x.id === id);
   if (!t) return mHead('Trip not found');
-  return `<div class="modal-cover cover" style="height:150px">${art(t.art)}<button class="close-fab" data-a="close" aria-label="Close">${ic('x', 18)}</button></div>
+  return `<div class="modal-cover cover" style="height:150px">${art(t.art)}<button type="button" class="close-fab" data-a="close" aria-label="Close">${ic('x', 18)}</button></div>
   <div class="modal-body"><div class="row-wrap"><span class="tag tag-teal">${ic('plane', 12)} ${t.durLabel}</span><span class="tag">${t.styleLabel}</span>${t.group ? `<span class="tag tag-green">${esc(t.group)}</span>` : ''}</div>
     <h2 class="mt-12" style="font-size:22px">${esc(t.dest)}</h2><p class="muted">${fmtDate(t.date, true)} · Estimated €${t.costs.total}</p>
     ${t.itinerary.map((d, i) => `<h4 class="mt-16">Day ${i + 1} · ${d.label}</h4><div class="stack-sm mt-8" style="gap:4px">${d.items.map(x => `<div class="row small"><b style="width:46px;font-variant-numeric:tabular-nums">${x.time}</b><span class="grow">${esc(x.t)}</span><span class="subtle">${x.kind === 'act' ? (x.c ? '€' + x.c : 'Free') : ''}</span></div>`).join('')}</div>`).join('')}
     <div class="divider"></div><div class="breakdown"><div><span class="muted">Transport</span><span>€${t.costs.transport}</span></div><div><span class="muted">Accommodation</span><span>€${t.costs.stay}</span></div><div><span class="muted">Food</span><span>€${t.costs.food}</span></div><div><span class="muted">Activities</span><span>€${t.costs.activities}</span></div><div class="total"><span>Total</span><span>€${t.costs.total}</span></div></div>
-  </div><div class="modal-foot"><button class="btn btn-danger" data-a="del-trip" data-id="${t.id}">${ic('trash', 15)} Remove</button><span class="grow"></span><button class="btn btn-ghost" data-a="trip-ics" data-id="${t.id}">${ic('calPlus', 15)} Add to calendar</button><button class="btn btn-primary" data-a="close">Close</button></div>`;
+  </div><div class="modal-foot"><button type="button" class="btn btn-danger" data-a="del-trip" data-id="${t.id}">${ic('trash', 15)} Remove</button><span class="grow"></span><button type="button" class="btn btn-ghost" data-a="trip-ics" data-id="${t.id}">${ic('calPlus', 15)} Add to calendar</button><button type="button" class="btn btn-primary" data-a="close">Close</button></div>`;
 }

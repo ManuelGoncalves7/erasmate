@@ -24,7 +24,7 @@ export function face(k) {
 /* The five moods as buttons. */
 export function moodButtons() {
   const today = S.moods[iso(TODAY)];
-  return `<div class="moods">${MOODS.map(m => `<button class="mood ${today === m.k ? 'active' : ''}" data-a="mood" data-v="${m.k}" aria-pressed="${today === m.k}">${face(m.k)}<span>${m.label}</span></button>`).join('')}</div>`;
+  return `<div class="moods">${MOODS.map(m => `<button type="button" class="mood ${today === m.k ? 'active' : ''}" data-a="mood" data-v="${m.k}" aria-pressed="${today === m.k}">${face(m.k)}<span>${m.label}</span></button>`).join('')}</div>`;
 }
 
 /* The buttons and one line below, for the dashboard. */

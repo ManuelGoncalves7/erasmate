@@ -21,6 +21,7 @@ Everything here was checked in December 2026. Prices and dates change, so the ap
 | Road distance and driving time | [OSRM](https://project-osrm.org) with [OpenStreetMap](https://www.openstreetmap.org/copyright) data, © OpenStreetMap contributors |
 | Price level of each country | [Eurostat](https://ec.europa.eu/eurostat/databrowser/view/prc_ppp_ind/default/table), restaurants and hotels, 2024, where the EU average is 100 |
 | Exchange rates | [Frankfurter](https://frankfurter.dev), 24 December 2026: €1 = 4.42 PLN, 24.49 CZK, 365.58 HUF |
+| Typeface | [Inter](https://rsms.me/inter/) variable font bundled locally via `@fontsource-variable/inter` (SIL Open Font License 1.1) |
 
 ## Prices from official pages
 

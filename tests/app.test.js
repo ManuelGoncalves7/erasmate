@@ -202,4 +202,90 @@ describe('using the app', () => {
       for (const el of document.querySelectorAll('[data-a]')) expect(A).toHaveProperty([el.dataset.a]);
     }
   });
+
+  it('exposes My Erasmus in mobile topbar navigation with aria-current sync', async () => {
+    const mobileCal = $('#topbar .mobile-cal[data-a="nav"][data-to="myerasmus"]');
+    expect(mobileCal).not.toBeNull();
+    expect($('#nav').contains(mobileCal)).toBe(false);
+    expect(mobileCal.getAttribute('aria-label')).toBe('My Erasmus');
+
+    await openPage('myerasmus');
+    expect(mobileCal.classList.contains('active')).toBe(true);
+    expect(mobileCal.getAttribute('aria-current')).toBe('page');
+    expect($('#bnav [aria-current="page"]')).toBeNull();
+
+    await openPage('discover');
+    expect(mobileCal.classList.contains('active')).toBe(false);
+    expect(mobileCal.getAttribute('aria-current')).toBeNull();
+    expect($('#bnav [data-to="discover"]').getAttribute('aria-current')).toBe('page');
+  });
+
+  it('keeps explicit accessible labels on collapsed sidebar and mobile chrome', async () => {
+    await openPage('dashboard');
+    expect($('.side-prefs').getAttribute('aria-label')).toBe('Change my answers');
+    expect($('.side-prefs').getAttribute('title')).toBe('Change my answers');
+    expect($('.city-chip').getAttribute('aria-label')).toMatch(/^Change destination: Prague, /);
+
+    const navItems = [...document.querySelectorAll('#nav .nav-item')];
+    expect(navItems.length).toBeGreaterThan(0);
+    for (const item of navItems) {
+      expect(item.getAttribute('aria-label')).toBeTruthy();
+      expect(item.getAttribute('title')).toBeTruthy();
+    }
+    const communityItem = $('#nav .nav-item[data-to="community"]');
+    const badge = communityItem.querySelector('.count');
+    if (badge) {
+      expect(communityItem.getAttribute('aria-label')).toBe(`Community, ${badge.textContent} unread`);
+    }
+  });
+
+  it('uses semantic dialog, fieldsets, radio/pressed roles and progressbar in onboarding', () => {
+    click('.side-prefs');
+    expect($('#onb').getAttribute('role')).toBe('dialog');
+    expect($('#onb').getAttribute('aria-modal')).toBe('true');
+
+    // Step 1: single-select city radiogroup + progressbar
+    const bar = $('.onb-steps');
+    expect(bar.getAttribute('role')).toBe('progressbar');
+    expect(bar.getAttribute('aria-valuemin')).toBe('1');
+    expect(bar.getAttribute('aria-valuemax')).toBe('5');
+    expect(bar.getAttribute('aria-valuenow')).toBe('1');
+    expect(bar.querySelectorAll('i')).toHaveLength(0);
+    expect($('#onb fieldset.choice-group legend.sr-only')).not.toBeNull();
+    expect($('#onb .city-grid').getAttribute('role')).toBe('radiogroup');
+    expect($('#onb [data-a="ob-city"][data-v="Prague"]').getAttribute('role')).toBe('radio');
+    expect($('#onb [data-a="ob-city"][data-v="Prague"]').getAttribute('aria-checked')).toBe('true');
+    expect($('#onb [data-a="ob-city"][data-v="Rome"]').getAttribute('aria-checked')).toBe('false');
+    expect($('#onb .opt b, #onb .opt small')).toBeNull();
+
+    // Step 2: multi-select interests
+    click('[data-a="ob-next"]');
+    expect($('.onb-steps').getAttribute('aria-valuenow')).toBe('2');
+    expect($('#onb fieldset.choice-group legend.sr-only').textContent).toBe('Interests');
+    expect($('#onb [data-a="ob-toggle"]').getAttribute('aria-pressed')).toMatch(/^(true|false)$/);
+    expect($('#onb .opt b, #onb .opt small')).toBeNull();
+
+    // Step 3: single-select budget/freq/group radiogroups
+    click('[data-a="ob-next"]');
+    expect($('.onb-steps').getAttribute('aria-valuenow')).toBe('3');
+    const groups = [...document.querySelectorAll('#onb .opt-pills[role="radiogroup"]')];
+    expect(groups).toHaveLength(3);
+    for (const g of groups) {
+      const radios = [...g.querySelectorAll('[role="radio"]')];
+      expect(radios.length).toBeGreaterThan(0);
+      expect(radios.filter(r => r.getAttribute('aria-checked') === 'true')).toHaveLength(1);
+    }
+    expect($('#onb .opt-pills small')).toBeNull();
+
+    // Step 4 & 5: multi-select social & wellbeing
+    click('[data-a="ob-next"]');
+    expect($('#onb fieldset.choice-group legend.sr-only')).not.toBeNull();
+    expect($('#onb [data-a="ob-toggle"]').getAttribute('aria-pressed')).toMatch(/^(true|false)$/);
+    click('[data-a="ob-next"]');
+    expect($('#onb fieldset.choice-group legend.sr-only')).not.toBeNull();
+    expect($('#onb [data-a="ob-toggle"]').getAttribute('aria-pressed')).toMatch(/^(true|false)$/);
+
+    click('[data-a="ob-close"]');
+    expect($('#onb')).toBeNull();
+  });
 });
